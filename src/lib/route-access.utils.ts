@@ -1,13 +1,8 @@
 import { PRIVATE_AREAS, ROLE_HOME, ROLE_LOGIN } from '@/constants/access.constants';
 import { UserRole } from '@/constants/auth.constants';
 import { LANDING_PATHS } from '@/constants/paths.constants';
+import { HOME_LABELS } from '@/data/auth.data';
 import type { LoggedInUser } from '@/types/auth.types';
-
-const HOME_LABELS: Record<UserRole, string> = {
-  [UserRole.CUSTOMER]: 'Go to home',
-  [UserRole.SHOP]: 'Go to your shop',
-  [UserRole.ADMIN]: 'Go to admin',
-};
 
 export function getLoginPageRole(pathname: string): UserRole | undefined {
   return Object.values(UserRole).find((role) => ROLE_LOGIN[role] === pathname);

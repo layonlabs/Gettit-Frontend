@@ -16,3 +16,9 @@ export const AREA_LABELS: Record<UserRole, string> = {
   [UserRole.SHOP]: 'for shops',
   [UserRole.ADMIN]: 'admin',
 };
+
+export const HOME_LABELS: Record<UserRole, string> = {
+  [UserRole.CUSTOMER]: 'Go to home',
+  [UserRole.SHOP]: 'Go to your shop',
+  [UserRole.ADMIN]: 'Go to admin',
+};
