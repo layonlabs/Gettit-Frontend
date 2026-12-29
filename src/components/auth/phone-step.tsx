@@ -1,15 +1,11 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { TextField } from '@/components/shared/text-field';
-import { COUNTRY_CODE, UserRole } from '@/constants/auth.constants';
+import { COUNTRY_CODE } from '@/constants/auth.constants';
 import { LEGAL_PATHS } from '@/constants/paths.constants';
+import { LOGIN_TITLES } from '@/data/auth.data';
 import { loadPhoneRules, toMobileDigits } from '@/lib/phone.utils';
 import type { OtpLoginRole } from '@/types/auth.types';
-
-const TITLES = {
-  [UserRole.CUSTOMER]: 'Get it printed nearby',
-  [UserRole.SHOP]: 'Get print orders nearby',
-};
 
 const LEGAL_LINK = 'text-foreground underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-ring';
 
@@ -32,7 +28,7 @@ export function PhoneStep({ role, phone, error, isBusy, isBlocked, onChange, onS
         onSubmit();
       }}
     >
-      <h1 className="text-[26px] leading-tight font-semibold tracking-tight">{TITLES[role]}</h1>
+      <h1 className="text-[26px] leading-tight font-semibold tracking-tight">{LOGIN_TITLES[role]}</h1>
 
       <div className="mt-7">
         <TextField

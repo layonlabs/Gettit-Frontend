@@ -7,6 +7,16 @@ export const AUTH_PATHS = {
   shopLogin: '/business/login',
 } as const;
 
+export const CUSTOMER_PATHS = {
+  home: '/home',
+  account: '/account',
+} as const;
+
+export const SHOP_PATHS = {
+  home: '/business',
+  register: '/business/register',
+} as const;
+
 export const LEGAL_PATHS = {
   terms: '/legal/terms',
   privacy: '/legal/privacy',

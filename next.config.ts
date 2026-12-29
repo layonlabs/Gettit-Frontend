@@ -1,6 +1,7 @@
 import type { NextConfig } from 'next';
 import { allowSearchEngineIndexing } from './src/config/env-mode';
 import { envConfig } from './src/config/env.config';
+import './src/config/env.public.config';
 
 const nextConfig: NextConfig = {
   output: process.env.BUILD_STANDALONE ? 'standalone' : undefined,

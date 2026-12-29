@@ -1,4 +1,5 @@
 export const appConfig = {
   name: 'Gettit',
   description: 'Upload a file and collect it printed and bound from a shop near you.',
+  maxShopPhotos: 5,
 };

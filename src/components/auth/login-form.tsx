@@ -1,11 +1,10 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import toast from 'react-hot-toast';
+import { ROLE_HOME } from '@/constants/access.constants';
 import { BAD_REQUEST_STATUS, REQUEST_FAILED_ERROR } from '@/constants/app.constants';
 import { COUNTRY_CODE, OTP_FORMAT_ERROR, OTP_LENGTH, PHONE_ERROR } from '@/constants/auth.constants';
-import { LANDING_PATHS } from '@/constants/paths.constants';
 import { useCountdown } from '@/hooks/use-countdown';
 import { authApi } from '@/lib/api/auth.api';
 import { ApiClientError } from '@/lib/api/fetcher';
@@ -18,7 +17,6 @@ import { PhoneStep } from './phone-step';
 const LOGIN_TOAST_ID = 'login';
 
 export function LoginForm({ role }: { role: OtpLoginRole }) {
-  const router = useRouter();
   const [phone, setPhone] = useState('');
   const [sentTo, setSentTo] = useState('');
   const [isOtpStep, setIsOtpStep] = useState(false);
@@ -77,7 +75,7 @@ export function LoginForm({ role }: { role: OtpLoginRole }) {
         throw failure;
       }
       setIsLoggedIn(true);
-      router.replace(LANDING_PATHS.home);
+      window.location.replace(ROLE_HOME[role]);
     });
   }
 

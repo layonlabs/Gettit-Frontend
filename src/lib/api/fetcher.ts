@@ -1,7 +1,9 @@
 import type { AxiosRequestConfig } from 'axios';
 import { axiosClient } from '@/config/axios.config';
-import { MAINTENANCE_CODE, NO_CONNECTION_ERROR, REQUEST_FAILED_ERROR } from '@/constants/app.constants';
+import { ROLE_LOGIN } from '@/constants/access.constants';
+import { MAINTENANCE_CODE, NO_CONNECTION_ERROR, NOT_LOGGED_IN_STATUS, REQUEST_FAILED_ERROR } from '@/constants/app.constants';
 import { MAINTENANCE_PATH } from '@/constants/paths.constants';
+import { getRequiredRole } from '@/lib/route-access.utils';
 
 export class ApiClientError extends Error {
   constructor(
@@ -22,6 +24,8 @@ async function fetcher<T>(config: AxiosRequestConfig): Promise<T> {
 
   if (res.status < 200 || res.status >= 300) {
     if (res.data?.code === MAINTENANCE_CODE) window.location.assign(MAINTENANCE_PATH);
+    const requiredRole = getRequiredRole(window.location.pathname);
+    if (res.status === NOT_LOGGED_IN_STATUS && requiredRole) window.location.assign(ROLE_LOGIN[requiredRole]);
     throw new ApiClientError(res.data?.error || REQUEST_FAILED_ERROR, res.status, res.data?.code, res.data?.retryAfterSeconds);
   }
 

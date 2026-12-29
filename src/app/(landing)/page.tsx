@@ -1,20 +1,21 @@
-import { Logo } from '@/components/shared/logo';
 import { appConfig } from '@/config/app.config';
 import { LANDING_PATHS } from '@/constants/paths.constants';
+import { getVisitor } from '@/lib/auth-guard';
 import { buildPageMetadata } from '@/lib/seo.utils';
-import { BackendStatus } from './_components/backend-status';
-import { LoginStatus } from './_components/login-status';
+import { ForShopsSection } from './_components/for-shops-section';
+import { HeroSection } from './_components/hero-section';
+import { HowItWorksSection } from './_components/how-it-works-section';
 
 export const metadata = buildPageMetadata({ title: appConfig.name, description: appConfig.description, path: LANDING_PATHS.home });
 
-export default function HomePage() {
+export default async function LandingPage() {
+  const user = await getVisitor();
+
   return (
-    <main className="flex min-h-dvh flex-col items-center justify-center gap-2">
-      <h1>
-        <Logo />
-      </h1>
-      <BackendStatus />
-      <LoginStatus />
-    </main>
+    <>
+      <HeroSection user={user} />
+      <HowItWorksSection />
+      <ForShopsSection />
+    </>
   );
 }

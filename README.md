@@ -11,13 +11,15 @@ npm install
 cp .env.example .env
 ```
 
+Put Gettit's Google browser key in `NEXT_PUBLIC_GOOGLE_MAPS_BROWSER_KEY` in `.env`.
+
 Start the backend first (see `Gettit-Backend/README.md`), then:
 
 ```sh
 npm run dev
 ```
 
-Open http://localhost:3000. It should show "Backend connected". Log in at `/login` (customer) or `/business/login` (shop). The OTP is printed in the backend terminal.
+Open http://localhost:3000. Log in at `/login` (customer) or `/business/login` (shop). The OTP is printed in the backend terminal.
 
 ## Changing the look
 
@@ -34,7 +36,8 @@ Built from the `Dockerfile`. The `staging` branch goes to staging, and `main` wi
 | `APP_ENV` | `staging`, which hides the site from Google |
 | `FRONTEND_URL` | the address people open |
 | `BACKEND_URL` | the backend's address |
+| `NEXT_PUBLIC_GOOGLE_MAPS_BROWSER_KEY` | public key that only draws the map. The secret key goes in the backend |
 
-- Set all three for both build and runtime. They are fixed when the site is built, so changing one needs a new deploy, not only a restart.
+- Set them all for both build and runtime. They are fixed when the site is built, so changing one needs a new deploy, not only a restart.
 - Do not set `NODE_ENV`. The `Dockerfile` does it.
 - Port: `3000`.
