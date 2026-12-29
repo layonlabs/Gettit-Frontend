@@ -8,7 +8,7 @@ import { ShopCard } from '@/components/shared/shop-card';
 import { Button } from '@/components/ui/button';
 import { REQUEST_FAILED_ERROR } from '@/constants/app.constants';
 import { SHOP_PATHS } from '@/constants/paths.constants';
-import { LEAVE_FORM_CODES, REGISTER_STEPS } from '@/constants/shop.constants';
+import { LEAVE_FORM_CODES, REGISTER_STEPS, RegisterStep } from '@/constants/shop.constants';
 import { ADDRESS_TITLE, REGISTER_STEP_TITLES } from '@/data/shops.data';
 import { useShopDraft } from '@/hooks/use-shop-draft';
 import { ApiClientError } from '@/lib/api/fetcher';
@@ -25,8 +25,8 @@ import { StepBar } from './step-bar';
 
 const REGISTER_TOAST_ID = 'register-shop';
 const LAST_STEP = REGISTER_STEPS.length - 1;
-const LOCATION_STEP = REGISTER_STEPS.findIndex(({ key }) => key === 'location');
-const HOURS_STEP = REGISTER_STEPS.findIndex(({ key }) => key === 'hours');
+const LOCATION_STEP = REGISTER_STEPS.findIndex(({ key }) => key === RegisterStep.LOCATION);
+const HOURS_STEP = REGISTER_STEPS.findIndex(({ key }) => key === RegisterStep.HOURS);
 
 interface RegisterFormProps {
   owner: LoggedInUser;

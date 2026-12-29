@@ -1,18 +1,10 @@
 'use client';
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import type { LucideIcon } from 'lucide-react';
+import type { MenuAction } from '@/types/ui.types';
 
 const GAP = 6;
 const EDGE = 8;
-
-export interface MenuAction {
-  label: string;
-  icon: LucideIcon;
-  isDanger?: boolean;
-  confirm?: { question: string; yes: string; no: string };
-  onSelect: () => void;
-}
 
 interface ActionMenuProps {
   anchor: HTMLElement;

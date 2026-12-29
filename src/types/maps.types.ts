@@ -3,3 +3,8 @@ export interface FoundPlace {
   name: string;
   address: string;
 }
+
+export interface MapPoint {
+  lat: number;
+  lng: number;
+}

@@ -25,6 +25,7 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
+  --color-overlay: var(--overlay);
   --color-scene-sky: var(--scene-sky);
   --color-scene-far: var(--scene-far);
   --color-scene-far-window: var(--scene-far-window);

@@ -9,11 +9,9 @@ import { LANDING_PATHS, MAINTENANCE_PATH } from '@/constants/paths.constants';
 import { authServerApi } from '@/lib/api/auth-server.api';
 import { ApiClientError } from '@/lib/api/fetcher';
 import { getHome } from '@/lib/route-access.utils';
+import { buildPrivateMetadata } from '@/lib/seo.utils';
 
-export const metadata: Metadata = {
-  title: `Maintenance | ${appConfig.name}`,
-  robots: { index: false, follow: false },
-};
+export const metadata: Metadata = buildPrivateMetadata('Maintenance');
 
 async function findHome(): Promise<string | null> {
   const source = await headers();

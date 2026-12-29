@@ -6,6 +6,7 @@ import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { fieldBox, FOCUS_WITHIN, OPTION, POPUP } from '@/components/ui/field-styles';
 import { Spinner } from '@/components/ui/spinner';
 import { mapsConfig } from '@/config/maps.config';
+import { PlaceSearchStatus } from '@/constants/address.constants';
 import { mapsApi } from '@/lib/api/maps.api';
 import type { FoundPlace } from '@/types/maps.types';
 import type { Coordinates } from '@/types/shop.types';
@@ -16,16 +17,21 @@ interface PlaceSearchProps {
   onProblem: (message: string) => void;
 }
 
-type SearchStatus = 'idle' | 'searching' | 'none' | 'opening';
-
 function newSessionToken(): string {
   return Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 
+const PLACE_SEARCH_TEXT = {
+  [PlaceSearchStatus.IDLE]: '',
+  [PlaceSearchStatus.OPENING]: '',
+  [PlaceSearchStatus.SEARCHING]: 'Searching…',
+  [PlaceSearchStatus.NONE]: 'No places found. Try a nearby street or area.',
+};
+
 export function PlaceSearch({ hasError, onFound, onProblem }: PlaceSearchProps) {
   const [text, setText] = useState('');
   const [isSearching, setIsSearching] = useState(false);
-  const [status, setStatus] = useState<SearchStatus>('idle');
+  const [status, setStatus] = useState(PlaceSearchStatus.IDLE);
   const [places, setPlaces] = useState<FoundPlace[]>([]);
   const box = useRef<HTMLDivElement>(null);
   const sessionToken = useRef('');
@@ -42,12 +48,12 @@ export function PlaceSearch({ hasError, onFound, onProblem }: PlaceSearchProps) 
           if (!isCurrent) return;
           showProblem('');
           setPlaces(found.places);
-          setStatus(found.places.length ? 'idle' : 'none');
+          setStatus(found.places.length ? PlaceSearchStatus.IDLE : PlaceSearchStatus.NONE);
         },
         (failure: Error) => {
           if (!isCurrent) return;
           setPlaces([]);
-          setStatus('idle');
+          setStatus(PlaceSearchStatus.IDLE);
           showProblem(failure.message);
         },
       );
@@ -63,18 +69,18 @@ export function PlaceSearch({ hasError, onFound, onProblem }: PlaceSearchProps) 
     sessionToken.current = '';
     setIsSearching(false);
     setPlaces([]);
-    setStatus('opening');
+    setStatus(PlaceSearchStatus.OPENING);
     try {
       onFound(await mapsApi.findPlace(placeId, token));
     } catch (failure) {
       onProblem((failure as Error).message);
     } finally {
-      setStatus((current) => (current === 'opening' ? 'idle' : current));
+      setStatus((current) => (current === PlaceSearchStatus.OPENING ? PlaceSearchStatus.IDLE : current));
     }
   }
 
-  const isFieldBusy = status === 'opening' || (status === 'searching' && places.length > 0);
-  const message = places.length ? '' : { idle: '', opening: '', searching: 'Searching…', none: 'No places found. Try a nearby street or area.' }[status];
+  const isFieldBusy = status === PlaceSearchStatus.OPENING || (status === PlaceSearchStatus.SEARCHING && places.length > 0);
+  const message = places.length ? '' : PLACE_SEARCH_TEXT[status];
 
   return (
     <Autocomplete.Root
@@ -87,7 +93,7 @@ export function PlaceSearch({ hasError, onFound, onProblem }: PlaceSearchProps) 
         if (reason === 'item-press') return;
         setIsSearching(true);
         const isLongEnough = value.trim().length >= mapsConfig.search.minLetters;
-        setStatus(isLongEnough ? 'searching' : 'idle');
+        setStatus(isLongEnough ? PlaceSearchStatus.SEARCHING : PlaceSearchStatus.IDLE);
         if (!isLongEnough) setPlaces([]);
       }}
     >
@@ -111,7 +117,7 @@ export function PlaceSearch({ hasError, onFound, onProblem }: PlaceSearchProps) 
             <Autocomplete.Status>
               {message && (
                 <span className="flex min-h-28 flex-col items-center justify-center gap-2.5 px-3 text-center text-sm text-balance text-muted-foreground">
-                  {status === 'searching' && <Spinner className="size-7 text-foreground" />}
+                  {status === PlaceSearchStatus.SEARCHING && <Spinner className="size-7 text-foreground" />}
                   {message}
                 </span>
               )}

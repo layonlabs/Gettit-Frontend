@@ -11,7 +11,8 @@ import { CUSTOMER_PATHS, LANDING_PATHS, SHOP_PATHS } from '@/constants/paths.con
 import { authApi } from '@/lib/api/auth.api';
 import { showMobile } from '@/lib/phone.utils';
 import type { LoggedInUser } from '@/types/auth.types';
-import { ActionMenu, type MenuAction } from './action-menu';
+import type { MenuAction } from '@/types/ui.types';
+import { ActionMenu } from './action-menu';
 
 interface AccountMenuProps {
   user: LoggedInUser;

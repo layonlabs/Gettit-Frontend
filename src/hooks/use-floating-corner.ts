@@ -1,17 +1,15 @@
 import { useCallback, useState, useSyncExternalStore } from 'react';
+import { FloatingCorner } from '@/constants/app.constants';
 
 const STORAGE_KEY = 'gettit.floating-corner';
-const CORNERS = ['top-left', 'top-right', 'bottom-left', 'bottom-right'] as const;
-const DEFAULT_CORNER = 'bottom-right';
-
-export type FloatingCorner = (typeof CORNERS)[number];
+const DEFAULT_CORNER = FloatingCorner.BOTTOM_RIGHT;
 
 const subscribe = () => () => {};
 
 function readCorner(): FloatingCorner {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
-    return CORNERS.find((corner) => corner === saved) ?? DEFAULT_CORNER;
+    return Object.values(FloatingCorner).find((corner) => corner === saved) ?? DEFAULT_CORNER;
   } catch {
     return DEFAULT_CORNER;
   }

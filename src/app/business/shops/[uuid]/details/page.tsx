@@ -1,17 +1,14 @@
 import { Clock, Lock, MapPin, Phone } from 'lucide-react';
 import type { Metadata } from 'next';
 import { ShopCard } from '@/components/shared/shop-card';
-import { appConfig } from '@/config/app.config';
 import { ShopStatus } from '@/constants/shop.constants';
 import { requireShopOwner } from '@/lib/auth-guard';
 import { requireMyShop } from '@/lib/my-shops';
 import { showMobile } from '@/lib/phone.utils';
+import { buildPrivateMetadata } from '@/lib/seo.utils';
 import { showDays, showTimes } from '@/lib/shop-hours.utils';
 
-export const metadata: Metadata = {
-  title: `Shop details | ${appConfig.name}`,
-  robots: { index: false, follow: false },
-};
+export const metadata: Metadata = buildPrivateMetadata('Shop details');
 
 export default async function ShopDetailsPage({ params }: { params: Promise<{ uuid: string }> }) {
   await requireShopOwner();

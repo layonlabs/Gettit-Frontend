@@ -9,9 +9,10 @@ import { useCountdown } from '@/hooks/use-countdown';
 import { authApi } from '@/lib/api/auth.api';
 import { ApiClientError } from '@/lib/api/fetcher';
 import { showWait } from '@/lib/time.utils';
+import type { AdminPasswordErrors } from '@/types/auth.types';
 import { adminPasswordSchema } from '@/validators/auth.validators';
 import { AdminCodeStep } from './admin-code-step';
-import { AdminPasswordStep, type AdminPasswordErrors } from './admin-password-step';
+import { AdminPasswordStep } from './admin-password-step';
 
 const LOGIN_TOAST_ID = 'login';
 

@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
-import { appConfig } from '@/config/app.config';
 import { ShopStatus } from '@/constants/shop.constants';
 import { SHOP_GET_READY, SHOP_NEXT_STEPS, SHOP_STATUS_TEXT } from '@/data/shops.data';
 import { requireShopOwner } from '@/lib/auth-guard';
 import { requireMyShop } from '@/lib/my-shops';
 import { showMobile } from '@/lib/phone.utils';
+import { buildPrivateMetadata } from '@/lib/seo.utils';
 import { ProgressSteps } from '../../_components/progress-steps';
-import { ShopFront } from '../../_components/shop-front';
+import { ShopFront } from '@/components/shared/shop-front';
 
 interface ShopPageProps {
   params: Promise<{ uuid: string }>;
@@ -14,7 +14,7 @@ interface ShopPageProps {
 
 export async function generateMetadata({ params }: ShopPageProps): Promise<Metadata> {
   const { name } = await requireMyShop((await params).uuid);
-  return { title: `${name} | ${appConfig.name}`, robots: { index: false, follow: false } };
+  return buildPrivateMetadata(name);
 }
 
 export default async function ShopPage({ params }: ShopPageProps) {

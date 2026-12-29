@@ -14,6 +14,15 @@ export const BAD_REQUEST_STATUS = 400;
 
 export const NOT_LOGGED_IN_STATUS = 401;
 
+export const NOT_FOUND_STATUS = 404;
+
 export const SERVER_REQUEST_TIMEOUT_MS = 3000;
 
 export const DEFAULT_COUNTRY = 'IN';
+
+export enum FloatingCorner {
+  TOP_LEFT = 'top-left',
+  TOP_RIGHT = 'top-right',
+  BOTTOM_LEFT = 'bottom-left',
+  BOTTOM_RIGHT = 'bottom-right',
+}

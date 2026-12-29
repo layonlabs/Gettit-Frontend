@@ -1,13 +1,10 @@
 import type { Metadata } from 'next';
-import { appConfig } from '@/config/app.config';
 import { UserRole } from '@/constants/auth.constants';
 import { requireRole } from '@/lib/auth-guard';
 import { showMobile } from '@/lib/phone.utils';
+import { buildPrivateMetadata } from '@/lib/seo.utils';
 
-export const metadata: Metadata = {
-  title: `Your account | ${appConfig.name}`,
-  robots: { index: false, follow: false },
-};
+export const metadata: Metadata = buildPrivateMetadata('Your account');
 
 export default async function AccountPage() {
   const user = await requireRole(UserRole.CUSTOMER);

@@ -1,4 +1,4 @@
-import type { ShopStatus } from '@/constants/shop.constants';
+import type { ShopMemberRole, ShopStatus } from '@/constants/shop.constants';
 
 export interface Coordinates {
   latitude: number;
@@ -35,13 +35,11 @@ export interface ShopLocationBody extends Coordinates {
   pincode: string;
 }
 
-export interface ShopHoursBody {
+export interface ShopHours {
   opensAt: string;
   closesAt: string;
   closedDays: number[];
 }
-
-export type ShopDraftStep = 'details' | 'location' | 'hours';
 
 export interface ShopDraft {
   uuid: string;
@@ -60,21 +58,21 @@ export interface ShopDraft {
   longitude: number | null;
 }
 
-export interface MyShop {
+export interface RegisteredShop extends ShopHours {
   uuid: string;
   name: string;
   phone: string;
   status: ShopStatus;
-  rejectionReason: string | null;
-  memberRole: 'owner' | 'staff';
-  opensAt: string;
-  closesAt: string;
-  closedDays: number[];
   addressLine1: string;
   addressLine2: string | null;
   area: string;
   city: string;
   pincode: string;
+}
+
+export interface MyShop extends RegisteredShop {
+  rejectionReason: string | null;
+  memberRole: ShopMemberRole;
 }
 
 export type ShopCardDetails = Omit<MyShop, 'uuid' | 'phone' | 'status' | 'rejectionReason' | 'memberRole'>;
@@ -95,5 +93,12 @@ export interface RegisterStepProps {
 
 export interface MyShops {
   shops: MyShop[];
+  hasMore: boolean;
+  toFix: number;
   draft: ShopDraft | null;
+}
+
+export interface IndiaTime {
+  day: number;
+  minutes: number;
 }

@@ -23,6 +23,8 @@
   --destructive: #b42318;
   --destructive-foreground: #ffffff;
 
+  --overlay: #0b1020a6;
+
   --border: #dcdfe8;
   --input: #8b93a7;
   --ring: #1f2a4d;
@@ -73,6 +75,8 @@
 
   --destructive: #ff8f85;
   --destructive-foreground: #171717;
+
+  --overlay: #04070fbf;
 
   --border: #303a57;
   --input: #7d87a6;

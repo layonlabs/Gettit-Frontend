@@ -3,12 +3,13 @@
 import { Camera, Eye, ImagePlus, Pencil, Plus, Star, Trash2, X } from 'lucide-react';
 import Image from 'next/image';
 import { useCallback, useRef, useState } from 'react';
-import { ActionMenu, type MenuAction } from '@/components/shared/action-menu';
+import { ActionMenu } from '@/components/shared/action-menu';
 import { FieldError } from '@/components/shared/field-error';
 import { FieldLabel } from '@/components/shared/field-label';
 import { appConfig } from '@/config/app.config';
 import { PHOTO_ERRORS, SHOP_PHOTO_TYPES } from '@/constants/shop.constants';
 import type { ShopPhoto } from '@/types/shop.types';
+import type { MenuAction } from '@/types/ui.types';
 
 const MAX_PHOTOS = appConfig.maxShopPhotos;
 

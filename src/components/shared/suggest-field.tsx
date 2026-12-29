@@ -2,8 +2,7 @@
 
 import { Autocomplete } from '@base-ui/react/autocomplete';
 import { fieldBox, FOCUS_WITHIN, OPTION, POPUP } from '@/components/ui/field-styles';
-import { FieldError } from './field-error';
-import { FieldLabel } from './field-label';
+import { FieldFrame, fieldProps } from './field-frame';
 
 interface SuggestFieldProps {
   id: string;
@@ -18,22 +17,14 @@ interface SuggestFieldProps {
 }
 
 export function SuggestField({ id, label, value, suggestions, maxLength, placeholder, error, required, onChange }: SuggestFieldProps) {
-  const errorId = `${id}-error`;
-
   return (
-    <div>
-      <FieldLabel htmlFor={id} isRequired={required}>
-        {label}
-      </FieldLabel>
+    <FieldFrame id={id} label={label} error={error} required={required}>
       <Autocomplete.Root items={suggestions} value={value} onValueChange={onChange} openOnInputClick>
         <div className={`${fieldBox(!!error)} ${FOCUS_WITHIN}`}>
           <Autocomplete.Input
-            id={id}
+            {...fieldProps({ id, error, required })}
             maxLength={maxLength}
             placeholder={placeholder}
-            aria-required={required}
-            aria-invalid={!!error}
-            aria-describedby={error ? errorId : undefined}
             className="h-full min-w-0 flex-1 bg-transparent px-3.5 outline-none placeholder:text-muted-foreground"
           />
         </div>
@@ -51,7 +42,6 @@ export function SuggestField({ id, label, value, suggestions, maxLength, placeho
           </Autocomplete.Positioner>
         </Autocomplete.Portal>
       </Autocomplete.Root>
-      {error && <FieldError id={errorId}>{error}</FieldError>}
-    </div>
+    </FieldFrame>
   );
 }

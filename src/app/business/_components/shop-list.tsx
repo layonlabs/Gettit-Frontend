@@ -1,17 +1,35 @@
+'use client';
+
 import { Plus } from 'lucide-react';
 import Link from 'next/link';
 import { FloatingAddLink } from '@/components/shared/floating-add-link';
+import { LoadMore } from '@/components/shared/load-more';
 import { buttonStyle } from '@/components/ui/button';
 import { SHOP_PATHS } from '@/constants/paths.constants';
-import { REGISTER_STEPS, ShopStatus } from '@/constants/shop.constants';
-import { SHOP_LIST_ORDER, SHOP_STATUS_TEXT, UNFINISHED_STEPS } from '@/data/shops.data';
+import { REGISTER_STEPS } from '@/constants/shop.constants';
+import { SHOP_STATUS_TEXT, UNFINISHED_STEPS } from '@/data/shops.data';
+import { useInfiniteList } from '@/hooks/use-infinite-list';
+import { shopsApi } from '@/lib/api/shops.api';
 import { countFinishedSteps } from '@/lib/shop-registration.utils';
-import type { MyShops } from '@/types/shop.types';
+import type { ListPage } from '@/types/list.types';
+import type { MyShop, ShopDraft } from '@/types/shop.types';
 import { ShopTile } from './shop-tile';
 
-export function ShopList({ shops, draft, ownerName }: MyShops & { ownerName: string }) {
-  const sorted = shops.toSorted((a, b) => SHOP_LIST_ORDER.indexOf(a.status) - SHOP_LIST_ORDER.indexOf(b.status));
-  const waiting = shops.filter(({ status }) => status === ShopStatus.REJECTED).length + (draft ? 1 : 0);
+async function loadAfter(uuid: string): Promise<ListPage<MyShop>> {
+  const { shops, hasMore } = await shopsApi.listAfter(uuid);
+  return { items: shops, hasMore };
+}
+
+interface ShopListProps {
+  firstPage: ListPage<MyShop>;
+  toFix: number;
+  draft: ShopDraft | null;
+  ownerName: string;
+}
+
+export function ShopList({ firstPage, toFix, draft, ownerName }: ShopListProps) {
+  const { items, more } = useInfiniteList(firstPage, loadAfter);
+  const waiting = toFix + (draft ? 1 : 0);
   const finished = countFinishedSteps(draft);
 
   return (
@@ -43,12 +61,13 @@ export function ShopList({ shops, draft, ownerName }: MyShops & { ownerName: str
             />
           </li>
         )}
-        {sorted.map(({ uuid, name, area, city, status }) => (
+        {items.map(({ uuid, name, area, city, status }) => (
           <li key={uuid}>
             <ShopTile href={`${SHOP_PATHS.shops}/${uuid}`} name={name} place={`${area}, ${city}`} status={status} {...SHOP_STATUS_TEXT[status]} />
           </li>
         ))}
       </ul>
+      <LoadMore {...more} />
 
       {!draft && <FloatingAddLink href={SHOP_PATHS.register} label="Add shop" />}
     </div>

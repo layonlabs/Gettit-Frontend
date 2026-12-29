@@ -1,12 +1,9 @@
 import type { Metadata } from 'next';
 import { LoginScreen } from '@/components/auth/login-screen';
-import { appConfig } from '@/config/app.config';
 import { UserRole } from '@/constants/auth.constants';
+import { buildPrivateMetadata } from '@/lib/seo.utils';
 
-export const metadata: Metadata = {
-  title: `Admin login | ${appConfig.name}`,
-  robots: { index: false, follow: false },
-};
+export const metadata: Metadata = buildPrivateMetadata('Admin login');
 
 export default function AdminLoginPage() {
   return <LoginScreen role={UserRole.ADMIN} />;

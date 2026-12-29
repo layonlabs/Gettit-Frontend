@@ -4,11 +4,9 @@ import { PrintShopScene } from '@/components/shared/print-shop-scene';
 import { appConfig } from '@/config/app.config';
 import { UserRole } from '@/constants/auth.constants';
 import { requireRole } from '@/lib/auth-guard';
+import { buildPrivateMetadata } from '@/lib/seo.utils';
 
-export const metadata: Metadata = {
-  title: `Home | ${appConfig.name}`,
-  robots: { index: false, follow: false },
-};
+export const metadata: Metadata = buildPrivateMetadata('Home');
 
 export default async function CustomerHomePage() {
   const user = await requireRole(UserRole.CUSTOMER);

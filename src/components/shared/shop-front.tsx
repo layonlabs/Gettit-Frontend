@@ -70,7 +70,7 @@ export function ShopFront({ name, status, isClose = false, className }: ShopFron
 
       {name && (
         <foreignObject x="54" y="28" width="212" height="35">
-          <p className={`truncate text-center leading-[35px] font-bold ${look ? 'text-scene-sign-text' : 'text-foreground'} ${getNameSize(name)}`}>{name}</p>
+          <p className={`truncate text-center leading-8.75 font-bold ${look ? 'text-scene-sign-text' : 'text-foreground'} ${getNameSize(name)}`}>{name}</p>
         </foreignObject>
       )}
     </svg>

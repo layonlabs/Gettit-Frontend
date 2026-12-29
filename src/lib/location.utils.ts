@@ -15,3 +15,7 @@ export function findMyLocation(maxAccuracyMeters = mapsConfig.myLocation.maxAccu
     );
   });
 }
+
+export const googleMapsLink = ({ latitude, longitude }: Coordinates) => `https://www.google.com/maps/search/?api=1&query=${latitude},${longitude}`;
+
+export const streetViewLink = ({ latitude, longitude }: Coordinates) => `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${latitude},${longitude}`;

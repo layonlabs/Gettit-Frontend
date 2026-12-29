@@ -4,6 +4,7 @@ import { CheckField } from '@/components/shared/check-field';
 import { FieldError } from '@/components/shared/field-error';
 import { SelectField } from '@/components/shared/select-field';
 import { REGISTER_ERRORS, USUAL_OPEN_HOURS, WEEKDAYS } from '@/constants/shop.constants';
+import { showCount } from '@/lib/common.utils';
 import { ALL_DAY, closingTimes, countOpenHours, HALF_HOURS, isAllDay, showTime } from '@/lib/shop-hours.utils';
 import { EMPTY_REGISTRATION } from '@/lib/shop-registration.utils';
 import type { RegisterStepProps } from '@/types/shop.types';
@@ -66,7 +67,7 @@ export function HoursStep({ form, onChange }: RegisterStepProps) {
       {hours > 0 && isUnusual && (
         <p role="status" className="flex items-start gap-2.5 rounded-md bg-muted px-4 py-3.5">
           <TriangleAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
-          That&apos;s {hours} {hours === 1 ? 'hour' : 'hours'} a day. Please check AM and PM.
+          That&apos;s {showCount(hours, 'hour')} a day. Please check AM and PM.
         </p>
       )}
     </>

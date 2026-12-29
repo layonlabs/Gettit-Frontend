@@ -1,15 +1,6 @@
 import { WEEKDAYS } from '@/constants/shop.constants';
-
-export interface ShopHours {
-  opensAt: string;
-  closesAt: string;
-  closedDays: number[];
-}
-
-export interface IndiaTime {
-  day: number;
-  minutes: number;
-}
+import type { IndiaTime, ShopHours } from '@/types/shop.types';
+import type { SelectOption } from '@/types/ui.types';
 
 const MIDNIGHT = '00:00';
 export const ALL_DAY = { opensAt: MIDNIGHT, closesAt: '24:00' };
@@ -38,7 +29,7 @@ export function countOpenHours(opensAt: string, closesAt: string): number {
   return ((toMinutes(closesAt) - toMinutes(opensAt) + DAY_MINUTES) % DAY_MINUTES) / 60;
 }
 
-export function closingTimes(opensAt: string, closesAt: string): { value: string; label: string }[] {
+export function closingTimes(opensAt: string, closesAt: string): SelectOption[] {
   const start = HALF_HOURS.indexOf(opensAt);
   return [...HALF_HOURS.slice(start + 1), ...HALF_HOURS.slice(0, start + 1)]
     .filter((time) => time !== opensAt || time === closesAt)

@@ -1,3 +1,10 @@
+export enum PlaceSearchStatus {
+  IDLE = 'idle',
+  SEARCHING = 'searching',
+  NONE = 'none',
+  OPENING = 'opening',
+}
+
 export const INDIAN_STATES = [
   'Andhra Pradesh',
   'Arunachal Pradesh',

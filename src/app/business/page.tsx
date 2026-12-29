@@ -5,8 +5,8 @@ import { loadMyShops } from '@/lib/my-shops';
 
 export default async function ShopHomePage() {
   await requireShopOwner();
-  const { shops, draft } = await loadMyShops();
+  const { shops, hasMore, draft } = await loadMyShops();
   if (shops.length === 0 && !draft) redirect(SHOP_PATHS.register);
-  if (shops.length === 1 && !draft) redirect(`${SHOP_PATHS.shops}/${shops[0].uuid}`);
+  if (shops.length === 1 && !hasMore && !draft) redirect(`${SHOP_PATHS.shops}/${shops[0].uuid}`);
   redirect(SHOP_PATHS.shops);
 }

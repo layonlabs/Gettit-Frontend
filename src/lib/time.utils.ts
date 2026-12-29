@@ -1,7 +1,22 @@
+import { showCount } from './common.utils';
+
 export function showWait(seconds: number): string {
-  if (seconds < 60) return `${seconds} ${seconds === 1 ? 'second' : 'seconds'}`;
+  if (seconds < 60) return showCount(seconds, 'second');
   const minutes = Math.ceil(seconds / 60);
-  if (minutes < 60) return `${minutes} ${minutes === 1 ? 'minute' : 'minutes'}`;
+  if (minutes < 60) return showCount(minutes, 'minute');
   const hours = Math.ceil(minutes / 60);
-  return `${hours} ${hours === 1 ? 'hour' : 'hours'}`;
+  return showCount(hours, 'hour');
+}
+
+const INDIA_DATE = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' });
+
+export const showDate = (time: string) => INDIA_DATE.format(new Date(time));
+
+export const hoursSince = (time: string) => Math.max(0, Date.now() - Date.parse(time)) / 3_600_000;
+
+export function showTimeSince(time: string): string {
+  const hours = hoursSince(time);
+  const [amount, unit] = hours >= 24 ? [hours / 24, 'day'] : hours >= 1 ? [hours, 'hour'] : [hours * 60, 'minute'];
+  const whole = Math.floor(amount);
+  return whole === 0 ? 'Just now' : showCount(whole, unit);
 }

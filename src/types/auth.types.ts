@@ -33,3 +33,5 @@ export interface AdminCode {
   loginToken: string;
   code: string;
 }
+
+export type AdminPasswordErrors = Partial<AdminPassword>;

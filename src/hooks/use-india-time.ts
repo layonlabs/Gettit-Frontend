@@ -1,5 +1,6 @@
 import { useMemo, useSyncExternalStore } from 'react';
-import { getIndiaTime, type IndiaTime } from '@/lib/shop-hours.utils';
+import { getIndiaTime } from '@/lib/shop-hours.utils';
+import type { IndiaTime } from '@/types/shop.types';
 
 const REFRESH_MS = 30_000;
 

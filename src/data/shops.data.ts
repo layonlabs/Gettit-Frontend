@@ -1,5 +1,5 @@
 import { Banknote, ClipboardList, IdCard, LayoutDashboard, Tags } from 'lucide-react';
-import { ShopStatus } from '@/constants/shop.constants';
+import { RegisterStep, ShopStatus } from '@/constants/shop.constants';
 
 export const REGISTER_STEP_TITLES = [
   { title: 'Tell us about your shop', text: 'Takes about 3 minutes. Each step is saved, so you can stop and finish later.' },
@@ -9,10 +9,10 @@ export const REGISTER_STEP_TITLES = [
 ];
 
 export const UNFINISHED_STEPS = {
-  shop: { text: 'Your shop name and phone', action: 'Add your shop' },
-  location: { text: 'Where customers will find you', action: 'Add your location' },
-  hours: { text: 'When customers can order', action: 'Add opening hours' },
-  confirm: { text: 'See your details and agree to the terms', action: 'Confirm and register' },
+  [RegisterStep.SHOP]: { text: 'Your shop name and phone', action: 'Add your shop' },
+  [RegisterStep.LOCATION]: { text: 'Where customers will find you', action: 'Add your location' },
+  [RegisterStep.HOURS]: { text: 'When customers can order', action: 'Add opening hours' },
+  [RegisterStep.CONFIRM]: { text: 'See your details and agree to the terms', action: 'Confirm and register' },
 };
 
 export const ADDRESS_TITLE = { title: "What's your shop's address?", text: 'Add your shop number, and check that the rest is right.' };
@@ -35,8 +35,6 @@ export const SHOP_GET_READY = [
   { title: 'Bank account details', icon: Banknote },
   { title: 'Your printing prices', icon: Tags },
 ];
-
-export const SHOP_LIST_ORDER = [ShopStatus.REJECTED, ShopStatus.APPROVED, ShopStatus.PENDING];
 
 export const SHOP_TABS = [
   { label: 'Overview', icon: LayoutDashboard, path: '' },

@@ -1,6 +1,6 @@
 'use client';
 
-import { APILoadingStatus, APIProvider, Map, useApiLoadingStatus } from '@vis.gl/react-google-maps';
+import { APIProvider, Map } from '@vis.gl/react-google-maps';
 import { LocateFixed, MapPin } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { FieldError } from '@/components/shared/field-error';
@@ -9,14 +9,14 @@ import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import { mapsConfig } from '@/config/maps.config';
 import { BAD_REQUEST_STATUS } from '@/constants/app.constants';
+import { useMapFailure } from '@/hooks/use-map-failure';
 import { ApiClientError } from '@/lib/api/fetcher';
 import { mapsApi } from '@/lib/api/maps.api';
 import { findMyLocation } from '@/lib/location.utils';
 import type { AddressParts } from '@/types/address.types';
+import type { MapPoint } from '@/types/maps.types';
 import type { Coordinates } from '@/types/shop.types';
 import { PlaceSearch } from './place-search';
-
-type MapPoint = { lat: number; lng: number };
 
 interface MapPickerProps {
   error?: string;
@@ -26,7 +26,7 @@ interface MapPickerProps {
 }
 
 function MapPickerFields({ error, fallback, onOpen, onConfirm }: MapPickerProps) {
-  const status = useApiLoadingStatus();
+  const hasMapFailed = useMapFailure();
   const [spot, setSpot] = useState<MapPoint | null>(null);
   const [isFinding, setIsFinding] = useState(false);
   const [isConfirming, setIsConfirming] = useState(false);
@@ -42,7 +42,7 @@ function MapPickerFields({ error, fallback, onOpen, onConfirm }: MapPickerProps)
     mapCard.current?.scrollIntoView({ block: 'center' });
   }, [spot]);
 
-  if (status === APILoadingStatus.FAILED || status === APILoadingStatus.AUTH_FAILURE) return fallback;
+  if (hasMapFailed) return fallback;
 
   function openMap({ latitude, longitude }: Coordinates) {
     const at = { lat: latitude, lng: longitude };

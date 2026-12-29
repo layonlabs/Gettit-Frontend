@@ -4,14 +4,32 @@ export enum ShopStatus {
   REJECTED = 'rejected',
 }
 
+export enum ShopMemberRole {
+  OWNER = 'owner',
+  STAFF = 'staff',
+}
+
+export enum RegisterStep {
+  SHOP = 'shop',
+  LOCATION = 'location',
+  HOURS = 'hours',
+  CONFIRM = 'confirm',
+}
+
+export enum ShopDraftStep {
+  DETAILS = 'details',
+  LOCATION = 'location',
+  HOURS = 'hours',
+}
+
 export const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
 export const REGISTER_STEPS = [
-  { key: 'shop', label: 'Shop' },
-  { key: 'location', label: 'Location' },
-  { key: 'hours', label: 'Hours' },
-  { key: 'confirm', label: 'Confirm' },
-] as const;
+  { key: RegisterStep.SHOP, label: 'Shop' },
+  { key: RegisterStep.LOCATION, label: 'Location' },
+  { key: RegisterStep.HOURS, label: 'Hours' },
+  { key: RegisterStep.CONFIRM, label: 'Confirm' },
+];
 
 export const LEAVE_FORM_CODES = ['DRAFT_EXISTS', 'NOT_DRAFT', 'SHOP_NOT_FOUND', 'OWNER_DETAILS_NEEDED'];
 
@@ -40,5 +58,11 @@ export const PHOTO_ERRORS = {
   type: 'Please choose a JPG, PNG or WebP picture.',
   unreadable: "We couldn't open that picture. Please try another one.",
 } as const;
+
+export const REASON_MAX_LENGTH = 300;
+
+export const SHOP_SEARCH_MAX_LENGTH = 80;
+
+export const REASON_ERROR = 'Please write what the shop owner needs to fix.';
 
 export const USUAL_OPEN_HOURS = { min: 2, max: 15 };

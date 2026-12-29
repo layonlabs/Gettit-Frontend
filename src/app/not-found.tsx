@@ -2,14 +2,11 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { StatusPage } from '@/components/shared/status-page';
 import { buttonStyle } from '@/components/ui/button';
-import { appConfig } from '@/config/app.config';
 import { getVisitor } from '@/lib/auth-guard';
 import { getHome } from '@/lib/route-access.utils';
+import { buildPrivateMetadata } from '@/lib/seo.utils';
 
-export const metadata: Metadata = {
-  title: `Page not found | ${appConfig.name}`,
-  robots: { index: false, follow: false },
-};
+export const metadata: Metadata = buildPrivateMetadata('Page not found');
 
 export default async function NotFound() {
   const user = await getVisitor();

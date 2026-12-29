@@ -3,16 +3,23 @@
 import { Plus } from 'lucide-react';
 import Link from 'next/link';
 import { useRef, useState, type PointerEvent } from 'react';
-import { useFloatingCorner, type FloatingCorner } from '@/hooks/use-floating-corner';
+import { FloatingCorner } from '@/constants/app.constants';
+import { useFloatingCorner } from '@/hooks/use-floating-corner';
 
 const DRAG_START_PX = 6;
 
 const PLACES: Record<FloatingCorner, string> = {
-  'top-left': 'top-20 left-4',
-  'top-right': 'top-20 right-4',
-  'bottom-left': 'bottom-5 left-4',
-  'bottom-right': 'bottom-5 right-4',
+  [FloatingCorner.TOP_LEFT]: 'top-20 left-4',
+  [FloatingCorner.TOP_RIGHT]: 'top-20 right-4',
+  [FloatingCorner.BOTTOM_LEFT]: 'bottom-5 left-4',
+  [FloatingCorner.BOTTOM_RIGHT]: 'bottom-5 right-4',
 };
+
+function findCorner(x: number, y: number): FloatingCorner {
+  const isLeft = x < window.innerWidth / 2;
+  if (y < window.innerHeight / 2) return isLeft ? FloatingCorner.TOP_LEFT : FloatingCorner.TOP_RIGHT;
+  return isLeft ? FloatingCorner.BOTTOM_LEFT : FloatingCorner.BOTTOM_RIGHT;
+}
 
 export function FloatingAddLink({ href, label }: { href: string; label: string }) {
   const { corner, setCorner } = useFloatingCorner();
@@ -37,7 +44,7 @@ export function FloatingAddLink({ href, label }: { href: string; label: string }
   }
 
   function onPointerUp({ clientX, clientY }: PointerEvent) {
-    if (wasDragged.current) setCorner(`${clientY < window.innerHeight / 2 ? 'top' : 'bottom'}-${clientX < window.innerWidth / 2 ? 'left' : 'right'}`);
+    if (wasDragged.current) setCorner(findCorner(clientX, clientY));
     stopDragging();
   }
 

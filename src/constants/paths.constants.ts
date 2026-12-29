@@ -22,6 +22,7 @@ export const SHOP_PATHS = {
 
 export const ADMIN_PATHS = {
   home: '/admin',
+  shops: '/admin/shops',
 } as const;
 
 export const LEGAL_PATHS = {

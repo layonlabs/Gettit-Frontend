@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { CheckField } from '@/components/shared/check-field';
 import { LEGAL_PATHS } from '@/constants/paths.constants';
-import { REGISTER_STEPS } from '@/constants/shop.constants';
+import { REGISTER_STEPS, RegisterStep } from '@/constants/shop.constants';
 import { showMobile } from '@/lib/phone.utils';
 import { showHours } from '@/lib/shop-hours.utils';
 import type { RegisterStepProps } from '@/types/shop.types';
@@ -25,7 +25,7 @@ export function ConfirmStep({ form, errors, onChange, onEdit }: ConfirmStepProps
       <dl className="divide-y border-y">
         {REGISTER_STEPS.map(
           ({ key, label }, step) =>
-            key !== 'confirm' && (
+            key !== RegisterStep.CONFIRM && (
               <div key={key} className="grid grid-cols-[1fr_auto] gap-x-3 py-3">
                 <dt className="self-center text-sm text-muted-foreground">{label}</dt>
                 <dd className="row-span-2">

@@ -1,7 +1,8 @@
 import { ChevronRight } from 'lucide-react';
 import Link from 'next/link';
+import { StatusDot } from '@/components/ui/status-dot';
 import type { ShopStatus } from '@/constants/shop.constants';
-import { ShopFront } from './shop-front';
+import { ShopFront } from '@/components/shared/shop-front';
 
 interface ShopTileProps {
   href: string;
@@ -22,7 +23,7 @@ export function ShopTile({ href, name, place, status, label, dot, note }: ShopTi
       <ShopFront status={status} isClose className="w-28 shrink-0 sm:h-32 sm:w-full" />
       <div className="flex min-w-0 flex-1 flex-col px-3.5 py-3 sm:p-4">
         <p className="flex items-center gap-1.5 text-[13px] font-medium">
-          <span aria-hidden="true" className={`size-2 rounded-full ${dot}`} />
+          <StatusDot className={dot} />
           {label}
         </p>
         <p className="mt-0.5 line-clamp-2 leading-snug font-semibold wrap-anywhere">{name}</p>

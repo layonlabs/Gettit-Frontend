@@ -3,14 +3,14 @@
 import { Select } from '@base-ui/react/select';
 import { Check, ChevronDown } from 'lucide-react';
 import { fieldBox, OPTION, POPUP } from '@/components/ui/field-styles';
-import { FieldError } from './field-error';
-import { FieldLabel } from './field-label';
+import type { SelectOption } from '@/types/ui.types';
+import { FieldFrame, fieldProps } from './field-frame';
 
 interface SelectFieldProps {
   id: string;
   label: string;
   value: string;
-  options: { value: string; label: string }[];
+  options: SelectOption[];
   error?: string;
   required?: boolean;
   disabled?: boolean;
@@ -18,19 +18,11 @@ interface SelectFieldProps {
 }
 
 export function SelectField({ id, label, value, options, error, required, disabled, onChange }: SelectFieldProps) {
-  const errorId = `${id}-error`;
-
   return (
-    <div>
-      <FieldLabel htmlFor={id} isRequired={required}>
-        {label}
-      </FieldLabel>
+    <FieldFrame id={id} label={label} error={error} required={required}>
       <Select.Root items={options} value={value} disabled={disabled} onValueChange={(next) => next && onChange(next)}>
         <Select.Trigger
-          id={id}
-          aria-required={required}
-          aria-invalid={!!error}
-          aria-describedby={error ? errorId : undefined}
+          {...fieldProps({ id, error, required })}
           className={`${fieldBox(!!error)} cursor-pointer data-disabled:cursor-default data-disabled:bg-muted data-disabled:text-muted-foreground justify-between gap-2 pr-3 pl-3.5 text-left outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring`}
         >
           <Select.Value className="truncate" />
@@ -53,7 +45,6 @@ export function SelectField({ id, label, value, options, error, required, disabl
           </Select.Positioner>
         </Select.Portal>
       </Select.Root>
-      {error && <FieldError id={errorId}>{error}</FieldError>}
-    </div>
+    </FieldFrame>
   );
 }

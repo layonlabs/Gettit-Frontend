@@ -1,6 +1,5 @@
+import type { ButtonVariant } from '@/types/ui.types';
 import { Spinner } from './spinner';
-
-export type ButtonVariant = 'primary' | 'outline' | 'link';
 
 const BASE =
   'inline-flex cursor-pointer items-center justify-center rounded-md outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-60';
@@ -8,6 +7,7 @@ const BASE =
 const VARIANTS: Record<ButtonVariant, string> = {
   primary: 'h-12 px-6 bg-primary font-semibold text-primary-foreground transition-opacity hover:opacity-90',
   outline: 'h-12 px-6 border border-input font-semibold hover:bg-muted',
+  danger: 'h-12 px-6 bg-destructive font-semibold text-destructive-foreground transition-opacity hover:opacity-90',
   link: 'min-h-11 px-2 font-medium text-foreground underline underline-offset-4',
 };
 

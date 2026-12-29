@@ -3,8 +3,7 @@
 import { Combobox } from '@base-ui/react/combobox';
 import { Check, ChevronDown } from 'lucide-react';
 import { fieldBox, FOCUS_WITHIN, OPTION, POPUP } from '@/components/ui/field-styles';
-import { FieldError } from './field-error';
-import { FieldLabel } from './field-label';
+import { FieldFrame, fieldProps } from './field-frame';
 
 interface SearchSelectFieldProps {
   id: string;
@@ -18,21 +17,13 @@ interface SearchSelectFieldProps {
 }
 
 export function SearchSelectField({ id, label, value, options, placeholder, error, required, onChange }: SearchSelectFieldProps) {
-  const errorId = `${id}-error`;
-
   return (
-    <div>
-      <FieldLabel htmlFor={id} isRequired={required}>
-        {label}
-      </FieldLabel>
+    <FieldFrame id={id} label={label} error={error} required={required}>
       <Combobox.Root items={options} value={value || null} onValueChange={(next) => onChange(next ?? '')} autoHighlight>
         <Combobox.InputGroup className={`${fieldBox(!!error)} ${FOCUS_WITHIN}`}>
           <Combobox.Input
-            id={id}
+            {...fieldProps({ id, error, required })}
             placeholder={placeholder}
-            aria-required={required}
-            aria-invalid={!!error}
-            aria-describedby={error ? errorId : undefined}
             className="h-full min-w-0 flex-1 truncate bg-transparent pl-3.5 outline-none placeholder:text-muted-foreground"
           />
           <Combobox.Trigger aria-label={`Show every ${label.toLowerCase()}`} tabIndex={-1} className="grid h-full w-10 shrink-0 cursor-pointer place-items-center text-muted-foreground">
@@ -57,7 +48,6 @@ export function SearchSelectField({ id, label, value, options, placeholder, erro
           </Combobox.Positioner>
         </Combobox.Portal>
       </Combobox.Root>
-      {error && <FieldError id={errorId}>{error}</FieldError>}
-    </div>
+    </FieldFrame>
   );
 }

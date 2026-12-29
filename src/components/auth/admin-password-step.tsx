@@ -4,13 +4,9 @@ import { PasswordField } from '@/components/shared/password-field';
 import { TextField } from '@/components/shared/text-field';
 import { Button } from '@/components/ui/button';
 import { AUTH_PATHS } from '@/constants/paths.constants';
+import type { AdminPasswordErrors } from '@/types/auth.types';
 
 const OTHER_LOGIN = 'font-medium text-foreground underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring';
-
-export interface AdminPasswordErrors {
-  email?: string;
-  password?: string;
-}
 
 interface AdminPasswordStepProps {
   email: string;
