@@ -1,4 +1,6 @@
+import { Banknote, ClipboardList, IdCard, LayoutDashboard, Tags } from 'lucide-react';
 import { ShopStatus } from '@/constants/shop.constants';
+
 export const REGISTER_STEP_TITLES = [
   { title: 'Tell us about your shop', text: 'Takes about 3 minutes. Each step is saved, so you can stop and finish later.' },
   { title: 'Where is your shop?', text: "Find it on the map, and we'll fill in the address." },
@@ -17,13 +19,26 @@ export const ADDRESS_TITLE = { title: "What's your shop's address?", text: 'Add 
 
 export const SHOP_NEXT_STEPS = [
   { title: 'Registered', text: 'Your details are with us.' },
-  { title: 'We check your shop', text: 'We call you and confirm the details.' },
+  { title: 'We check your shop', text: 'We call you to confirm the details.' },
   { title: 'Set up payments', text: 'Keep your PAN and bank details ready.' },
   { title: 'Start getting orders', text: 'Customers near you can find your shop.' },
 ];
 
-export const SHOP_STATUS_TEXT: Record<ShopStatus, string> = {
-  [ShopStatus.PENDING]: "We're checking this shop",
-  [ShopStatus.APPROVED]: 'Approved',
-  [ShopStatus.REJECTED]: 'Not approved',
+export const SHOP_STATUS_TEXT: Record<ShopStatus, { label: string; dot: string; note: string; title: string }> = {
+  [ShopStatus.PENDING]: { label: 'Checking', dot: 'bg-scene-accent', note: "We'll call you soon", title: "We're checking your shop" },
+  [ShopStatus.APPROVED]: { label: 'Approved', dot: 'bg-success', note: 'Next: set up payments', title: 'Your shop is approved' },
+  [ShopStatus.REJECTED]: { label: 'Needs a fix', dot: 'bg-destructive', note: 'See what to fix', title: 'Your shop needs a fix' },
 };
+
+export const SHOP_GET_READY = [
+  { title: 'PAN card', icon: IdCard },
+  { title: 'Bank account details', icon: Banknote },
+  { title: 'Your printing prices', icon: Tags },
+];
+
+export const SHOP_LIST_ORDER = [ShopStatus.REJECTED, ShopStatus.APPROVED, ShopStatus.PENDING];
+
+export const SHOP_TABS = [
+  { label: 'Overview', icon: LayoutDashboard, path: '' },
+  { label: 'Details', icon: ClipboardList, path: '/details' },
+];

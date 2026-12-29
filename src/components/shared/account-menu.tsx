@@ -15,9 +15,10 @@ import { ActionMenu, type MenuAction } from './action-menu';
 interface AccountMenuProps {
   user: LoggedInUser;
   hasShop?: boolean;
+  align?: 'left' | 'right';
 }
 
-export function AccountMenu({ user, hasShop = true }: AccountMenuProps) {
+export function AccountMenu({ user, hasShop = true, align = 'right' }: AccountMenuProps) {
   const router = useRouter();
   const pathname = usePathname();
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
@@ -26,7 +27,7 @@ export function AccountMenu({ user, hasShop = true }: AccountMenuProps) {
   const isShop = user.role === UserRole.SHOP;
 
   const mobile = showMobile(user.phone ?? '');
-  const shopPages = hasShop ? [{ label: 'Your shop', icon: Store, path: SHOP_PATHS.home }] : [];
+  const shopPages = hasShop ? [{ label: 'Your shops', icon: Store, path: SHOP_PATHS.shops }] : [];
   const customerPages = [
     { label: 'Home', icon: House, path: CUSTOMER_PATHS.home },
     { label: 'Your account', icon: UserRound, path: CUSTOMER_PATHS.account },
@@ -66,7 +67,7 @@ export function AccountMenu({ user, hasShop = true }: AccountMenuProps) {
           anchor={anchor}
           label="Account menu"
           onClose={closeMenu}
-          align="right"
+          align={align}
           header={
             <>
               <p className="font-semibold wrap-anywhere tabular-nums">{user.name || mobile}</p>

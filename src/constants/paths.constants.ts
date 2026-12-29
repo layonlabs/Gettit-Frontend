@@ -16,6 +16,7 @@ export const SHOP_PATHS = {
   home: '/business',
   register: '/business/register',
   aboutYou: '/business/about-you',
+  shops: '/business/shops',
 } as const;
 
 export const LEGAL_PATHS = {

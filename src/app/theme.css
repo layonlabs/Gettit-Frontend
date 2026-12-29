@@ -2,6 +2,7 @@
   color-scheme: light;
 
   --background: #ffffff;
+  --canvas: #e9eef7;
   --foreground: #1c2438;
 
   --card: #ffffff;
@@ -36,6 +37,7 @@
   --scene-glass: #dcebf3;
   --scene-paper: #ffffff;
   --scene-rule: #a7b0c4;
+  --scene-shutter: #cfd5e0;
   --scene-counter: #f3d9a4;
   --scene-trim: #c98a1b;
   --scene-door: #c2571a;
@@ -51,6 +53,7 @@
   color-scheme: dark;
 
   --background: #141a2b;
+  --canvas: #10162a;
   --foreground: #f4f1e8;
 
   --card: #1c2439;
@@ -85,6 +88,7 @@
   --scene-glass: #ffdf94;
   --scene-paper: #fff8e8;
   --scene-rule: #b9a77c;
+  --scene-shutter: #56628a;
   --scene-counter: #2d3759;
   --scene-trim: #a9731a;
   --scene-door: #8f4318;
