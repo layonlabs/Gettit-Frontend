@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Button } from '@/components/shared/button';
+import { Button } from '@/components/ui/button';
 import { TextField } from '@/components/shared/text-field';
 import { COUNTRY_CODE, UserRole } from '@/constants/auth.constants';
 import { LEGAL_PATHS } from '@/constants/paths.constants';

@@ -3,7 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
-import { Button } from '@/components/shared/button';
+import { Button } from '@/components/ui/button';
 import { REQUEST_FAILED_ERROR } from '@/constants/app.constants';
 import { UserRole } from '@/constants/auth.constants';
 import { AUTH_PATHS } from '@/constants/paths.constants';

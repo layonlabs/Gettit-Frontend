@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { getHealth } from '@/lib/api/health.api';
+import { healthApi } from '@/lib/api/health.api';
 
 const MESSAGES = {
   checking: 'Checking the backend…',
@@ -13,7 +13,8 @@ export function BackendStatus() {
   const [status, setStatus] = useState<keyof typeof MESSAGES>('checking');
 
   useEffect(() => {
-    getHealth()
+    healthApi
+      .get()
       .then(() => setStatus('connected'))
       .catch(() => setStatus('unreachable'));
   }, []);

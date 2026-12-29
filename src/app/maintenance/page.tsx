@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { buttonStyle } from '@/components/shared/button';
+import { buttonStyle } from '@/components/ui/button';
 import { Logo } from '@/components/shared/logo';
 import { appConfig } from '@/config/app.config';
 import { LANDING_PATHS } from '@/constants/paths.constants';

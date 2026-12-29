@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Button } from '@/components/shared/button';
+import { Button } from '@/components/ui/button';
 import { FieldError } from '@/components/shared/field-error';
 import { OtpInput } from '@/components/shared/otp-input';
 import { showMobile } from '@/lib/phone.utils';

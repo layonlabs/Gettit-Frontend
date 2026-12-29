@@ -10,7 +10,7 @@ Decide each part with the user first, then create its files. Show a preview befo
 - **Light and dark mode** work like MyTripDude: always start in light, never follow the device, and change with a button inside the logged-in pages. Dark colours are under `.dark` in `theme.css` with the same names, so components need no `dark:` colours. Check every screen in both. The button is not built yet, so for now everyone sees light.
 - **Do not rely on colour alone** for success or errors. Always show words.
 - **Corners:** always `rounded-md`. Exceptions: `rounded-full` for pills and profile pictures, and larger corners for big sheets.
-- **Fields and buttons:** use `TextField` (label, `*` or "(optional)", prefix, error) and `Button` / `buttonStyle` from `components/shared/`.
+- **Fields and buttons:** use `TextField` (label, `*` or "(optional)", prefix, error) from `components/shared/`, and `Button` / `buttonStyle` from `components/ui/button.tsx`.
 - **Errors:** inline with `FieldError` when they belong to a field or show a countdown. Everything else is a `toast.error` from `react-hot-toast`.
 - **Logo:** use `components/shared/logo.tsx` everywhere.
 - **SEO:** every public page uses `buildPageMetadata` and is listed in `LANDING_PATHS`, which feeds the sitemap. Login, customer, shop and admin pages are always noindex. Only `APP_ENV=production` can show in Google, so use `staging` until launch.
