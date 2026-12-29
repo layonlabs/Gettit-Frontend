@@ -23,3 +23,13 @@ export interface LoggedInUser {
   email: string | null;
   role: UserRole;
 }
+
+export interface AdminPassword {
+  email: string;
+  password: string;
+}
+
+export interface AdminCode {
+  loginToken: string;
+  code: string;
+}

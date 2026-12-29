@@ -6,9 +6,10 @@ interface LoginLayoutProps {
   header: React.ReactNode;
   scene: React.ReactNode;
   children: React.ReactNode;
+  isCard?: boolean;
 }
 
-export function LoginLayout({ header, scene, children }: LoginLayoutProps) {
+export function LoginLayout({ header, scene, children, isCard = false }: LoginLayoutProps) {
   const { sheet, isRaised, onFocus, onBlur } = useKeyboardLift();
 
   return (
@@ -26,9 +27,9 @@ export function LoginLayout({ header, scene, children }: LoginLayoutProps) {
         ref={sheet}
         onFocus={onFocus}
         onBlur={onBlur}
-        className="relative -mt-4 flex min-h-80 shrink-0 flex-col items-center rounded-t-2xl bg-background px-6 pt-10 pb-10 text-center max-lg:pointer-coarse:group-data-raised:group-has-[input]:grow lg:mt-0 lg:basis-1/2 lg:justify-center lg:rounded-none lg:py-24"
+        className={`relative -mt-4 flex min-h-80 shrink-0 flex-col items-center rounded-t-2xl bg-background px-6 pt-10 pb-10 max-lg:pointer-coarse:group-data-raised:group-has-[input]:grow lg:mt-0 lg:basis-1/2 lg:justify-center lg:rounded-none lg:py-24 ${isCard ? 'lg:bg-canvas' : 'text-center'}`}
       >
-        <div className="w-full max-w-84">{children}</div>
+        <div className={isCard ? 'w-full max-w-110 lg:rounded-md lg:bg-card lg:p-9 lg:text-card-foreground lg:shadow-sm' : 'w-full max-w-84'}>{children}</div>
       </div>
     </main>
   );

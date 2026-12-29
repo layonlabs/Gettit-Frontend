@@ -2,21 +2,22 @@ import Link from 'next/link';
 import { Logo } from '@/components/shared/logo';
 import { UserRole } from '@/constants/auth.constants';
 import { LANDING_PATHS } from '@/constants/paths.constants';
-import { LOGIN_SCENE_TEXT } from '@/data/auth.data';
-import type { OtpLoginRole } from '@/types/auth.types';
+import { AREA_LABELS, LOGIN_SCENE_TEXT } from '@/data/auth.data';
+import { AdminLoginForm } from './admin-login-form';
 import { LoginForm } from './login-form';
 import { LoginLayout } from './login-layout';
 import { PrintShopScene } from '@/components/shared/print-shop-scene';
 
-export function LoginScreen({ role }: { role: OtpLoginRole }) {
+export function LoginScreen({ role }: { role: UserRole }) {
   return (
     <LoginLayout
+      isCard={role === UserRole.ADMIN}
       header={
         <>
           <Link href={LANDING_PATHS.home} className="flex rounded-md outline-offset-4 focus-visible:outline-2 focus-visible:outline-ring">
             <Logo />
           </Link>
-          {role === UserRole.SHOP && <span className="text-muted-foreground">for shops</span>}
+          <span className="text-muted-foreground">{AREA_LABELS[role]}</span>
         </>
       }
       scene={
@@ -26,7 +27,7 @@ export function LoginScreen({ role }: { role: OtpLoginRole }) {
         </>
       }
     >
-      <LoginForm role={role} />
+      {role === UserRole.ADMIN ? <AdminLoginForm /> : <LoginForm role={role} />}
     </LoginLayout>
   );
 }

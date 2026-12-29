@@ -6,7 +6,8 @@ import { useCallback, useState } from 'react';
 import toast from 'react-hot-toast';
 import { REQUEST_FAILED_ERROR } from '@/constants/app.constants';
 import { UserRole } from '@/constants/auth.constants';
-import { AUTH_PATHS, CUSTOMER_PATHS, LANDING_PATHS, SHOP_PATHS } from '@/constants/paths.constants';
+import { ROLE_LOGIN } from '@/constants/access.constants';
+import { CUSTOMER_PATHS, LANDING_PATHS, SHOP_PATHS } from '@/constants/paths.constants';
 import { authApi } from '@/lib/api/auth.api';
 import { showMobile } from '@/lib/phone.utils';
 import type { LoggedInUser } from '@/types/auth.types';
@@ -24,16 +25,18 @@ export function AccountMenu({ user, hasShop = true, align = 'right' }: AccountMe
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const [isBusy, setIsBusy] = useState(false);
   const closeMenu = useCallback(() => setAnchor(null), []);
-  const isShop = user.role === UserRole.SHOP;
 
-  const mobile = showMobile(user.phone ?? '');
-  const shopPages = hasShop ? [{ label: 'Your shops', icon: Store, path: SHOP_PATHS.shops }] : [];
-  const customerPages = [
-    { label: 'Home', icon: House, path: CUSTOMER_PATHS.home },
-    { label: 'Your account', icon: UserRound, path: CUSTOMER_PATHS.account },
-  ];
+  const contact = user.phone ? showMobile(user.phone) : user.email;
+  const pages = {
+    [UserRole.CUSTOMER]: [
+      { label: 'Home', icon: House, path: CUSTOMER_PATHS.home },
+      { label: 'Your account', icon: UserRound, path: CUSTOMER_PATHS.account },
+    ],
+    [UserRole.SHOP]: hasShop ? [{ label: 'Your shops', icon: Store, path: SHOP_PATHS.shops }] : [],
+    [UserRole.ADMIN]: [],
+  }[user.role];
   const actions: MenuAction[] = [
-    ...(isShop ? shopPages : customerPages)
+    ...pages
       .filter(({ path }) => path !== pathname)
       .map(({ label, icon, path }) => ({ label, icon, onSelect: () => router.push(path) })),
     { label: 'Log out', icon: LogOut, onSelect: () => void logOut() },
@@ -43,7 +46,7 @@ export function AccountMenu({ user, hasShop = true, align = 'right' }: AccountMe
     setIsBusy(true);
     try {
       await authApi.logout();
-      window.location.replace(isShop ? AUTH_PATHS.shopLogin : LANDING_PATHS.home);
+      window.location.replace(user.role === UserRole.CUSTOMER ? LANDING_PATHS.home : ROLE_LOGIN[user.role]);
     } catch (failure) {
       toast.error(failure instanceof Error ? failure.message : REQUEST_FAILED_ERROR);
       setIsBusy(false);
@@ -70,8 +73,8 @@ export function AccountMenu({ user, hasShop = true, align = 'right' }: AccountMe
           align={align}
           header={
             <>
-              <p className="font-semibold wrap-anywhere tabular-nums">{user.name || mobile}</p>
-              {user.name && <p className="text-[15px] text-muted-foreground tabular-nums">{mobile}</p>}
+              <p className="font-semibold wrap-anywhere tabular-nums">{user.name || contact}</p>
+              {user.name && <p className="text-[15px] wrap-anywhere text-muted-foreground tabular-nums">{contact}</p>}
             </>
           }
           actions={actions}

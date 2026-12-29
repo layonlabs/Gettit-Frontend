@@ -5,7 +5,7 @@ import { ROLE_LOGIN } from '@/constants/access.constants';
 import { MAINTENANCE_CODE, NOT_LOGGED_IN_STATUS } from '@/constants/app.constants';
 import { SESSION_COOKIE, UserRole } from '@/constants/auth.constants';
 import { MAINTENANCE_PATH, SHOP_PATHS } from '@/constants/paths.constants';
-import type { LoggedInUser, OtpLoginRole } from '@/types/auth.types';
+import type { LoggedInUser } from '@/types/auth.types';
 import { authServerApi } from './api/auth-server.api';
 import { ApiClientError } from './api/fetcher';
 import { hasOwnerDetails } from './route-access.utils';
@@ -26,7 +26,7 @@ export async function getVisitor(): Promise<LoggedInUser | null> {
   return loadUser().catch(() => null);
 }
 
-export async function requireRole(role: OtpLoginRole): Promise<LoggedInUser> {
+export async function requireRole(role: UserRole): Promise<LoggedInUser> {
   const user = await loadUser().catch((failure) => {
     if (failure instanceof ApiClientError && failure.code === MAINTENANCE_CODE) redirect(MAINTENANCE_PATH);
     throw failure;

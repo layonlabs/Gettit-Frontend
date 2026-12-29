@@ -5,6 +5,7 @@ export const LANDING_PATHS = {
 export const AUTH_PATHS = {
   login: '/login',
   shopLogin: '/business/login',
+  adminLogin: '/admin/login',
 } as const;
 
 export const CUSTOMER_PATHS = {
@@ -17,6 +18,10 @@ export const SHOP_PATHS = {
   register: '/business/register',
   aboutYou: '/business/about-you',
   shops: '/business/shops',
+} as const;
+
+export const ADMIN_PATHS = {
+  home: '/admin',
 } as const;
 
 export const LEGAL_PATHS = {
