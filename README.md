@@ -24,3 +24,17 @@ Open http://localhost:3000. It should show "Backend connected".
 - Colours, corner size and font: `src/app/theme.css`
 - Logo: `src/components/shared/logo.tsx`
 - Name and description: `src/config/app.config.ts`
+
+## Deploy with Coolify
+
+Built from the `Dockerfile`. The `staging` branch goes to staging, and `main` will go to production. Deploy the backend first.
+
+| Variable | Staging value |
+| --- | --- |
+| `APP_ENV` | `staging`, which hides the site from Google |
+| `FRONTEND_URL` | the address people open |
+| `BACKEND_URL` | the backend's address |
+
+- Set all three for both build and runtime. They are fixed when the site is built, so changing one needs a new deploy, not only a restart.
+- Do not set `NODE_ENV`. The `Dockerfile` does it.
+- Port: `3000`.
