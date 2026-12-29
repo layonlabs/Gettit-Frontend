@@ -13,10 +13,11 @@ interface SelectFieldProps {
   options: { value: string; label: string }[];
   error?: string;
   required?: boolean;
+  disabled?: boolean;
   onChange: (value: string) => void;
 }
 
-export function SelectField({ id, label, value, options, error, required, onChange }: SelectFieldProps) {
+export function SelectField({ id, label, value, options, error, required, disabled, onChange }: SelectFieldProps) {
   const errorId = `${id}-error`;
 
   return (
@@ -24,13 +25,13 @@ export function SelectField({ id, label, value, options, error, required, onChan
       <FieldLabel htmlFor={id} isRequired={required}>
         {label}
       </FieldLabel>
-      <Select.Root items={options} value={value} onValueChange={(next) => next && onChange(next)}>
+      <Select.Root items={options} value={value} disabled={disabled} onValueChange={(next) => next && onChange(next)}>
         <Select.Trigger
           id={id}
           aria-required={required}
           aria-invalid={!!error}
           aria-describedby={error ? errorId : undefined}
-          className={`${fieldBox(!!error)} cursor-pointer justify-between gap-2 pr-3 pl-3.5 text-left outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring`}
+          className={`${fieldBox(!!error)} cursor-pointer data-disabled:cursor-default data-disabled:bg-muted data-disabled:text-muted-foreground justify-between gap-2 pr-3 pl-3.5 text-left outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring`}
         >
           <Select.Value className="truncate" />
           <ChevronDown aria-hidden="true" className="size-4.5 shrink-0 text-muted-foreground" />

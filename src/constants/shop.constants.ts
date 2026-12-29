@@ -27,8 +27,8 @@ export const REGISTER_ERRORS = {
   pincode: 'Enter a 6‑digit PIN code.',
   city: 'Please enter the city.',
   state: 'Please choose the state.',
-  closesAt: 'Choose a different closing time.',
-  closedDays: 'Please leave at least one day open.',
+  closesAt: "Opening and closing times can't be the same.",
+  closedDays: 'Please keep at least one day open.',
   ownerName: 'Please enter your name.',
   email: 'Please enter a valid email address.',
   hasAgreed: 'Please tick this box to register.',
@@ -44,3 +44,5 @@ export const PHOTO_ERRORS = {
   type: 'Please choose a JPG, PNG or WebP picture.',
   unreadable: "We couldn't open that picture. Please try another one.",
 } as const;
+
+export const USUAL_OPEN_HOURS = { min: 2, max: 15 };

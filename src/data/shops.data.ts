@@ -6,6 +6,13 @@ export const REGISTER_STEP_TITLES = [
   { title: 'Last step, about you', text: "Customers don't see your email or phone number." },
 ];
 
+export const UNFINISHED_STEPS = {
+  shop: { text: 'Your shop name and phone', action: 'Add your shop' },
+  location: { text: 'Where customers will find you', action: 'Add your location' },
+  hours: { text: 'When customers can order', action: 'Add opening hours' },
+  you: { text: 'Your name and email', action: 'Add your details' },
+};
+
 export const ADDRESS_TITLE = { title: "What's your shop's address?", text: 'Add your shop number, and check that the rest is right.' };
 
 export const SHOP_NEXT_STEPS = [

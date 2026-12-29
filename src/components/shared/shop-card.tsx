@@ -3,7 +3,7 @@
 import { Clock, MapPin, Store } from 'lucide-react';
 import Image from 'next/image';
 import { useIndiaTime } from '@/hooks/use-india-time';
-import { isOpenAt, showDays, showTime } from '@/lib/shop-hours.utils';
+import { isOpenAt, showDays, showTimes } from '@/lib/shop-hours.utils';
 import type { ShopCardDetails, ShopPhoto } from '@/types/shop.types';
 
 const AWNING_STRIPES = 11;
@@ -59,7 +59,7 @@ export function ShopCard({ shop, photos = [], areHoursChosen = true }: ShopCardP
           {areHoursChosen ? (
             <p>
               {now && <span className={isOpen ? 'font-semibold text-success' : 'font-semibold'}>{isOpen ? 'Open now' : 'Closed now'}, </span>}
-              {showTime(shop.opensAt)} to {showTime(shop.closesAt)}
+              {showTimes(shop)}
               {shop.closedDays.length > 0 && <span className="block">Closed on {showDays(shop.closedDays)}</span>}
             </p>
           ) : (

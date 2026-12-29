@@ -23,7 +23,7 @@ export function CheckField({ id, isChecked, error, onChange, children }: CheckFi
             aria-invalid={!!error}
             aria-describedby={error ? errorId : undefined}
             onChange={(event) => onChange(event.target.checked)}
-            className={`peer size-full cursor-pointer appearance-none rounded-lg border bg-card transition-colors checked:border-primary checked:bg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${error ? 'border-destructive ring-1 ring-destructive' : 'border-input hover:border-primary'}`}
+            className={`peer size-full cursor-pointer appearance-none rounded-sm border bg-card transition-colors checked:border-primary checked:bg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${error ? 'border-destructive ring-1 ring-destructive' : 'border-input hover:border-primary'}`}
           />
           <Check aria-hidden="true" strokeWidth={3} className="pointer-events-none absolute inset-0 m-auto size-4 text-primary-foreground opacity-0 transition-opacity peer-checked:opacity-100" />
         </span>

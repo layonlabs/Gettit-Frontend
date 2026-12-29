@@ -25,7 +25,6 @@ export default async function ShopHomePage() {
   if (shops.length === 0 && !draft) redirect(SHOP_PATHS.register);
 
   const isOnlyWaiting = shops.length === 1 && shops[0].status === ShopStatus.PENDING;
-  const isCentred = isOnlyWaiting || shops.length === 0;
 
   return (
     <div className="min-h-dvh">
@@ -33,7 +32,7 @@ export default async function ShopHomePage() {
       <main className="mx-auto max-w-6xl px-5 py-8 lg:py-12">
         {isOnlyWaiting && <ShopWaiting shop={shops[0]} ownerName={user.name ?? ''} />}
         {!isOnlyWaiting && shops.length > 0 && <ShopList shops={shops} />}
-        <div className={isCentred ? 'mx-auto mt-4 max-w-115' : 'mt-10'}>
+        <div className={isOnlyWaiting ? 'mx-auto mt-4 max-w-115' : shops.length ? 'mt-10' : 'mx-auto max-w-5xl'}>
           {draft ? (
             <ShopDraftCard draft={draft} isOnlyShop={shops.length === 0} />
           ) : (
