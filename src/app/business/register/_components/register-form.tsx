@@ -3,15 +3,13 @@
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import toast from 'react-hot-toast';
-import { AccountMenu } from '@/components/shared/account-menu';
-import { Logo } from '@/components/shared/logo';
+import { ShopFormLayout } from '@/app/business/_components/shop-form-layout';
 import { ShopCard } from '@/components/shared/shop-card';
 import { Button } from '@/components/ui/button';
 import { REQUEST_FAILED_ERROR } from '@/constants/app.constants';
 import { SHOP_PATHS } from '@/constants/paths.constants';
-import { EMAIL_TAKEN_CODE, LOST_DRAFT_CODES, REGISTER_STEPS } from '@/constants/shop.constants';
+import { LEAVE_FORM_CODES, REGISTER_STEPS } from '@/constants/shop.constants';
 import { ADDRESS_TITLE, REGISTER_STEP_TITLES } from '@/data/shops.data';
-import { useFieldLift } from '@/hooks/use-field-lift';
 import { useShopDraft } from '@/hooks/use-shop-draft';
 import { ApiClientError } from '@/lib/api/fetcher';
 import { shopsApi } from '@/lib/api/shops.api';
@@ -19,9 +17,9 @@ import { toMobileDigits } from '@/lib/phone.utils';
 import { countFinishedSteps, EMPTY_REGISTRATION, findErrors, fromDraft } from '@/lib/shop-registration.utils';
 import type { LoggedInUser } from '@/types/auth.types';
 import type { ShopDraft, ShopRegistration, ShopRegistrationErrors } from '@/types/shop.types';
+import { ConfirmStep } from './confirm-step';
 import { HoursStep } from './hours-step';
 import { LocationStep } from './location-step';
-import { OwnerStep } from './owner-step';
 import { ShopStep } from './shop-step';
 import { StepBar } from './step-bar';
 
@@ -40,8 +38,6 @@ export function RegisterForm({ owner, draft, hasOtherShops }: RegisterFormProps)
   const [form, setForm] = useState<ShopRegistration>({
     ...EMPTY_REGISTRATION,
     phone: toMobileDigits(owner.phone ?? ''),
-    ownerName: owner.name ?? '',
-    email: owner.email ?? '',
     ...(draft && fromDraft(draft)),
   });
   const { uuid, saveStep } = useShopDraft(draft, form);
@@ -49,7 +45,6 @@ export function RegisterForm({ owner, draft, hasOtherShops }: RegisterFormProps)
   const [startStep] = useState(() => countFinishedSteps(draft));
   const [reached, setReached] = useState(startStep);
   const [isSaving, setIsSaving] = useState(false);
-  const page = useFieldLift<HTMLElement>();
   const heading = useRef<HTMLHeadingElement>(null);
 
   const router = useRouter();
@@ -68,7 +63,7 @@ export function RegisterForm({ owner, draft, hasOtherShops }: RegisterFormProps)
   }, [title]);
 
   function change(changes: Partial<ShopRegistration>) {
-    setForm((current) => ({ ...current, ...changes }));
+    setForm((current) => ({ ...current, hasAgreed: false, ...changes }));
     setErrors((current) => Object.fromEntries(Object.entries(current).filter(([field]) => !(field in changes))));
   }
 
@@ -107,8 +102,7 @@ export function RegisterForm({ owner, draft, hasOtherShops }: RegisterFormProps)
     try {
       const savedUuid = await saveSteps(next);
       if (savedUuid && next > LAST_STEP) {
-        const { ownerName, email, hasAgreed } = form;
-        await shopsApi.submit(savedUuid, { ownerName, email, hasAgreed });
+        await shopsApi.submit(savedUuid);
         return router.replace(SHOP_PATHS.home);
       }
       if (savedUuid) openStep(next);
@@ -120,63 +114,54 @@ export function RegisterForm({ owner, draft, hasOtherShops }: RegisterFormProps)
 
   function showFailure(failure: unknown) {
     const { message, code = '' } = failure instanceof ApiClientError ? failure : { message: REQUEST_FAILED_ERROR };
-    if (code === EMAIL_TAKEN_CODE) return showErrors({ email: message });
     toast.error(message, { id: REGISTER_TOAST_ID });
-    if (LOST_DRAFT_CODES.includes(code)) router.replace(SHOP_PATHS.home);
+    if (LEAVE_FORM_CODES.includes(code)) router.replace(SHOP_PATHS.home);
   }
 
-  const card = <ShopCard shop={{ ...form, name: form.shopName }} areHoursChosen={reached >= HOURS_STEP} />;
+  const preview = (
+    <>
+      <h2 className="mb-6 text-2xl font-semibold tracking-tight">How customers will see you</h2>
+      <ShopCard shop={{ ...form, name: form.shopName }} areHoursChosen={reached >= HOURS_STEP} />
+    </>
+  );
+  const isLast = step === LAST_STEP;
+  const isEditing = !isLast && reached === LAST_STEP;
   const stepProps = { form, errors, onChange: change };
 
   return (
-    <main ref={page} className="min-h-dvh lg:grid lg:grid-cols-2">
-      <div className="flex min-h-dvh flex-col px-5 lg:px-10">
-        <div className="flex items-center gap-2 py-4 lg:py-6">
-          <Logo />
-          <span className="text-muted-foreground">for shops</span>
-          <div className="ml-auto">
-            <AccountMenu user={owner} hasShop={hasOtherShops || !!uuid} />
-          </div>
+    <ShopFormLayout user={owner} hasShop={hasOtherShops || !!uuid} aside={preview}>
+      <form
+        noValidate
+        onSubmit={(event) => {
+          event.preventDefault();
+          void goTo(isEditing ? LAST_STEP : step + 1);
+        }}
+        className="mx-auto flex w-full max-w-115 flex-1 flex-col lg:pt-4"
+      >
+        <StepBar step={step} reached={reached} onSelect={goTo} />
+        <h1 ref={heading} tabIndex={-1} className="mt-6 text-[26px] leading-tight font-semibold tracking-tight text-balance outline-none lg:text-3xl">
+          {title}
+        </h1>
+        <p className="mt-1.5 mb-6 text-muted-foreground">{text}</p>
+
+        <div className="flex flex-col gap-4.5 pb-6">
+          {step === 0 && <ShopStep {...stepProps} />}
+          {step === LOCATION_STEP && <LocationStep {...stepProps} />}
+          {step === HOURS_STEP && <HoursStep {...stepProps} />}
+          {step === LAST_STEP && <ConfirmStep {...stepProps} onEdit={openStep} />}
         </div>
 
-        <form
-          noValidate
-          onSubmit={(event) => {
-            event.preventDefault();
-            void goTo(step + 1);
-          }}
-          className="mx-auto flex w-full max-w-115 flex-1 flex-col lg:pt-4"
-        >
-          <StepBar step={step} reached={reached} onSelect={goTo} />
-          <h1 ref={heading} tabIndex={-1} className="mt-6 text-[26px] leading-tight font-semibold tracking-tight text-balance outline-none lg:text-3xl">
-            {title}
-          </h1>
-          <p className="mt-1.5 mb-6 text-muted-foreground">{text}</p>
-
-          <div className="flex flex-col gap-4.5 pb-6">
-            {step === 0 && <ShopStep {...stepProps} />}
-            {step === 1 && <LocationStep {...stepProps} />}
-            {step === 2 && <HoursStep {...stepProps} />}
-            {step === 3 && <OwnerStep {...stepProps} />}
-          </div>
-
-          <div className="sticky bottom-0 z-10 -mx-1 mt-auto grid auto-cols-fr grid-flow-col gap-3 lg:mt-0 bg-background px-1 pt-3.5 pb-[max(1.125rem,env(safe-area-inset-bottom))]">
-            {step > 0 && (
-              <Button variant="outline" disabled={isSaving} onClick={() => openStep(step - 1)}>
-                Back
-              </Button>
-            )}
-            <Button type="submit" isBusy={isSaving} busyText="Saving…">
-              {step === LAST_STEP ? 'Register shop' : 'Continue'}
+        <div className="sticky bottom-0 z-10 -mx-1 mt-auto grid auto-cols-fr grid-flow-col gap-3 lg:mt-0 bg-background px-1 pt-3.5 pb-[max(1.125rem,env(safe-area-inset-bottom))]">
+          {step > 0 && (
+            <Button variant="outline" disabled={isSaving} onClick={() => openStep(step - 1)}>
+              Back
             </Button>
-          </div>
-        </form>
-      </div>
-
-      <aside className="sticky top-0 hidden h-dvh flex-col items-center justify-center bg-scene-sky px-8 lg:flex">
-        <h2 className="mb-6 text-2xl font-semibold tracking-tight">How customers will see you</h2>
-        {card}
-      </aside>
-    </main>
+          )}
+          <Button type="submit" isBusy={isSaving} busyText={isLast ? 'Registering…' : 'Saving…'}>
+            {isLast ? 'Register shop' : isEditing ? 'Save changes' : 'Continue'}
+          </Button>
+        </div>
+      </form>
+    </ShopFormLayout>
   );
 }

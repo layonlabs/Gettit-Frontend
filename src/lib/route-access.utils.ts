@@ -19,6 +19,10 @@ export function getHome(user: LoggedInUser | null): string {
   return role ? ROLE_HOME[role] : LANDING_PATHS.home;
 }
 
+export function hasOwnerDetails({ name, email }: LoggedInUser): boolean {
+  return !!name && !!email;
+}
+
 export function getHomeLabel(user: LoggedInUser): string {
   return user.role === UserRole.SHOP ? 'Go to your shop' : 'Go to home';
 }

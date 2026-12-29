@@ -10,12 +10,10 @@ export const REGISTER_STEPS = [
   { key: 'shop', label: 'Shop' },
   { key: 'location', label: 'Location' },
   { key: 'hours', label: 'Hours' },
-  { key: 'you', label: 'You' },
+  { key: 'confirm', label: 'Confirm' },
 ] as const;
 
-export const LOST_DRAFT_CODES = ['DRAFT_EXISTS', 'NOT_DRAFT', 'SHOP_NOT_FOUND'];
-
-export const EMAIL_TAKEN_CODE = 'EMAIL_TAKEN';
+export const LEAVE_FORM_CODES = ['DRAFT_EXISTS', 'NOT_DRAFT', 'SHOP_NOT_FOUND', 'OWNER_DETAILS_NEEDED'];
 
 export const SHOP_PHOTO_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 
@@ -29,8 +27,6 @@ export const REGISTER_ERRORS = {
   state: 'Please choose the state.',
   closesAt: "Opening and closing times can't be the same.",
   closedDays: 'Please keep at least one day open.',
-  ownerName: 'Please enter your name.',
-  email: 'Please enter a valid email address.',
   hasAgreed: 'Please tick this box to register.',
 } as const;
 

@@ -5,11 +5,10 @@ import { redirect } from 'next/navigation';
 import { AppHeader } from '@/components/shared/app-header';
 import { buttonStyle } from '@/components/ui/button';
 import { appConfig } from '@/config/app.config';
-import { UserRole } from '@/constants/auth.constants';
 import { SHOP_PATHS } from '@/constants/paths.constants';
 import { ShopStatus } from '@/constants/shop.constants';
 import { shopsServerApi } from '@/lib/api/shops-server.api';
-import { requireRole } from '@/lib/auth-guard';
+import { requireShopOwner } from '@/lib/auth-guard';
 import { ShopDraftCard } from './_components/shop-draft-card';
 import { ShopList } from './_components/shop-list';
 import { ShopWaiting } from './_components/shop-waiting';
@@ -20,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 export default async function ShopHomePage() {
-  const user = await requireRole(UserRole.SHOP);
+  const user = await requireShopOwner();
   const { shops, draft } = await shopsServerApi.list(await headers());
   if (shops.length === 0 && !draft) redirect(SHOP_PATHS.register);
 

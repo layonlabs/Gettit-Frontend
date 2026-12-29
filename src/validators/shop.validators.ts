@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { PHONE_ERROR } from '@/constants/auth.constants';
-import { EMAIL_PATTERN, PINCODE_PATTERN } from '@/constants/patterns.constants';
+import { PINCODE_PATTERN } from '@/constants/patterns.constants';
 import { REGISTER_ERRORS, WEEKDAYS } from '@/constants/shop.constants';
 import { isIndianMobile } from '@/lib/phone.utils';
 
@@ -28,10 +28,6 @@ const hoursStep = z
   })
   .refine(({ opensAt, closesAt }) => opensAt !== closesAt, { path: ['closesAt'], error: REGISTER_ERRORS.closesAt });
 
-const ownerStep = z.object({
-  ownerName: filled(REGISTER_ERRORS.ownerName),
-  email: z.string().trim().regex(EMAIL_PATTERN, REGISTER_ERRORS.email),
-  hasAgreed: z.literal(true, REGISTER_ERRORS.hasAgreed),
-});
+const confirmStep = z.object({ hasAgreed: z.literal(true, REGISTER_ERRORS.hasAgreed) });
 
-export const REGISTER_STEP_SCHEMAS = [shopStep, locationStep, hoursStep, ownerStep];
+export const REGISTER_STEP_SCHEMAS = [shopStep, locationStep, hoursStep, confirmStep];

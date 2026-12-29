@@ -17,8 +17,6 @@ export const EMPTY_REGISTRATION: ShopRegistration = {
   opensAt: '09:00',
   closesAt: '21:00',
   closedDays: [],
-  ownerName: '',
-  email: '',
   hasAgreed: false,
 };
 

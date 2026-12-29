@@ -18,8 +18,6 @@ export interface ShopRegistration {
   opensAt: string;
   closesAt: string;
   closedDays: number[];
-  ownerName: string;
-  email: string;
   hasAgreed: boolean;
 }
 
@@ -41,12 +39,6 @@ export interface ShopHoursBody {
   opensAt: string;
   closesAt: string;
   closedDays: number[];
-}
-
-export interface ShopOwnerBody {
-  ownerName: string;
-  email: string;
-  hasAgreed: boolean;
 }
 
 export type ShopDraftStep = 'details' | 'location' | 'hours';
