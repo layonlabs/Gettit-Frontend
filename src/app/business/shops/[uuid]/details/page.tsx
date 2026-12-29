@@ -1,9 +1,12 @@
 import { Clock, Lock, MapPin, Phone } from 'lucide-react';
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { ShopCard } from '@/components/shared/shop-card';
+import { buttonStyle } from '@/components/ui/button';
+import { SHOP_PATHS } from '@/constants/paths.constants';
 import { ShopStatus } from '@/constants/shop.constants';
 import { requireShopOwner } from '@/lib/auth-guard';
-import { requireMyShop } from '@/lib/my-shops';
+import { canFix, requireMyShop } from '@/lib/my-shops';
 import { showMobile } from '@/lib/phone.utils';
 import { buildPrivateMetadata } from '@/lib/seo.utils';
 import { showDays, showTimes } from '@/lib/shop-hours.utils';
@@ -23,7 +26,14 @@ export default async function ShopDetailsPage({ params }: { params: Promise<{ uu
   return (
     <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_23.75rem] lg:gap-8">
       <div>
-        <h1 className="text-xl font-semibold tracking-tight">Shop details</h1>
+        <div className="flex min-h-11 items-center justify-between gap-4">
+          <h1 className="text-xl font-semibold tracking-tight">Shop details</h1>
+          {canFix(shop) && (
+            <Link href={`${SHOP_PATHS.register}/${shop.uuid}`} className={buttonStyle('outline', 'h-11! bg-card px-4!')}>
+              Fix details
+            </Link>
+          )}
+        </div>
         {shop.status === ShopStatus.PENDING && (
           <p className="mt-3 flex gap-2.5 rounded-md bg-card px-5 py-3.5 text-[15px] text-card-foreground shadow-sm">
             <Lock aria-hidden="true" className="mt-0.5 size-4.5 shrink-0" />

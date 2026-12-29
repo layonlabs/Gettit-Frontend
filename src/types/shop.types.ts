@@ -75,6 +75,12 @@ export interface MyShop extends RegisteredShop {
   memberRole: ShopMemberRole;
 }
 
+export interface ShopPlace extends Coordinates {
+  state: string;
+}
+
+export interface MyShopDetails extends MyShop, ShopPlace {}
+
 export type ShopCardDetails = Omit<MyShop, 'uuid' | 'phone' | 'status' | 'rejectionReason' | 'memberRole'>;
 
 export type ShopRegistrationErrors = Partial<Record<keyof ShopRegistration, string>>;

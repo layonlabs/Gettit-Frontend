@@ -8,33 +8,35 @@ import { Button } from '@/components/ui/button';
 import { Modal, ModalBody, ModalFooter } from '@/components/ui/modal';
 import { REQUEST_FAILED_ERROR } from '@/constants/app.constants';
 import { ADMIN_PATHS } from '@/constants/paths.constants';
-import { ShopStatus } from '@/constants/shop.constants';
+import { SHOP_CHANGED_CODE, ShopStatus } from '@/constants/shop.constants';
 import { APPROVAL_NOTES } from '@/data/admin-shops.data';
 import { adminApi } from '@/lib/api/admin.api';
-import type { AdminShop, ShopDecision } from '@/types/admin-shop.types';
+import { ApiClientError } from '@/lib/api/fetcher';
+import type { AdminShop, ShopChoice } from '@/types/admin-shop.types';
 import { RejectForm } from './reject-form';
 
 const DECISION_TOAST_ID = 'decision';
 
-export function DecisionActions({ shop: { uuid, name, area, city } }: { shop: AdminShop }) {
+export function DecisionActions({ shop: { uuid, name, area, city, submittedAt } }: { shop: AdminShop }) {
   const router = useRouter();
   const place = `${area}, ${city}`;
-  const [open, setOpen] = useState<ShopDecision['decision'] | null>(null);
+  const [open, setOpen] = useState<ShopChoice['decision'] | null>(null);
   const [isBusy, setIsBusy] = useState(false);
 
   const close = () => {
     if (!isBusy) setOpen(null);
   };
 
-  async function save(decision: ShopDecision) {
+  async function save(choice: ShopChoice) {
     setIsBusy(true);
     try {
-      await adminApi.decideShop(uuid, decision);
-      toast.success(`${name} is ${decision.decision}.`, { id: DECISION_TOAST_ID });
+      await adminApi.decideShop(uuid, { ...choice, submittedAt });
+      toast.success(`${name} is ${choice.decision}.`, { id: DECISION_TOAST_ID });
       router.push(ADMIN_PATHS.shops);
     } catch (failure) {
       toast.error(failure instanceof Error ? failure.message : REQUEST_FAILED_ERROR, { id: DECISION_TOAST_ID });
       setIsBusy(false);
+      if (failure instanceof ApiClientError && failure.code === SHOP_CHANGED_CODE) setOpen(null);
       router.refresh();
     }
   }

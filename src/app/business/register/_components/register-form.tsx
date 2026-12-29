@@ -3,13 +3,14 @@
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import toast from 'react-hot-toast';
+import { FixNote } from '@/app/business/_components/fix-note';
 import { ShopFormLayout } from '@/app/business/_components/shop-form-layout';
 import { ShopCard } from '@/components/shared/shop-card';
 import { Button } from '@/components/ui/button';
 import { REQUEST_FAILED_ERROR } from '@/constants/app.constants';
 import { SHOP_PATHS } from '@/constants/paths.constants';
 import { LEAVE_FORM_CODES, REGISTER_STEPS, RegisterStep } from '@/constants/shop.constants';
-import { ADDRESS_TITLE, REGISTER_STEP_TITLES } from '@/data/shops.data';
+import { ADDRESS_TITLE, FIX_TITLE, REGISTER_STEP_TITLES } from '@/data/shops.data';
 import { useShopDraft } from '@/hooks/use-shop-draft';
 import { ApiClientError } from '@/lib/api/fetcher';
 import { shopsApi } from '@/lib/api/shops.api';
@@ -32,9 +33,10 @@ interface RegisterFormProps {
   owner: LoggedInUser;
   draft: ShopDraft | null;
   hasOtherShops: boolean;
+  fixReason?: string | null;
 }
 
-export function RegisterForm({ owner, draft, hasOtherShops }: RegisterFormProps) {
+export function RegisterForm({ owner, draft, hasOtherShops, fixReason }: RegisterFormProps) {
   const [form, setForm] = useState<ShopRegistration>({
     ...EMPTY_REGISTRATION,
     phone: toMobileDigits(owner.phone ?? ''),
@@ -52,7 +54,11 @@ export function RegisterForm({ owner, draft, hasOtherShops }: RegisterFormProps)
   const stepKey = useSearchParams().get('step');
   const urlStep = REGISTER_STEPS.findIndex(({ key }) => key === stepKey);
   const step = urlStep < 0 ? startStep : Math.min(reached, urlStep);
-  const { title, text } = step === LOCATION_STEP && form.location ? ADDRESS_TITLE : REGISTER_STEP_TITLES[step];
+  const isLast = step === LAST_STEP;
+  const isEditing = !isLast && reached === LAST_STEP;
+  const isFixing = !!fixReason;
+  const donePath = isFixing ? `${SHOP_PATHS.shops}/${uuid}` : SHOP_PATHS.home;
+  const { title, text } = findTitle();
   const shownTitle = useRef(title);
 
   useEffect(() => {
@@ -61,6 +67,17 @@ export function RegisterForm({ owner, draft, hasOtherShops }: RegisterFormProps)
     window.scrollTo(0, 0);
     heading.current?.focus({ preventScroll: true });
   }, [title]);
+
+  function findTitle() {
+    if (step === LOCATION_STEP && form.location) return ADDRESS_TITLE;
+    return isFixing && isLast ? FIX_TITLE : REGISTER_STEP_TITLES[step];
+  }
+
+  function goBack() {
+    if (!isFixing) return openStep(step - 1);
+    if (isLast) return router.push(donePath);
+    openStep(LAST_STEP);
+  }
 
   function change(changes: Partial<ShopRegistration>) {
     setForm((current) => ({ ...current, hasAgreed: false, ...changes }));
@@ -103,7 +120,7 @@ export function RegisterForm({ owner, draft, hasOtherShops }: RegisterFormProps)
       const savedUuid = await saveSteps(next);
       if (savedUuid && next > LAST_STEP) {
         await shopsApi.submit(savedUuid);
-        return router.replace(SHOP_PATHS.home);
+        return router.replace(donePath);
       }
       if (savedUuid) openStep(next);
     } catch (failure) {
@@ -115,7 +132,7 @@ export function RegisterForm({ owner, draft, hasOtherShops }: RegisterFormProps)
   function showFailure(failure: unknown) {
     const { message, code = '' } = failure instanceof ApiClientError ? failure : { message: REQUEST_FAILED_ERROR };
     toast.error(message, { id: REGISTER_TOAST_ID });
-    if (LEAVE_FORM_CODES.includes(code)) router.replace(SHOP_PATHS.home);
+    if (LEAVE_FORM_CODES.includes(code)) router.replace(donePath);
   }
 
   const preview = (
@@ -124,8 +141,7 @@ export function RegisterForm({ owner, draft, hasOtherShops }: RegisterFormProps)
       <ShopCard shop={{ ...form, name: form.shopName }} areHoursChosen={reached >= HOURS_STEP} />
     </>
   );
-  const isLast = step === LAST_STEP;
-  const isEditing = !isLast && reached === LAST_STEP;
+  const sendText = isFixing ? { label: 'Send again', busy: 'Sending…' } : { label: 'Register shop', busy: 'Registering…' };
   const stepProps = { form, errors, onChange: change };
 
   return (
@@ -143,6 +159,7 @@ export function RegisterForm({ owner, draft, hasOtherShops }: RegisterFormProps)
           {title}
         </h1>
         <p className="mt-1.5 mb-6 text-muted-foreground">{text}</p>
+        {fixReason && <FixNote reason={fixReason} className="mb-6" />}
 
         <div className="flex flex-col gap-4.5 pb-6">
           {step === 0 && <ShopStep {...stepProps} />}
@@ -152,13 +169,13 @@ export function RegisterForm({ owner, draft, hasOtherShops }: RegisterFormProps)
         </div>
 
         <div className="sticky bottom-0 z-10 -mx-1 mt-auto grid auto-cols-fr grid-flow-col gap-3 lg:mt-0 bg-background px-1 pt-3.5 pb-[max(1.125rem,env(safe-area-inset-bottom))]">
-          {step > 0 && (
-            <Button variant="outline" disabled={isSaving} onClick={() => openStep(step - 1)}>
+          {(step > 0 || isFixing) && (
+            <Button variant="outline" disabled={isSaving} onClick={goBack}>
               Back
             </Button>
           )}
-          <Button type="submit" isBusy={isSaving} busyText={isLast ? 'Registering…' : 'Saving…'}>
-            {isLast ? 'Register shop' : isEditing ? 'Save changes' : 'Continue'}
+          <Button type="submit" isBusy={isSaving} busyText={isLast ? sendText.busy : 'Saving…'}>
+            {isLast ? sendText.label : isEditing ? 'Save changes' : 'Continue'}
           </Button>
         </div>
       </form>

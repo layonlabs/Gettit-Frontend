@@ -17,6 +17,8 @@ export const UNFINISHED_STEPS = {
 
 export const ADDRESS_TITLE = { title: "What's your shop's address?", text: 'Add your shop number, and check that the rest is right.' };
 
+export const FIX_TITLE = { title: 'Fix and send again', text: "Change what's wrong, then send it. We'll check your shop again." };
+
 export const SHOP_NEXT_STEPS = [
   { title: 'Registered', text: 'Your details are with us.' },
   { title: 'We check your shop', text: 'We call you to confirm the details.' },

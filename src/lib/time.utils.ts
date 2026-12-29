@@ -10,7 +10,11 @@ export function showWait(seconds: number): string {
 
 const INDIA_DATE = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' });
 
+const INDIA_CLOCK = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kolkata' });
+
 export const showDate = (time: string) => INDIA_DATE.format(new Date(time));
+
+export const showDateTime = (time: string) => `${showDate(time)}, ${INDIA_CLOCK.format(new Date(time))}`;
 
 export const hoursSince = (time: string) => Math.max(0, Date.now() - Date.parse(time)) / 3_600_000;
 

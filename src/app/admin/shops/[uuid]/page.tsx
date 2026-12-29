@@ -14,10 +14,10 @@ import { googleMapsLink, streetViewLink } from '@/lib/location.utils';
 import { showMobile } from '@/lib/phone.utils';
 import { buildPrivateMetadata } from '@/lib/seo.utils';
 import { showDays, showTimes } from '@/lib/shop-hours.utils';
-import { showDate, showTimeSince } from '@/lib/time.utils';
+import { showDateTime } from '@/lib/time.utils';
 import { AdminShell } from '../../_components/admin-shell';
 import { DecisionActions } from './_components/decision-actions';
-import { DecisionList } from './_components/decision-list';
+import { ShopHistory } from './_components/shop-history';
 
 interface AdminShopPageProps {
   params: Promise<{ uuid: string }>;
@@ -37,6 +37,7 @@ export default async function AdminShopPage({ params }: AdminShopPageProps) {
   const { owner, status, closedDays } = shop;
   const { label, dot } = ADMIN_STATUS_TEXT[status];
   const isWaiting = status === ShopStatus.PENDING;
+  const hasHistory = decisions.length > 0;
 
   const phoneLink = (phone: string) => (
     <a href={`tel:${phone}`} className={CONTACT_LINK}>
@@ -77,79 +78,76 @@ export default async function AdminShopPage({ params }: AdminShopPageProps) {
           <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-muted-foreground">
             <StatusDot className={dot} />
             <span className="font-medium text-foreground">{label}</span>
-            <span>
-              Registered on {showDate(shop.submittedAt)}
-              {isWaiting && ` (${showTimeSince(shop.submittedAt).toLowerCase()}${showTimeSince(shop.submittedAt) === 'Just now' ? '' : ' ago'})`}
-            </span>
+            <span>{isWaiting ? `for approval since ${showDateTime(shop.submittedAt)}` : `on ${showDateTime(decisions[0]?.createdAt ?? shop.submittedAt)}`}</span>
           </p>
         </div>
         {isWaiting && <DecisionActions shop={shop} />}
       </div>
 
-      <div className={`mt-5 grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-6 ${isWaiting ? 'max-lg:pb-24' : ''}`}>
-        {decisions.length > 0 && (
-          <section className={`p-5 lg:col-span-2 lg:p-6 ${CARD}`}>
-            <DecisionList title={isWaiting ? 'Earlier decisions' : 'Decisions'} decisions={decisions} />
+      <div className={`mt-5 grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-6 ${isWaiting ? 'max-lg:pb-24' : ''}`}>
+        <div className="grid grid-cols-1 content-start gap-4 lg:gap-6">
+          {similarShops.length > 0 && (
+            <section className={`flex gap-3 p-5 lg:px-6 ${CARD}`}>
+              <TriangleAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-destructive" />
+              <div className="min-w-0">
+                <h2 className="font-semibold">Is this shop registered twice?</h2>
+                <p className="text-[15px] text-muted-foreground">These have the same phone, or the same name and PIN code.</p>
+                <ul className="mt-2 grid gap-1">
+                  {similarShops.map((similar) => (
+                    <li key={similar.uuid} className="wrap-anywhere">
+                      <Link href={`${ADMIN_PATHS.shops}/${similar.uuid}`} className={`font-medium ${CONTACT_LINK}`}>
+                        {similar.name}
+                      </Link>
+                      <span className="text-muted-foreground">
+                        , {similar.area} ({ADMIN_STATUS_TEXT[similar.status].label.toLowerCase()})
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+          )}
+
+          <section className={`grid content-start gap-7 p-5 sm:grid-cols-2 lg:p-6 ${CARD}`}>
+            {groups.map(({ title, details }) => (
+              <div key={title}>
+                <h2 className="text-lg font-semibold">{title}</h2>
+                <dl className="mt-3 grid gap-4">
+                  {details.map(({ label: name, icon: Icon, value }) => (
+                    <div key={name} className="grid grid-cols-[auto_1fr] gap-x-3">
+                      <Icon aria-hidden="true" className="row-span-2 mt-0.5 size-4.5 text-muted-foreground" />
+                      <dt className="text-sm text-muted-foreground">{name}</dt>
+                      <dd className="font-medium wrap-anywhere tabular-nums">{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            ))}
           </section>
-        )}
 
-        {similarShops.length > 0 && (
-          <section className={`flex gap-3 p-5 lg:col-span-2 lg:px-6 ${CARD}`}>
-            <TriangleAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-destructive" />
-            <div className="min-w-0">
-              <h2 className="font-semibold">Is this shop registered twice?</h2>
-              <p className="text-[15px] text-muted-foreground">These have the same phone, or the same name and PIN code.</p>
-              <ul className="mt-2 grid gap-1">
-                {similarShops.map((similar) => (
-                  <li key={similar.uuid} className="wrap-anywhere">
-                    <Link href={`${ADMIN_PATHS.shops}/${similar.uuid}`} className={`font-medium ${CONTACT_LINK}`}>
-                      {similar.name}
-                    </Link>
-                    <span className="text-muted-foreground">
-                      , {similar.area} ({ADMIN_STATUS_TEXT[similar.status].label.toLowerCase()})
-                    </span>
-                  </li>
-                ))}
-              </ul>
+          <section aria-label="Location" className={`flex flex-col overflow-hidden ${CARD}`}>
+            <SpotMap latitude={shop.latitude} longitude={shop.longitude} className="h-56 lg:h-96" />
+            <div className="p-5 lg:p-6">
+              <p className="flex gap-2.5 font-medium wrap-anywhere">
+                <MapPin aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-muted-foreground" />
+                {[shop.addressLine1, shop.addressLine2, shop.area, `${shop.city} ${shop.pincode}`, shop.state].filter(Boolean).join(', ')}
+              </p>
+              <div className="mt-4 flex flex-wrap gap-3">
+                <a href={streetViewLink(shop)} target="_blank" rel="noreferrer" className={buttonStyle('outline', 'h-11! gap-2 px-4!')}>
+                  Street View
+                  <ExternalLink aria-hidden="true" className="size-4" />
+                </a>
+                <a href={googleMapsLink(shop)} target="_blank" rel="noreferrer" className={buttonStyle('outline', 'h-11! gap-2 px-4!')}>
+                  Google Maps
+                  <ExternalLink aria-hidden="true" className="size-4" />
+                </a>
+              </div>
             </div>
           </section>
-        )}
+        </div>
 
-        <section className={`grid content-start gap-7 p-5 lg:p-6 ${CARD}`}>
-          {groups.map(({ title, details }) => (
-            <div key={title}>
-              <h2 className="text-lg font-semibold">{title}</h2>
-              <dl className="mt-3 grid gap-4">
-                {details.map(({ label: name, icon: Icon, value }) => (
-                  <div key={name} className="grid grid-cols-[auto_1fr] gap-x-3">
-                    <Icon aria-hidden="true" className="row-span-2 mt-0.5 size-4.5 text-muted-foreground" />
-                    <dt className="text-sm text-muted-foreground">{name}</dt>
-                    <dd className="font-medium wrap-anywhere tabular-nums">{value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          ))}
-        </section>
-
-        <section aria-label="Location" className={`flex flex-col overflow-hidden ${CARD}`}>
-          <SpotMap latitude={shop.latitude} longitude={shop.longitude} className="h-56 lg:h-auto lg:min-h-80 lg:flex-1" />
-          <div className="p-5 lg:p-6">
-            <p className="flex gap-2.5 font-medium wrap-anywhere">
-              <MapPin aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-muted-foreground" />
-              {[shop.addressLine1, shop.addressLine2, shop.area, `${shop.city} ${shop.pincode}`, shop.state].filter(Boolean).join(', ')}
-            </p>
-            <div className="mt-4 flex flex-wrap gap-3">
-              <a href={streetViewLink(shop)} target="_blank" rel="noreferrer" className={buttonStyle('outline', 'h-11! gap-2 px-4!')}>
-                Street View
-                <ExternalLink aria-hidden="true" className="size-4" />
-              </a>
-              <a href={googleMapsLink(shop)} target="_blank" rel="noreferrer" className={buttonStyle('outline', 'h-11! gap-2 px-4!')}>
-                Google Maps
-                <ExternalLink aria-hidden="true" className="size-4" />
-              </a>
-            </div>
-          </div>
+        <section className={`self-start p-5 lg:p-6 ${hasHistory ? 'max-lg:order-first' : ''} ${CARD}`}>
+          <ShopHistory shop={shop} decisions={decisions} />
         </section>
       </div>
     </AdminShell>

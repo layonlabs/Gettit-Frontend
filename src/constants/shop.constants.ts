@@ -4,6 +4,15 @@ export enum ShopStatus {
   REJECTED = 'rejected',
 }
 
+export enum ShopEventKind {
+  STARTED = 'started',
+  SENT = 'sent',
+  SENT_AGAIN = 'sent-again',
+  APPROVED = 'approved',
+  REJECTED = 'rejected',
+  WAITING = 'waiting',
+}
+
 export enum ShopMemberRole {
   OWNER = 'owner',
   STAFF = 'staff',
@@ -31,7 +40,9 @@ export const REGISTER_STEPS = [
   { key: RegisterStep.CONFIRM, label: 'Confirm' },
 ];
 
-export const LEAVE_FORM_CODES = ['DRAFT_EXISTS', 'NOT_DRAFT', 'SHOP_NOT_FOUND', 'OWNER_DETAILS_NEEDED'];
+export const LEAVE_FORM_CODES = ['DRAFT_EXISTS', 'NOT_EDITABLE', 'SHOP_NOT_FOUND', 'OWNER_DETAILS_NEEDED'];
+
+export const SHOP_CHANGED_CODE = 'SHOP_CHANGED';
 
 export const SHOP_PHOTO_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 
@@ -45,7 +56,7 @@ export const REGISTER_ERRORS = {
   state: 'Please choose the state.',
   closesAt: "Opening and closing times can't be the same.",
   closedDays: 'Please keep at least one day open.',
-  hasAgreed: 'Please tick this box to register.',
+  hasAgreed: 'Please tick this box to continue.',
 } as const;
 
 export const LOCATION_ERRORS = {

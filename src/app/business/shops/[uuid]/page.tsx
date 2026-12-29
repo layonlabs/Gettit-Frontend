@@ -1,12 +1,16 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
+import { ShopFront } from '@/components/shared/shop-front';
+import { buttonStyle } from '@/components/ui/button';
+import { SHOP_PATHS } from '@/constants/paths.constants';
 import { ShopStatus } from '@/constants/shop.constants';
 import { SHOP_GET_READY, SHOP_NEXT_STEPS, SHOP_STATUS_TEXT } from '@/data/shops.data';
 import { requireShopOwner } from '@/lib/auth-guard';
-import { requireMyShop } from '@/lib/my-shops';
+import { canFix, requireMyShop } from '@/lib/my-shops';
 import { showMobile } from '@/lib/phone.utils';
 import { buildPrivateMetadata } from '@/lib/seo.utils';
+import { FixNote } from '../../_components/fix-note';
 import { ProgressSteps } from '../../_components/progress-steps';
-import { ShopFront } from '@/components/shared/shop-front';
 
 interface ShopPageProps {
   params: Promise<{ uuid: string }>;
@@ -35,7 +39,12 @@ export default async function ShopPage({ params }: ShopPageProps) {
               We&apos;ll call you on <span className="whitespace-nowrap">{showMobile(shop.phone)}</span>.
             </p>
           )}
-          {status === ShopStatus.REJECTED && rejectionReason && <p className="mt-1 wrap-anywhere text-muted-foreground">{rejectionReason}</p>}
+          {status === ShopStatus.REJECTED && rejectionReason && <FixNote reason={rejectionReason} className="mt-3" />}
+          {canFix(shop) && (
+            <Link href={`${SHOP_PATHS.register}/${shop.uuid}`} className={buttonStyle('primary', 'mt-4 w-full sm:w-auto')}>
+              Fix and send again
+            </Link>
+          )}
           <div className="mt-6 lg:mt-8">
             <ProgressSteps steps={SHOP_NEXT_STEPS.map(({ title }) => ({ title }))} current={current} isAcross />
           </div>

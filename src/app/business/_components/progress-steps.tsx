@@ -1,4 +1,5 @@
 import { Check } from 'lucide-react';
+import { TimelineItem } from '@/components/ui/timeline-item';
 
 interface ProgressStepsProps {
   steps: { title: string; text?: string }[];
@@ -16,17 +17,13 @@ export function ProgressSteps({ steps, current, isAcross = false }: ProgressStep
         const isDone = index < current;
         const isCurrent = index === current;
         return (
-          <li
+          <TimelineItem
             key={step.title}
-            aria-current={isCurrent ? 'step' : undefined}
-            className={`relative flex gap-3.5 not-last:pb-5 not-last:before:absolute not-last:before:top-8 not-last:before:bottom-1 not-last:before:left-3.25 not-last:before:w-0.5 not-last:before:bg-border ${isAcross ? ACROSS : ''}`}
+            mark={isDone ? <Check className="size-4" /> : index + 1}
+            markStyle={isDone ? 'bg-success text-success-foreground' : isCurrent ? 'bg-scene-accent text-scene-ink' : 'border border-input text-muted-foreground'}
+            isCurrent={isCurrent}
+            className={isAcross ? ACROSS : ''}
           >
-            <span
-              aria-hidden="true"
-              className={`grid size-7 shrink-0 place-items-center rounded-full text-sm font-semibold ${isDone ? 'bg-success text-success-foreground' : isCurrent ? 'bg-scene-accent text-scene-ink' : 'border border-input text-muted-foreground'}`}
-            >
-              {isDone ? <Check className="size-4" /> : index + 1}
-            </span>
             <div className={`min-w-0 pt-0.5 ${isAcross ? 'xl:pr-4' : ''}`}>
               <p className={isDone || isCurrent ? 'font-semibold' : 'font-medium text-muted-foreground'}>
                 {step.title}
@@ -34,7 +31,7 @@ export function ProgressSteps({ steps, current, isAcross = false }: ProgressStep
               </p>
               {step.text && <p className="text-[15px] wrap-anywhere text-muted-foreground">{step.text}</p>}
             </div>
-          </li>
+          </TimelineItem>
         );
       })}
     </ol>

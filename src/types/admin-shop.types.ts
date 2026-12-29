@@ -1,5 +1,5 @@
-import type { ShopStatus } from '@/constants/shop.constants';
-import type { Coordinates, RegisteredShop } from './shop.types';
+import type { ShopEventKind, ShopStatus } from '@/constants/shop.constants';
+import type { RegisteredShop, ShopPlace } from './shop.types';
 
 export interface AdminShopRow {
   uuid: string;
@@ -22,9 +22,9 @@ export interface AdminShopList {
   counts: Record<ShopStatus, number>;
 }
 
-export interface AdminShop extends RegisteredShop, Coordinates {
+export interface AdminShop extends RegisteredShop, ShopPlace {
+  createdAt: string;
   submittedAt: string;
-  state: string;
   owner: { name: string; phone: string | null; email: string };
 }
 
@@ -33,8 +33,16 @@ export type SimilarShop = Pick<AdminShopRow, 'uuid' | 'name' | 'status' | 'area'
 export interface PastDecision {
   decision: ShopStatus.APPROVED | ShopStatus.REJECTED;
   reason: string | null;
+  submittedAt: string | null;
   createdAt: string;
   adminName: string;
+}
+
+export interface ShopEvent {
+  kind: ShopEventKind;
+  time?: string;
+  by?: string;
+  reason?: string | null;
 }
 
 export interface AdminShopReview {
@@ -43,4 +51,6 @@ export interface AdminShopReview {
   decisions: PastDecision[];
 }
 
-export type ShopDecision = { decision: ShopStatus.APPROVED } | { decision: ShopStatus.REJECTED; reason: string };
+export type ShopChoice = { decision: ShopStatus.APPROVED } | { decision: ShopStatus.REJECTED; reason: string };
+
+export type ShopDecision = ShopChoice & Pick<AdminShop, 'submittedAt'>;
