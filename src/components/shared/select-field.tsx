@@ -27,6 +27,7 @@ export function SelectField({ id, label, value, options, error, required, onChan
       <Select.Root items={options} value={value} onValueChange={(next) => next && onChange(next)}>
         <Select.Trigger
           id={id}
+          aria-required={required}
           aria-invalid={!!error}
           aria-describedby={error ? errorId : undefined}
           className={`${fieldBox(!!error)} cursor-pointer justify-between gap-2 pr-3 pl-3.5 text-left outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring`}

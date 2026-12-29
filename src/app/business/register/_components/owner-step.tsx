@@ -15,6 +15,7 @@ export function OwnerStep({ form, errors, onChange }: RegisterStepProps) {
         required
         maxLength={60}
         autoComplete="name"
+        placeholder="e.g. Kumar Selvam"
         value={form.ownerName}
         error={errors.ownerName}
         onChange={(event) => onChange({ ownerName: event.target.value })}
@@ -26,7 +27,7 @@ export function OwnerStep({ form, errors, onChange }: RegisterStepProps) {
         type="email"
         maxLength={254}
         autoComplete="email"
-        placeholder="you@example.com"
+        placeholder="e.g. kumar@example.com"
         hint="For payments and important notices."
         value={form.email}
         error={errors.email}

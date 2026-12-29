@@ -26,7 +26,7 @@ export function TextField({ id, label, isLabelHidden, isOptional, prefix, hint, 
         {prefix && <span className="border-r px-3.5">{prefix}</span>}
         <input
           id={id}
-          required={required}
+          aria-required={required}
           aria-invalid={!!error}
           aria-describedby={error ? errorId : hint ? hintId : undefined}
           className="h-full min-w-0 flex-1 bg-transparent px-3.5 text-base outline-none placeholder:text-muted-foreground"

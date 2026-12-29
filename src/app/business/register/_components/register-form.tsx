@@ -4,6 +4,7 @@ import { CircleCheck } from 'lucide-react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import toast from 'react-hot-toast';
+import { AccountMenu } from '@/components/shared/account-menu';
 import { Logo } from '@/components/shared/logo';
 import { ShopCard } from '@/components/shared/shop-card';
 import { Button } from '@/components/ui/button';
@@ -14,10 +15,11 @@ import { REGISTER_STEP_TITLES } from '@/data/shops.data';
 import { useShopDraft } from '@/hooks/use-shop-draft';
 import { ApiClientError } from '@/lib/api/fetcher';
 import { shopsApi } from '@/lib/api/shops.api';
+import { toMobileDigits } from '@/lib/phone.utils';
 import { countFinishedSteps, EMPTY_REGISTRATION, findErrors, fromDraft } from '@/lib/shop-registration.utils';
-import type { ShopDraft, ShopPhoto, ShopRegistration, ShopRegistrationErrors } from '@/types/shop.types';
+import type { LoggedInUser } from '@/types/auth.types';
+import type { ShopDraft, ShopRegistration, ShopRegistrationErrors } from '@/types/shop.types';
 import { HoursStep } from './hours-step';
-import { KeepReady } from './keep-ready';
 import { LocationStep } from './location-step';
 import { OwnerStep } from './owner-step';
 import { ShopStep } from './shop-step';
@@ -25,16 +27,23 @@ import { StepBar } from './step-bar';
 
 const REGISTER_TOAST_ID = 'register-shop';
 const LAST_STEP = REGISTER_STEPS.length - 1;
+const HOURS_STEP = REGISTER_STEPS.findIndex(({ key }) => key === 'hours');
 
-interface RegisterFormProps extends Pick<ShopRegistration, 'phone' | 'ownerName' | 'email'> {
+interface RegisterFormProps {
+  owner: LoggedInUser;
   draft: ShopDraft | null;
-  accountMenu: React.ReactNode;
+  hasOtherShops: boolean;
 }
 
-export function RegisterForm({ draft, accountMenu, ...owner }: RegisterFormProps) {
-  const [form, setForm] = useState<ShopRegistration>({ ...EMPTY_REGISTRATION, ...owner, ...(draft && fromDraft(draft)) });
+export function RegisterForm({ owner, draft, hasOtherShops }: RegisterFormProps) {
+  const [form, setForm] = useState<ShopRegistration>({
+    ...EMPTY_REGISTRATION,
+    phone: toMobileDigits(owner.phone ?? ''),
+    ownerName: owner.name ?? '',
+    email: owner.email ?? '',
+    ...(draft && fromDraft(draft)),
+  });
   const { uuid, saveStep } = useShopDraft(draft, form);
-  const [photos, setPhotos] = useState<ShopPhoto[]>([]);
   const [errors, setErrors] = useState<ShopRegistrationErrors>({});
   const [startStep] = useState(() => countFinishedSteps(draft));
   const [reached, setReached] = useState(startStep);
@@ -113,7 +122,7 @@ export function RegisterForm({ draft, accountMenu, ...owner }: RegisterFormProps
     if (LOST_DRAFT_CODES.includes(code)) router.replace(SHOP_PATHS.home);
   }
 
-  const card = <ShopCard shop={{ ...form, name: form.shopName }} photos={photos} />;
+  const card = <ShopCard shop={{ ...form, name: form.shopName }} areHoursChosen={reached >= HOURS_STEP} />;
   const stepProps = { form, errors, onChange: change };
 
   return (
@@ -122,7 +131,9 @@ export function RegisterForm({ draft, accountMenu, ...owner }: RegisterFormProps
         <div className="flex items-center gap-2 py-4 lg:py-6">
           <Logo />
           <span className="text-muted-foreground">for shops</span>
-          <div className="ml-auto">{accountMenu}</div>
+          <div className="ml-auto">
+            <AccountMenu user={owner} hasShop={hasOtherShops || !!uuid} />
+          </div>
         </div>
 
         <form
@@ -138,10 +149,9 @@ export function RegisterForm({ draft, accountMenu, ...owner }: RegisterFormProps
             {REGISTER_STEP_TITLES[step].title}
           </h1>
           <p className="mt-1.5 mb-6 text-muted-foreground">{REGISTER_STEP_TITLES[step].text}</p>
-          {!uuid && <KeepReady />}
 
           <div className="flex flex-col gap-4.5 pb-6">
-            {step === 0 && <ShopStep {...stepProps} photos={photos} onPhotosChange={setPhotos} />}
+            {step === 0 && <ShopStep {...stepProps} />}
             {step === 1 && <LocationStep {...stepProps} />}
             {step === 2 && <HoursStep {...stepProps} />}
             {step === 3 && <OwnerStep {...stepProps} />}

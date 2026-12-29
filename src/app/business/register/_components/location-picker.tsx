@@ -146,7 +146,7 @@ export function LocationPicker({ location, error, onChange }: LocationPickerProp
             aria-label="Google Maps link"
             aria-invalid={!!shownError}
             aria-describedby={shownError ? 'location-error' : 'location-hint'}
-            placeholder="Paste the link here"
+            placeholder="Paste your Google Maps link"
             value={link}
             onChange={(event) => {
               setLink(event.target.value);

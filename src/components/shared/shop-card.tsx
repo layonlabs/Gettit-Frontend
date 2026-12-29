@@ -15,7 +15,13 @@ function joinFilled(parts: (string | null)[]): string {
     .join(', ');
 }
 
-export function ShopCard({ shop, photos = [] }: { shop: ShopCardDetails; photos?: ShopPhoto[] }) {
+interface ShopCardProps {
+  shop: ShopCardDetails;
+  photos?: ShopPhoto[];
+  areHoursChosen?: boolean;
+}
+
+export function ShopCard({ shop, photos = [], areHoursChosen = true }: ShopCardProps) {
   const now = useIndiaTime();
   const isOpen = !!now && isOpenAt(shop, now);
   const name = shop.name.trim();
@@ -50,11 +56,15 @@ export function ShopCard({ shop, photos = [] }: { shop: ShopCardDetails; photos?
         <p className="mt-0.5 text-[15px] wrap-anywhere text-muted-foreground">{area || 'Area and city'}</p>
         <div className="mt-4 grid grid-cols-[auto_1fr] gap-x-2.5 gap-y-2 text-[15px]">
           <Clock aria-hidden="true" className="mt-0.5 size-4.5 text-muted-foreground" />
-          <p>
-            {now && <span className={isOpen ? 'font-semibold text-success' : 'font-semibold'}>{isOpen ? 'Open now' : 'Closed now'}, </span>}
-            {showTime(shop.opensAt)} to {showTime(shop.closesAt)}
-            {shop.closedDays.length > 0 && <span className="block">Closed on {showDays(shop.closedDays)}</span>}
-          </p>
+          {areHoursChosen ? (
+            <p>
+              {now && <span className={isOpen ? 'font-semibold text-success' : 'font-semibold'}>{isOpen ? 'Open now' : 'Closed now'}, </span>}
+              {showTime(shop.opensAt)} to {showTime(shop.closesAt)}
+              {shop.closedDays.length > 0 && <span className="block">Closed on {showDays(shop.closedDays)}</span>}
+            </p>
+          ) : (
+            <p className="text-muted-foreground">Your opening hours</p>
+          )}
           <MapPin aria-hidden="true" className="mt-0.5 size-4.5 text-muted-foreground" />
           <p className={`wrap-anywhere ${address ? '' : 'text-muted-foreground'}`}>{address || 'Your address'}</p>
         </div>

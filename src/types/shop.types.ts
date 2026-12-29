@@ -11,8 +11,6 @@ export interface ShopLocation extends Coordinates {
 
 export interface ShopRegistration {
   shopName: string;
-  hasOtherLegalName: boolean;
-  legalName: string;
   phone: string;
   location: ShopLocation | null;
   addressLine1: string;
@@ -31,7 +29,6 @@ export interface ShopRegistration {
 
 export interface ShopDetailsBody {
   name: string;
-  legalName?: string;
   phone: string;
 }
 
@@ -61,7 +58,6 @@ export type ShopDraftStep = 'details' | 'location' | 'hours';
 export interface ShopDraft {
   uuid: string;
   name: string;
-  legalName: string | null;
   phone: string;
   opensAt: string | null;
   closesAt: string | null;

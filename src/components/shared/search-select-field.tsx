@@ -30,6 +30,7 @@ export function SearchSelectField({ id, label, value, options, placeholder, erro
           <Combobox.Input
             id={id}
             placeholder={placeholder}
+            aria-required={required}
             aria-invalid={!!error}
             aria-describedby={error ? errorId : undefined}
             className="h-full min-w-0 flex-1 truncate bg-transparent pl-3.5 outline-none placeholder:text-muted-foreground"

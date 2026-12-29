@@ -6,14 +6,10 @@ import { isIndianMobile } from '@/lib/phone.utils';
 
 const filled = (message: string) => z.string().trim().min(1, message);
 
-const shopStep = z
-  .object({
-    shopName: filled(REGISTER_ERRORS.shopName),
-    hasOtherLegalName: z.boolean(),
-    legalName: z.string().trim(),
-    phone: z.string().refine(isIndianMobile, PHONE_ERROR),
-  })
-  .refine(({ hasOtherLegalName, legalName }) => !hasOtherLegalName || legalName !== '', { path: ['legalName'], error: REGISTER_ERRORS.legalName });
+const shopStep = z.object({
+  shopName: filled(REGISTER_ERRORS.shopName),
+  phone: z.string().refine(isIndianMobile, PHONE_ERROR),
+});
 
 const locationStep = z.object({
   location: z.object({ latitude: z.number(), longitude: z.number() }, { error: REGISTER_ERRORS.location }),

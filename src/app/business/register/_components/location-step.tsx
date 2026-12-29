@@ -25,7 +25,7 @@ export function LocationStep({ form, errors, onChange }: RegisterStepProps) {
         required
         maxLength={120}
         autoComplete="address-line1"
-        placeholder="Shop 3, Balaji Complex"
+        placeholder="e.g. Shop 3, Balaji Complex"
         value={form.addressLine1}
         error={errors.addressLine1}
         onChange={(event) => onChange({ addressLine1: event.target.value })}
@@ -36,7 +36,7 @@ export function LocationStep({ form, errors, onChange }: RegisterStepProps) {
         isOptional
         maxLength={120}
         autoComplete="address-line2"
-        placeholder="12 Gandhi Street, near the bus stand"
+        placeholder="e.g. 12 Gandhi Street"
         value={form.addressLine2}
         onChange={(event) => onChange({ addressLine2: event.target.value })}
       />
@@ -47,7 +47,7 @@ export function LocationStep({ form, errors, onChange }: RegisterStepProps) {
           required
           inputMode="numeric"
           autoComplete="postal-code"
-          placeholder="600032"
+          placeholder="e.g. 600032"
           value={form.pincode}
           error={errors.pincode}
           onChange={(event) => changePincode(event.target.value)}
@@ -57,7 +57,7 @@ export function LocationStep({ form, errors, onChange }: RegisterStepProps) {
           label="Area"
           required
           maxLength={60}
-          placeholder="Guindy"
+          placeholder="e.g. Guindy"
           value={form.area}
           suggestions={areas}
           error={errors.area}
@@ -69,12 +69,12 @@ export function LocationStep({ form, errors, onChange }: RegisterStepProps) {
           required
           maxLength={60}
           autoComplete="address-level2"
-          placeholder="Chennai"
+          placeholder="e.g. Chennai"
           value={form.city}
           error={errors.city}
           onChange={(event) => onChange({ city: event.target.value })}
         />
-        <SearchSelectField id="state" label="State" required placeholder="Choose" value={form.state} options={INDIAN_STATES} error={errors.state} onChange={(state) => onChange({ state })} />
+        <SearchSelectField id="state" label="State" required placeholder="Choose state" value={form.state} options={INDIAN_STATES} error={errors.state} onChange={(state) => onChange({ state })} />
       </div>
     </>
   );

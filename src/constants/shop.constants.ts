@@ -21,7 +21,6 @@ export const SHOP_PHOTO_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 
 export const REGISTER_ERRORS = {
   shopName: "Please enter your shop's name.",
-  legalName: 'Please enter the registered name.',
   location: "Please add your shop's location.",
   addressLine1: 'Please enter your shop number or building.',
   area: 'Please enter the area.',

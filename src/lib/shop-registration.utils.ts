@@ -5,8 +5,6 @@ import { REGISTER_STEP_SCHEMAS } from '@/validators/shop.validators';
 
 export const EMPTY_REGISTRATION: ShopRegistration = {
   shopName: '',
-  hasOtherLegalName: false,
-  legalName: '',
   phone: '',
   location: null,
   addressLine1: '',
@@ -38,11 +36,9 @@ export function countFinishedSteps(draft: ShopDraft | null): number {
 }
 
 export function fromDraft(draft: ShopDraft): Partial<ShopRegistration> {
-  const { name, legalName, phone, latitude, longitude, opensAt, closesAt, closedDays } = draft;
+  const { name, phone, latitude, longitude, opensAt, closesAt, closedDays } = draft;
   return {
     shopName: name,
-    hasOtherLegalName: !!legalName,
-    legalName: legalName ?? '',
     phone: toMobileDigits(phone),
     location: latitude === null || longitude === null ? null : { latitude, longitude, source: 'saved' },
     addressLine1: draft.addressLine1 ?? '',
@@ -55,8 +51,8 @@ export function fromDraft(draft: ShopDraft): Partial<ShopRegistration> {
   };
 }
 
-export function toDetails({ shopName, legalName, phone }: ShopRegistration): ShopDetailsBody {
-  return { name: shopName.trim(), legalName: legalName.trim() || undefined, phone: COUNTRY_CODE + phone };
+export function toDetails({ shopName, phone }: ShopRegistration): ShopDetailsBody {
+  return { name: shopName.trim(), phone: COUNTRY_CODE + phone };
 }
 
 export function toLocation({ location, addressLine1, addressLine2, area, city, state, pincode }: ShopRegistration): ShopLocationBody {

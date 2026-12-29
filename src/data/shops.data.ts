@@ -1,15 +1,8 @@
-import { Clock, Mail, MapPin } from 'lucide-react';
 import { ShopStatus } from '@/constants/shop.constants';
 import type { ShopLocation } from '@/types/shop.types';
 
-export const KEEP_READY = [
-  { icon: MapPin, text: 'Shop address' },
-  { icon: Clock, text: 'Opening hours' },
-  { icon: Mail, text: 'Your email' },
-];
-
 export const REGISTER_STEP_TITLES = [
-  { title: 'Tell us about your shop', text: 'This is what customers will see.' },
+  { title: 'Tell us about your shop', text: 'Takes about 3 minutes. Keep your address, opening hours and email ready.' },
   { title: 'Where is your shop?', text: 'We use this to show you to people nearby.' },
   { title: 'When are you open?', text: 'Customers can order only during these hours. You can change them anytime.' },
   { title: 'Last step, about you', text: "Customers don't see your email or phone number." },

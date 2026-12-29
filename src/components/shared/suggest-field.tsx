@@ -31,6 +31,7 @@ export function SuggestField({ id, label, value, suggestions, maxLength, placeho
             id={id}
             maxLength={maxLength}
             placeholder={placeholder}
+            aria-required={required}
             aria-invalid={!!error}
             aria-describedby={error ? errorId : undefined}
             className="h-full min-w-0 flex-1 bg-transparent px-3.5 outline-none placeholder:text-muted-foreground"
