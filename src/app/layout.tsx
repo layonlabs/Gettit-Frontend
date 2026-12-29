@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { AppToaster } from '@/components/shared/app-toaster';
 import { appConfig } from '@/config/app.config';
 import { allowSearchEngineIndexing } from '@/config/env-mode';
 import { envConfig } from '@/config/env.config';
@@ -14,7 +15,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        {children}
+        <AppToaster />
+      </body>
     </html>
   );
 }

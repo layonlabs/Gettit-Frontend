@@ -24,10 +24,27 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --radius-sm: calc(var(--radius) * 0.5);
-  --radius-md: calc(var(--radius) * 0.75);
+  --color-scene-sky: var(--scene-sky);
+  --color-scene-far: var(--scene-far);
+  --color-scene-far-window: var(--scene-far-window);
+  --color-scene-wall: var(--scene-wall);
+  --color-scene-ink: var(--scene-ink);
+  --color-scene-sign-text: var(--scene-sign-text);
+  --color-scene-accent: var(--scene-accent);
+  --color-scene-glass: var(--scene-glass);
+  --color-scene-paper: var(--scene-paper);
+  --color-scene-rule: var(--scene-rule);
+  --color-scene-counter: var(--scene-counter);
+  --color-scene-trim: var(--scene-trim);
+  --color-scene-door: var(--scene-door);
+  --color-scene-book: var(--scene-book);
+  --color-scene-ground: var(--scene-ground);
+  --color-scene-curb: var(--scene-curb);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-xl: calc(var(--radius) * 1.4);
 
   --font-sans: var(--font);
 }

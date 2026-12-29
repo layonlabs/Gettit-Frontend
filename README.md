@@ -17,7 +17,7 @@ Start the backend first (see `Gettit-Backend/README.md`), then:
 npm run dev
 ```
 
-Open http://localhost:3000. It should show "Backend connected".
+Open http://localhost:3000. It should show "Backend connected". Log in at `/login` (customer) or `/business/login` (shop). The OTP is printed in the backend terminal.
 
 ## Changing the look
 

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { buttonStyle } from '@/components/shared/button';
 import { Logo } from '@/components/shared/logo';
 import { appConfig } from '@/config/app.config';
 import { LANDING_PATHS } from '@/constants/paths.constants';
@@ -15,7 +16,7 @@ export default function MaintenancePage() {
       <Logo />
       <h1 className="text-xl font-semibold">We&apos;ll be back soon</h1>
       <p className="max-w-sm text-muted-foreground">{appConfig.name} is being updated. Your orders are safe. Please try again in a few minutes.</p>
-      <Link href={LANDING_PATHS.home} className="inline-flex min-h-11 items-center rounded-lg bg-primary px-6 text-primary-foreground">
+      <Link href={LANDING_PATHS.home} className={buttonStyle()}>
         Try again
       </Link>
     </main>

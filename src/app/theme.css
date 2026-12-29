@@ -1,29 +1,94 @@
 :root {
+  color-scheme: light;
+
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #1c2438;
 
   --card: #ffffff;
-  --card-foreground: #171717;
+  --card-foreground: #1c2438;
 
-  --primary: #171717;
+  --primary: #1f2a4d;
   --primary-foreground: #ffffff;
 
-  --secondary: #ededed;
-  --secondary-foreground: #171717;
+  --secondary: #eceef4;
+  --secondary-foreground: #1c2438;
 
-  --muted: #f5f5f5;
-  --muted-foreground: #595959;
+  --muted: #f4f5f9;
+  --muted-foreground: #566078;
 
   --success: #404040;
   --success-foreground: #ffffff;
 
-  --destructive: #000000;
+  --destructive: #b42318;
   --destructive-foreground: #ffffff;
 
-  --border: #d9d9d9;
-  --input: #8a8a8a;
-  --ring: #171717;
+  --border: #dcdfe8;
+  --input: #8b93a7;
+  --ring: #1f2a4d;
 
-  --radius: 0.5rem;
+  --scene-sky: #ffe7ae;
+  --scene-far: #f8d488;
+  --scene-far-window: #ffefc9;
+  --scene-wall: #fff9ec;
+  --scene-ink: #1f2a4d;
+  --scene-sign-text: #ffffff;
+  --scene-accent: #f0a202;
+  --scene-glass: #dcebf3;
+  --scene-paper: #ffffff;
+  --scene-rule: #a7b0c4;
+  --scene-counter: #f3d9a4;
+  --scene-trim: #c98a1b;
+  --scene-door: #c2571a;
+  --scene-book: #2f7f86;
+  --scene-ground: #d9c49a;
+  --scene-curb: #b79c66;
+
+  --radius: 0.875rem;
   --font: ui-sans-serif, system-ui, sans-serif;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --background: #141a2b;
+  --foreground: #f4f1e8;
+
+  --card: #1c2439;
+  --card-foreground: #f4f1e8;
+
+  --primary: #ffc542;
+  --primary-foreground: #1c2438;
+
+  --secondary: #27304d;
+  --secondary-foreground: #f4f1e8;
+
+  --muted: #1f2840;
+  --muted-foreground: #b4bad0;
+
+  --success: #d4d4d4;
+  --success-foreground: #171717;
+
+  --destructive: #ff8f85;
+  --destructive-foreground: #171717;
+
+  --border: #303a57;
+  --input: #7d87a6;
+  --ring: #ffc542;
+
+  --scene-sky: #222c4a;
+  --scene-far: #2c3860;
+  --scene-far-window: #e9bf62;
+  --scene-wall: #3b476e;
+  --scene-ink: #111729;
+  --scene-sign-text: #ffd87a;
+  --scene-accent: #e09a12;
+  --scene-glass: #ffdf94;
+  --scene-paper: #fff8e8;
+  --scene-rule: #b9a77c;
+  --scene-counter: #2d3759;
+  --scene-trim: #a9731a;
+  --scene-door: #8f4318;
+  --scene-book: #27696f;
+  --scene-ground: #181f35;
+  --scene-curb: #4a567d;
 }

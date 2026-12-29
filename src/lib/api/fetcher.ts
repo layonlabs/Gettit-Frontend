@@ -8,6 +8,7 @@ export class ApiClientError extends Error {
     message: string,
     readonly status: number,
     readonly code?: string,
+    readonly retryAfterSeconds?: number,
   ) {
     super(message);
     this.name = 'ApiClientError';
@@ -21,7 +22,7 @@ async function fetcher<T>(config: AxiosRequestConfig): Promise<T> {
 
   if (res.status < 200 || res.status >= 300) {
     if (res.data?.code === MAINTENANCE_CODE) window.location.assign(MAINTENANCE_PATH);
-    throw new ApiClientError(res.data?.error || REQUEST_FAILED_ERROR, res.status, res.data?.code);
+    throw new ApiClientError(res.data?.error || REQUEST_FAILED_ERROR, res.status, res.data?.code, res.data?.retryAfterSeconds);
   }
 
   return res.data;
