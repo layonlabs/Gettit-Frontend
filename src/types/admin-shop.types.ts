@@ -1,12 +1,7 @@
 import type { ShopEventKind, ShopStatus } from '@/constants/shop.constants';
-import type { RegisteredShop, ShopPlace } from './shop.types';
+import type { RegisteredShop, ShopPlace, ShopRow } from './shop.types';
 
-export interface AdminShopRow {
-  uuid: string;
-  name: string;
-  status: ShopStatus;
-  area: string;
-  city: string;
+export interface AdminShopRow extends ShopRow {
   ownerName: string;
   since: string;
 }
@@ -16,9 +11,12 @@ export interface AdminShopFilters {
   search: string;
 }
 
-export interface AdminShopList {
+export interface AdminShopListPart {
   shops: AdminShopRow[];
   hasMore: boolean;
+}
+
+export interface AdminShopList extends AdminShopListPart {
   counts: Record<ShopStatus, number>;
 }
 
@@ -27,8 +25,6 @@ export interface AdminShop extends RegisteredShop, ShopPlace {
   submittedAt: string;
   owner: { name: string; phone: string | null; email: string };
 }
-
-export type SimilarShop = Pick<AdminShopRow, 'uuid' | 'name' | 'status' | 'area' | 'city'>;
 
 export interface PastDecision {
   decision: ShopStatus.APPROVED | ShopStatus.REJECTED;
@@ -47,7 +43,7 @@ export interface ShopEvent {
 
 export interface AdminShopReview {
   shop: AdminShop;
-  similarShops: SimilarShop[];
+  similarShops: ShopRow[];
   decisions: PastDecision[];
 }
 

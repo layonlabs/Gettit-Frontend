@@ -97,11 +97,15 @@ export interface RegisterStepProps {
   onChange: (changes: Partial<ShopRegistration>) => void;
 }
 
-export interface MyShops {
-  shops: MyShop[];
+export type ShopRow = Pick<RegisteredShop, 'uuid' | 'name' | 'status' | 'area' | 'city'>;
+
+export interface MyShopsPart {
+  shops: ShopRow[];
   hasMore: boolean;
+}
+
+export interface MyShops extends MyShopsPart {
   toFix: number;
-  draft: ShopDraft | null;
 }
 
 export interface IndiaTime {

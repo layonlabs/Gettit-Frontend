@@ -12,16 +12,16 @@ import { useInfiniteList } from '@/hooks/use-infinite-list';
 import { shopsApi } from '@/lib/api/shops.api';
 import { countFinishedSteps } from '@/lib/shop-registration.utils';
 import type { ListPage } from '@/types/list.types';
-import type { MyShop, ShopDraft } from '@/types/shop.types';
+import type { ShopDraft, ShopRow } from '@/types/shop.types';
 import { ShopTile } from './shop-tile';
 
-async function loadAfter(uuid: string): Promise<ListPage<MyShop>> {
+async function loadAfter(uuid: string): Promise<ListPage<ShopRow>> {
   const { shops, hasMore } = await shopsApi.listAfter(uuid);
   return { items: shops, hasMore };
 }
 
 interface ShopListProps {
-  firstPage: ListPage<MyShop>;
+  firstPage: ListPage<ShopRow>;
   toFix: number;
   draft: ShopDraft | null;
   ownerName: string;

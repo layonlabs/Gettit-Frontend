@@ -19,7 +19,7 @@ Start the backend first (see `Gettit-Backend/README.md`), then:
 npm run dev
 ```
 
-Open http://localhost:3000. Log in at `/login` (customer) or `/business/login` (shop). The OTP is printed in the backend terminal.
+Open http://localhost:3000. Log in at `/login` (customer) or `/business/login` (shop). Admins log in at `/admin/login`, and are created with a command (see the backend's `docs/features/auth.md`). The OTP is printed in the backend terminal.
 
 ## Changing the look
 
