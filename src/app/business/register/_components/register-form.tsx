@@ -164,7 +164,7 @@ export function RegisterForm({ owner, draft, hasOtherShops }: RegisterFormProps)
             </p>
           )}
 
-          <div className="sticky bottom-0 z-10 -mx-1 mt-auto flex gap-3 bg-background px-1 pt-3.5 pb-[max(1.125rem,env(safe-area-inset-bottom))]">
+          <div className="sticky bottom-0 z-10 -mx-1 mt-auto flex lg:mt-0 gap-3 bg-background px-1 pt-3.5 pb-[max(1.125rem,env(safe-area-inset-bottom))]">
             {step > 0 && (
               <Button variant="outline" disabled={isSaving} onClick={() => openStep(step - 1)}>
                 Back
