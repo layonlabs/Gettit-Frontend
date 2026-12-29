@@ -1,20 +1,23 @@
 'use client';
 
+import { CircleCheck } from 'lucide-react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import toast from 'react-hot-toast';
 import { Logo } from '@/components/shared/logo';
 import { ShopCard } from '@/components/shared/shop-card';
 import { Button } from '@/components/ui/button';
-import { CONFLICT_STATUS, REQUEST_FAILED_ERROR } from '@/constants/app.constants';
+import { REQUEST_FAILED_ERROR } from '@/constants/app.constants';
 import { SHOP_PATHS } from '@/constants/paths.constants';
-import { REGISTER_STEPS } from '@/constants/shop.constants';
+import { EMAIL_TAKEN_CODE, LOST_DRAFT_CODES, REGISTER_STEPS } from '@/constants/shop.constants';
 import { REGISTER_STEP_TITLES } from '@/data/shops.data';
+import { useShopDraft } from '@/hooks/use-shop-draft';
 import { ApiClientError } from '@/lib/api/fetcher';
 import { shopsApi } from '@/lib/api/shops.api';
-import { EMPTY_REGISTRATION, findErrors, toNewShop } from '@/lib/shop-registration.utils';
-import type { ShopPhoto, ShopRegistration, ShopRegistrationErrors } from '@/types/shop.types';
+import { countFinishedSteps, EMPTY_REGISTRATION, findErrors, fromDraft } from '@/lib/shop-registration.utils';
+import type { ShopDraft, ShopPhoto, ShopRegistration, ShopRegistrationErrors } from '@/types/shop.types';
 import { HoursStep } from './hours-step';
+import { KeepReady } from './keep-ready';
 import { LocationStep } from './location-step';
 import { OwnerStep } from './owner-step';
 import { ShopStep } from './shop-step';
@@ -24,21 +27,25 @@ const REGISTER_TOAST_ID = 'register-shop';
 const LAST_STEP = REGISTER_STEPS.length - 1;
 
 interface RegisterFormProps extends Pick<ShopRegistration, 'phone' | 'ownerName' | 'email'> {
+  draft: ShopDraft | null;
   accountMenu: React.ReactNode;
 }
 
-export function RegisterForm({ accountMenu, ...owner }: RegisterFormProps) {
-  const [form, setForm] = useState<ShopRegistration>({ ...EMPTY_REGISTRATION, ...owner });
+export function RegisterForm({ draft, accountMenu, ...owner }: RegisterFormProps) {
+  const [form, setForm] = useState<ShopRegistration>({ ...EMPTY_REGISTRATION, ...owner, ...(draft && fromDraft(draft)) });
+  const { uuid, saveStep } = useShopDraft(draft, form);
   const [photos, setPhotos] = useState<ShopPhoto[]>([]);
   const [errors, setErrors] = useState<ShopRegistrationErrors>({});
-  const [reached, setReached] = useState(0);
+  const [startStep] = useState(() => countFinishedSteps(draft));
+  const [reached, setReached] = useState(startStep);
   const [isSaving, setIsSaving] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
 
   const router = useRouter();
 
   const stepKey = useSearchParams().get('step');
-  const step = Math.min(reached, Math.max(0, REGISTER_STEPS.findIndex(({ key }) => key === stepKey)));
+  const urlStep = REGISTER_STEPS.findIndex(({ key }) => key === stepKey);
+  const step = urlStep < 0 ? startStep : Math.min(reached, urlStep);
   const shownStep = useRef(step);
 
   useEffect(() => {
@@ -59,30 +66,51 @@ export function RegisterForm({ accountMenu, ...owner }: RegisterFormProps) {
     window.history.pushState(null, '', `?step=${REGISTER_STEPS[next].key}`);
   }
 
-  async function goTo(next: number) {
-    if (next > step) {
-      const found = await findErrors(step, form);
-      setErrors(found);
-      const [firstField] = Object.keys(found);
-      if (firstField) return document.getElementById(firstField)?.focus();
-    }
-    if (next <= LAST_STEP) return openStep(next);
-    await register();
+  function showErrors(found: ShopRegistrationErrors) {
+    setErrors(found);
+    const [firstField] = Object.keys(found);
+    if (firstField) document.getElementById(firstField)?.focus();
   }
 
-  async function register() {
-    if (isSaving || !form.location) return;
+  async function saveSteps(count: number): Promise<string | undefined> {
+    let savedUuid = uuid;
+    for (let index = 0; index < count; index++) {
+      const found = await findErrors(index, form);
+      if (Object.keys(found).length) {
+        if (index !== step) openStep(index);
+        showErrors(found);
+        return;
+      }
+      if (index < LAST_STEP) savedUuid = await saveStep(index, form, savedUuid);
+    }
+    return savedUuid;
+  }
+
+  async function goTo(next: number) {
+    if (isSaving) return;
+    if (next < step) return openStep(next);
+
     toast.dismiss(REGISTER_TOAST_ID);
     setIsSaving(true);
     try {
-      await shopsApi.register(toNewShop(form, form.location));
-      router.replace(SHOP_PATHS.home);
+      const savedUuid = await saveSteps(next);
+      if (savedUuid && next > LAST_STEP) {
+        const { ownerName, email, hasAgreed } = form;
+        await shopsApi.submit(savedUuid, { ownerName, email, hasAgreed });
+        return router.replace(SHOP_PATHS.home);
+      }
+      if (savedUuid) openStep(next);
     } catch (failure) {
-      setIsSaving(false);
-      const isEmailTaken = failure instanceof ApiClientError && failure.status === CONFLICT_STATUS;
-      if (isEmailTaken) return setErrors({ email: failure.message });
-      toast.error(failure instanceof ApiClientError ? failure.message : REQUEST_FAILED_ERROR, { id: REGISTER_TOAST_ID });
+      showFailure(failure);
     }
+    setIsSaving(false);
+  }
+
+  function showFailure(failure: unknown) {
+    const { message, code = '' } = failure instanceof ApiClientError ? failure : { message: REQUEST_FAILED_ERROR };
+    if (code === EMAIL_TAKEN_CODE) return showErrors({ email: message });
+    toast.error(message, { id: REGISTER_TOAST_ID });
+    if (LOST_DRAFT_CODES.includes(code)) router.replace(SHOP_PATHS.home);
   }
 
   const card = <ShopCard shop={{ ...form, name: form.shopName }} photos={photos} />;
@@ -110,6 +138,7 @@ export function RegisterForm({ accountMenu, ...owner }: RegisterFormProps) {
             {REGISTER_STEP_TITLES[step].title}
           </h1>
           <p className="mt-1.5 mb-6 text-muted-foreground">{REGISTER_STEP_TITLES[step].text}</p>
+          {!uuid && <KeepReady />}
 
           <div className="flex flex-col gap-4.5 pb-6">
             {step === 0 && <ShopStep {...stepProps} photos={photos} onPhotosChange={setPhotos} />}
@@ -117,6 +146,13 @@ export function RegisterForm({ accountMenu, ...owner }: RegisterFormProps) {
             {step === 2 && <HoursStep {...stepProps} />}
             {step === 3 && <OwnerStep {...stepProps} />}
           </div>
+
+          {uuid && (
+            <p className="flex items-start gap-2 pb-3 text-[15px] text-muted-foreground">
+              <CircleCheck aria-hidden="true" className="mt-0.5 size-4.5 shrink-0 text-success" />
+              Finished steps are saved. You can continue later on any phone or computer.
+            </p>
+          )}
 
           <div className="sticky bottom-0 z-10 -mx-1 mt-auto flex gap-3 bg-background px-1 pt-3.5 pb-[max(1.125rem,env(safe-area-inset-bottom))]">
             {step > 0 && (

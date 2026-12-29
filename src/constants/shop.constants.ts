@@ -13,6 +13,10 @@ export const REGISTER_STEPS = [
   { key: 'you', label: 'You' },
 ] as const;
 
+export const LOST_DRAFT_CODES = ['DRAFT_EXISTS', 'NOT_DRAFT', 'SHOP_NOT_FOUND'];
+
+export const EMAIL_TAKEN_CODE = 'EMAIL_TAKEN';
+
 export const SHOP_PHOTO_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 
 export const REGISTER_ERRORS = {
