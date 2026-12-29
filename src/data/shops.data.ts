@@ -1,5 +1,5 @@
-import { Banknote, ClipboardList, IdCard, LayoutDashboard, Tags } from 'lucide-react';
-import { RegisterStep, ShopStatus } from '@/constants/shop.constants';
+import { Banknote, Check, ClipboardList, Clock, LayoutDashboard, Lock, Store, Tags, TriangleAlert, type LucideIcon } from 'lucide-react';
+import { RegisterStep, SetupState, ShopStatus } from '@/constants/shop.constants';
 
 export const REGISTER_STEP_TITLES = [
   { title: 'Tell us about your shop', text: 'Takes about 3 minutes. Each step is saved, so you can stop and finish later.' },
@@ -19,23 +19,41 @@ export const ADDRESS_TITLE = { title: "What's your shop's address?", text: 'Add 
 
 export const FIX_TITLE = { title: 'Fix and send again', text: "Change what's wrong, then send it. We'll check your shop again." };
 
-export const SHOP_NEXT_STEPS = [
-  { title: 'Registered', text: 'Your details are with us.' },
-  { title: 'We check your shop', text: 'We call you to confirm the details.' },
-  { title: 'Set up payments', text: 'Keep your PAN and bank details ready.' },
-  { title: 'Start getting orders', text: 'Customers near you can find your shop.' },
-];
-
 export const SHOP_STATUS_TEXT: Record<ShopStatus, { label: string; dot: string; note: string; title: string }> = {
   [ShopStatus.PENDING]: { label: 'Checking', dot: 'bg-scene-accent', note: "We'll call you soon", title: "We're checking your shop" },
-  [ShopStatus.APPROVED]: { label: 'Approved', dot: 'bg-success', note: 'Next: set up payments', title: 'Your shop is approved' },
+  [ShopStatus.APPROVED]: { label: 'Approved', dot: 'bg-success', note: 'Products open soon', title: 'Your shop is approved' },
   [ShopStatus.REJECTED]: { label: 'Needs a fix', dot: 'bg-destructive', note: 'See what to fix', title: 'Your shop needs a fix' },
 };
 
-export const SHOP_GET_READY = [
-  { title: 'PAN card', icon: IdCard },
-  { title: 'Bank account details', icon: Banknote },
-  { title: 'Your printing prices', icon: Tags },
+const SETUP_WAITING = 'bg-secondary text-secondary-foreground';
+
+export const SETUP_STATE_TEXT: Record<SetupState, { label: string; pill: string; icon: LucideIcon }> = {
+  [SetupState.DONE]: { label: 'Done', pill: 'bg-success text-success-foreground', icon: Check },
+  [SetupState.CHECKING]: { label: 'Checking', pill: 'bg-scene-accent text-scene-ink', icon: Clock },
+  [SetupState.NEEDS_FIX]: { label: 'Needs a fix', pill: 'bg-destructive text-destructive-foreground', icon: TriangleAlert },
+  [SetupState.AFTER_APPROVAL]: { label: 'After approval', pill: SETUP_WAITING, icon: Lock },
+  [SetupState.COMING_SOON]: { label: 'Coming soon', pill: SETUP_WAITING, icon: Clock },
+};
+
+export const SHOP_SETUP = [
+  {
+    title: 'Shop check',
+    text: 'We make sure your shop is real.',
+    icon: Store,
+    states: { [ShopStatus.PENDING]: SetupState.CHECKING, [ShopStatus.REJECTED]: SetupState.NEEDS_FIX, [ShopStatus.APPROVED]: SetupState.DONE },
+  },
+  {
+    title: 'Products',
+    text: 'Choose what you offer and set your prices.',
+    icon: Tags,
+    states: { [ShopStatus.PENDING]: SetupState.COMING_SOON, [ShopStatus.REJECTED]: SetupState.COMING_SOON, [ShopStatus.APPROVED]: SetupState.COMING_SOON },
+  },
+  {
+    title: 'Payments',
+    text: 'Add your PAN card and bank account.',
+    icon: Banknote,
+    states: { [ShopStatus.PENDING]: SetupState.AFTER_APPROVAL, [ShopStatus.REJECTED]: SetupState.AFTER_APPROVAL, [ShopStatus.APPROVED]: SetupState.COMING_SOON },
+  },
 ];
 
 export const SHOP_TABS = [

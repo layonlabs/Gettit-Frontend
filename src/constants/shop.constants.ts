@@ -13,6 +13,14 @@ export enum ShopEventKind {
   WAITING = 'waiting',
 }
 
+export enum SetupState {
+  DONE = 'done',
+  CHECKING = 'checking',
+  NEEDS_FIX = 'needs-fix',
+  AFTER_APPROVAL = 'after-approval',
+  COMING_SOON = 'coming-soon',
+}
+
 export enum ShopMemberRole {
   OWNER = 'owner',
   STAFF = 'staff',
