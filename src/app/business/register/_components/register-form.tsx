@@ -1,6 +1,5 @@
 'use client';
 
-import { CircleCheck } from 'lucide-react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import toast from 'react-hot-toast';
@@ -11,7 +10,8 @@ import { Button } from '@/components/ui/button';
 import { REQUEST_FAILED_ERROR } from '@/constants/app.constants';
 import { SHOP_PATHS } from '@/constants/paths.constants';
 import { EMAIL_TAKEN_CODE, LOST_DRAFT_CODES, REGISTER_STEPS } from '@/constants/shop.constants';
-import { REGISTER_STEP_TITLES } from '@/data/shops.data';
+import { ADDRESS_TITLE, REGISTER_STEP_TITLES } from '@/data/shops.data';
+import { useFieldLift } from '@/hooks/use-field-lift';
 import { useShopDraft } from '@/hooks/use-shop-draft';
 import { ApiClientError } from '@/lib/api/fetcher';
 import { shopsApi } from '@/lib/api/shops.api';
@@ -27,6 +27,7 @@ import { StepBar } from './step-bar';
 
 const REGISTER_TOAST_ID = 'register-shop';
 const LAST_STEP = REGISTER_STEPS.length - 1;
+const LOCATION_STEP = REGISTER_STEPS.findIndex(({ key }) => key === 'location');
 const HOURS_STEP = REGISTER_STEPS.findIndex(({ key }) => key === 'hours');
 
 interface RegisterFormProps {
@@ -48,6 +49,7 @@ export function RegisterForm({ owner, draft, hasOtherShops }: RegisterFormProps)
   const [startStep] = useState(() => countFinishedSteps(draft));
   const [reached, setReached] = useState(startStep);
   const [isSaving, setIsSaving] = useState(false);
+  const page = useFieldLift<HTMLElement>();
   const heading = useRef<HTMLHeadingElement>(null);
 
   const router = useRouter();
@@ -55,14 +57,15 @@ export function RegisterForm({ owner, draft, hasOtherShops }: RegisterFormProps)
   const stepKey = useSearchParams().get('step');
   const urlStep = REGISTER_STEPS.findIndex(({ key }) => key === stepKey);
   const step = urlStep < 0 ? startStep : Math.min(reached, urlStep);
-  const shownStep = useRef(step);
+  const { title, text } = step === LOCATION_STEP && form.location ? ADDRESS_TITLE : REGISTER_STEP_TITLES[step];
+  const shownTitle = useRef(title);
 
   useEffect(() => {
-    if (shownStep.current === step) return;
-    shownStep.current = step;
+    if (shownTitle.current === title) return;
+    shownTitle.current = title;
     window.scrollTo(0, 0);
     heading.current?.focus({ preventScroll: true });
-  }, [step]);
+  }, [title]);
 
   function change(changes: Partial<ShopRegistration>) {
     setForm((current) => ({ ...current, ...changes }));
@@ -126,7 +129,7 @@ export function RegisterForm({ owner, draft, hasOtherShops }: RegisterFormProps)
   const stepProps = { form, errors, onChange: change };
 
   return (
-    <main className="min-h-dvh lg:grid lg:grid-cols-2">
+    <main ref={page} className="min-h-dvh lg:grid lg:grid-cols-2">
       <div className="flex min-h-dvh flex-col px-5 lg:px-10">
         <div className="flex items-center gap-2 py-4 lg:py-6">
           <Logo />
@@ -146,9 +149,9 @@ export function RegisterForm({ owner, draft, hasOtherShops }: RegisterFormProps)
         >
           <StepBar step={step} reached={reached} onSelect={goTo} />
           <h1 ref={heading} tabIndex={-1} className="mt-6 text-[26px] leading-tight font-semibold tracking-tight text-balance outline-none lg:text-3xl">
-            {REGISTER_STEP_TITLES[step].title}
+            {title}
           </h1>
-          <p className="mt-1.5 mb-6 text-muted-foreground">{REGISTER_STEP_TITLES[step].text}</p>
+          <p className="mt-1.5 mb-6 text-muted-foreground">{text}</p>
 
           <div className="flex flex-col gap-4.5 pb-6">
             {step === 0 && <ShopStep {...stepProps} />}
@@ -157,20 +160,13 @@ export function RegisterForm({ owner, draft, hasOtherShops }: RegisterFormProps)
             {step === 3 && <OwnerStep {...stepProps} />}
           </div>
 
-          {uuid && (
-            <p className="flex items-start gap-2 pb-3 text-[15px] text-muted-foreground">
-              <CircleCheck aria-hidden="true" className="mt-0.5 size-4.5 shrink-0 text-success" />
-              Finished steps are saved. You can continue later on any phone or computer.
-            </p>
-          )}
-
-          <div className="sticky bottom-0 z-10 -mx-1 mt-auto flex lg:mt-0 gap-3 bg-background px-1 pt-3.5 pb-[max(1.125rem,env(safe-area-inset-bottom))]">
+          <div className="sticky bottom-0 z-10 -mx-1 mt-auto grid auto-cols-fr grid-flow-col gap-3 lg:mt-0 bg-background px-1 pt-3.5 pb-[max(1.125rem,env(safe-area-inset-bottom))]">
             {step > 0 && (
               <Button variant="outline" disabled={isSaving} onClick={() => openStep(step - 1)}>
                 Back
               </Button>
             )}
-            <Button type="submit" isBusy={isSaving} busyText="Saving…" className="flex-1">
+            <Button type="submit" isBusy={isSaving} busyText="Saving…">
               {step === LAST_STEP ? 'Register shop' : 'Continue'}
             </Button>
           </div>

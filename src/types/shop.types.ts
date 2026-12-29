@@ -5,14 +5,10 @@ export interface Coordinates {
   longitude: number;
 }
 
-export interface ShopLocation extends Coordinates {
-  source: 'map' | 'device' | 'link' | 'saved';
-}
-
 export interface ShopRegistration {
   shopName: string;
   phone: string;
-  location: ShopLocation | null;
+  location: Coordinates | null;
   addressLine1: string;
   addressLine2: string;
   area: string;

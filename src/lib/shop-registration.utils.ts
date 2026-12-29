@@ -1,4 +1,5 @@
 import { COUNTRY_CODE } from '@/constants/auth.constants';
+import { REGISTER_ERRORS } from '@/constants/shop.constants';
 import { toMobileDigits } from '@/lib/phone.utils';
 import type { ShopDetailsBody, ShopDraft, ShopHoursBody, ShopLocationBody, ShopRegistration, ShopRegistrationErrors } from '@/types/shop.types';
 import { REGISTER_STEP_SCHEMAS } from '@/validators/shop.validators';
@@ -25,6 +26,7 @@ export async function findErrors(step: number, form: ShopRegistration): Promise<
   const result = await REGISTER_STEP_SCHEMAS[step].safeParseAsync(form);
   if (result.success) return {};
   const { issues } = result.error;
+  if (issues.some(({ path }) => path[0] === 'location')) return { location: REGISTER_ERRORS.location };
   const wrongFields = Object.keys(form).filter((field) => issues.some(({ path }) => path[0] === field));
   return Object.fromEntries(wrongFields.map((field) => [field, issues.find(({ path }) => path[0] === field)!.message]));
 }
@@ -40,7 +42,7 @@ export function fromDraft(draft: ShopDraft): Partial<ShopRegistration> {
   return {
     shopName: name,
     phone: toMobileDigits(phone),
-    location: latitude === null || longitude === null ? null : { latitude, longitude, source: 'saved' },
+    location: latitude === null || longitude === null ? null : { latitude, longitude },
     addressLine1: draft.addressLine1 ?? '',
     addressLine2: draft.addressLine2 ?? '',
     pincode: draft.pincode ?? '',

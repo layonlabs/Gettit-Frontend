@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import { FieldError } from '@/components/shared/field-error';
 import { FieldLabel } from '@/components/shared/field-label';
 import { Button } from '@/components/ui/button';
+import { Spinner } from '@/components/ui/spinner';
 import { mapsConfig } from '@/config/maps.config';
 import { BAD_REQUEST_STATUS } from '@/constants/app.constants';
 import { ApiClientError } from '@/lib/api/fetcher';
@@ -20,10 +21,11 @@ type MapPoint = { lat: number; lng: number };
 interface MapPickerProps {
   error?: string;
   fallback: React.ReactNode;
+  onOpen: () => void;
   onConfirm: (spot: Coordinates, address: Partial<AddressParts>) => void;
 }
 
-function MapPickerFields({ error, fallback, onConfirm }: MapPickerProps) {
+function MapPickerFields({ error, fallback, onOpen, onConfirm }: MapPickerProps) {
   const status = useApiLoadingStatus();
   const [spot, setSpot] = useState<MapPoint | null>(null);
   const [isFinding, setIsFinding] = useState(false);
@@ -47,6 +49,7 @@ function MapPickerFields({ error, fallback, onConfirm }: MapPickerProps) {
     setProblem('');
     centre.current = at;
     setSpot(at);
+    onOpen();
   }
 
   async function openAtMyLocation() {
@@ -86,10 +89,10 @@ function MapPickerFields({ error, fallback, onConfirm }: MapPickerProps) {
         type="button"
         disabled={isFinding}
         onClick={openAtMyLocation}
-        className="mt-1.5 flex min-h-11 cursor-pointer items-center gap-2 rounded-md px-2 font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-60"
+        className={`group mt-1 flex min-h-11 cursor-pointer items-center gap-2 rounded-md pr-2 font-medium focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-60 ${spot || shownError ? '' : '-mb-2.5'}`}
       >
-        <LocateFixed aria-hidden="true" className="size-5" />
-        {isFinding ? 'Finding you…' : 'Use my current location'}
+        {isFinding ? <Spinner className="size-5" /> : <LocateFixed aria-hidden="true" className="size-5" />}
+        <span className="underline-offset-4 group-enabled:group-hover:underline">{isFinding ? 'Finding you…' : 'Use my current location'}</span>
       </button>
 
       {spot && (

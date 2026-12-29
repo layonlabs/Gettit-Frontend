@@ -8,16 +8,15 @@ import { FieldLabel } from '@/components/shared/field-label';
 import { Button } from '@/components/ui/button';
 import { GOOGLE_MAPS_LINK_PATTERN } from '@/constants/patterns.constants';
 import { LOCATION_ERRORS } from '@/constants/shop.constants';
-import { LOCATION_SOURCE_TEXT } from '@/data/shops.data';
 import { shopsApi } from '@/lib/api/shops.api';
 import { findMyLocation } from '@/lib/location.utils';
 import type { AddressParts } from '@/types/address.types';
-import type { ShopLocation } from '@/types/shop.types';
+import type { Coordinates } from '@/types/shop.types';
 
-function RoundIcon({ icon: Icon, className = '' }: { icon: LucideIcon; className?: string }) {
+function RoundIcon({ icon: Icon }: { icon: LucideIcon }) {
   return (
     <span className="grid size-10 shrink-0 place-items-center rounded-full bg-scene-sky">
-      <Icon aria-hidden="true" className={`size-5 ${className}`} />
+      <Icon aria-hidden="true" className="size-5" />
     </span>
   );
 }
@@ -47,9 +46,9 @@ function Choice({ icon, title, text, isSelected, hasError, ...props }: ChoicePro
 }
 
 interface LocationPickerProps {
-  location: ShopLocation | null;
+  location: Coordinates | null;
   error?: string;
-  onChange: (location: ShopLocation | null, address?: Partial<AddressParts>) => void;
+  onChange: (location: Coordinates | null, address?: Partial<AddressParts>) => void;
 }
 
 export function LocationPicker({ location, error, onChange }: LocationPickerProps) {
@@ -65,7 +64,7 @@ export function LocationPicker({ location, error, onChange }: LocationPickerProp
     setProblem('');
     setIsFinding(true);
     try {
-      onChange({ ...(await findMyLocation()), source: 'device' });
+      onChange(await findMyLocation());
     } catch (failure) {
       setProblem((failure as Error).message);
     } finally {
@@ -80,7 +79,7 @@ export function LocationPicker({ location, error, onChange }: LocationPickerProp
     setProblem('');
     setIsCheckingLink(true);
     try {
-      onChange({ ...(await shopsApi.findMapsLink(mapsLink)), source: 'link' });
+      onChange(await shopsApi.findMapsLink(mapsLink));
     } catch (failure) {
       setProblem((failure as Error).message);
     } finally {
@@ -90,18 +89,12 @@ export function LocationPicker({ location, error, onChange }: LocationPickerProp
 
   if (location) {
     return (
-      <div>
-        <FieldLabel isRequired>Shop location</FieldLabel>
-        <div className="flex items-center gap-3 rounded-md border bg-card py-3 pr-2 pl-3.5">
-          <RoundIcon icon={CircleCheck} className="text-success" />
-          <p role="status" className="flex-1">
-            <span className="block font-semibold">Location added</span>
-            <span className="block text-sm text-muted-foreground">{LOCATION_SOURCE_TEXT[location.source]}</span>
-          </p>
-          <Button variant="link" onClick={() => onChange(null)}>
-            Change
-          </Button>
-        </div>
+      <div className="flex h-12 items-center gap-2.5 rounded-md bg-muted pr-1.5 pl-3.5">
+        <CircleCheck aria-hidden="true" className="size-5 shrink-0 text-success" />
+        <p className="flex-1 font-medium">Location added</p>
+        <Button variant="link" aria-label="Change location" onClick={() => onChange(null)}>
+          Change
+        </Button>
       </div>
     );
   }
@@ -178,5 +171,5 @@ export function LocationPicker({ location, error, onChange }: LocationPickerProp
     </div>
   );
 
-  return <MapPicker error={error} fallback={withoutMap} onConfirm={(spot, address) => onChange({ ...spot, source: 'map' }, address)} />;
+  return <MapPicker error={error} fallback={withoutMap} onOpen={() => onChange(null)} onConfirm={onChange} />;
 }

@@ -1,3 +1,5 @@
+import { Spinner } from './spinner';
+
 export type ButtonVariant = 'primary' | 'outline' | 'link';
 
 const BASE =
@@ -29,6 +31,7 @@ export function Button({ variant, isBusy = false, busyText, type = 'button', dis
       className={buttonStyle(variant, className)}
       {...props}
     >
+      {isBusy && <Spinner className="mr-2 size-4.5" />}
       {isBusy && busyText ? busyText : children}
     </button>
   );

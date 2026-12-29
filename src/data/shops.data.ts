@@ -1,19 +1,12 @@
 import { ShopStatus } from '@/constants/shop.constants';
-import type { ShopLocation } from '@/types/shop.types';
-
 export const REGISTER_STEP_TITLES = [
-  { title: 'Tell us about your shop', text: 'Takes about 3 minutes. Keep your address, opening hours and email ready.' },
-  { title: 'Where is your shop?', text: 'We use this to show you to people nearby.' },
+  { title: 'Tell us about your shop', text: 'Takes about 3 minutes. Each step is saved, so you can stop and finish later.' },
+  { title: 'Where is your shop?', text: "Find it on the map, and we'll fill in the address." },
   { title: 'When are you open?', text: 'Customers can order only during these hours. You can change them anytime.' },
   { title: 'Last step, about you', text: "Customers don't see your email or phone number." },
 ];
 
-export const LOCATION_SOURCE_TEXT: Record<ShopLocation['source'], string> = {
-  map: 'The spot you chose on the map',
-  device: 'From your current location',
-  link: 'From your Google Maps link',
-  saved: 'The spot you saved',
-};
+export const ADDRESS_TITLE = { title: "What's your shop's address?", text: 'Add your shop number, and check that the rest is right.' };
 
 export const SHOP_NEXT_STEPS = [
   { title: 'Registered', text: 'Your details are with us.' },
