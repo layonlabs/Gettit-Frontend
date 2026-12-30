@@ -4,15 +4,16 @@ import { CircleUserRound, House, LogOut, Store, UserRound } from 'lucide-react';
 import { usePathname, useRouter } from 'next/navigation';
 import { useCallback, useState } from 'react';
 import toast from 'react-hot-toast';
-import { REQUEST_FAILED_ERROR } from '@/constants/app.constants';
 import { UserRole } from '@/constants/auth.constants';
 import { ROLE_LOGIN } from '@/constants/access.constants';
 import { CUSTOMER_PATHS, LANDING_PATHS, SHOP_PATHS } from '@/constants/paths.constants';
 import { authApi } from '@/lib/api/auth.api';
+import { failureMessage } from '@/lib/common.utils';
 import { showMobile } from '@/lib/phone.utils';
 import type { LoggedInUser } from '@/types/auth.types';
 import type { MenuAction } from '@/types/ui.types';
 import { ActionMenu } from './action-menu';
+import { Skeleton } from './skeleton';
 
 interface AccountMenuProps {
   user: LoggedInUser;
@@ -20,7 +21,11 @@ interface AccountMenuProps {
   align?: 'left' | 'right';
 }
 
-export function AccountMenu({ user, hasShop = true, align = 'right' }: AccountMenuProps) {
+export function AccountMenu({ user, ...props }: Omit<AccountMenuProps, 'user'> & Partial<Pick<AccountMenuProps, 'user'>>) {
+  return user ? <UserMenu user={user} {...props} /> : <Skeleton className="m-2 size-7 rounded-full!" />;
+}
+
+function UserMenu({ user, hasShop = true, align = 'right' }: AccountMenuProps) {
   const router = useRouter();
   const pathname = usePathname();
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
@@ -49,7 +54,7 @@ export function AccountMenu({ user, hasShop = true, align = 'right' }: AccountMe
       await authApi.logout();
       window.location.replace(user.role === UserRole.CUSTOMER ? LANDING_PATHS.home : ROLE_LOGIN[user.role]);
     } catch (failure) {
-      toast.error(failure instanceof Error ? failure.message : REQUEST_FAILED_ERROR);
+      toast.error(failureMessage(failure));
       setIsBusy(false);
     }
   }

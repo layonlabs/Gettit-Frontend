@@ -6,12 +6,12 @@ import toast from 'react-hot-toast';
 import { ShopFront } from '@/components/shared/shop-front';
 import { Button } from '@/components/ui/button';
 import { Modal, ModalBody, ModalFooter } from '@/components/ui/modal';
-import { REQUEST_FAILED_ERROR } from '@/constants/app.constants';
 import { ADMIN_PATHS } from '@/constants/paths.constants';
 import { SHOP_CHANGED_CODE, ShopStatus } from '@/constants/shop.constants';
 import { APPROVAL_NOTES } from '@/data/admin-shops.data';
 import { adminApi } from '@/lib/api/admin.api';
 import { ApiClientError } from '@/lib/api/fetcher';
+import { failureMessage } from '@/lib/common.utils';
 import type { AdminShop, ShopChoice } from '@/types/admin-shop.types';
 import { RejectForm } from './reject-form';
 
@@ -34,7 +34,7 @@ export function DecisionActions({ shop: { uuid, name, area, city, submittedAt } 
       toast.success(`${name} is ${choice.decision}.`, { id: DECISION_TOAST_ID });
       router.push(ADMIN_PATHS.shops);
     } catch (failure) {
-      toast.error(failure instanceof Error ? failure.message : REQUEST_FAILED_ERROR, { id: DECISION_TOAST_ID });
+      toast.error(failureMessage(failure), { id: DECISION_TOAST_ID });
       setIsBusy(false);
       if (failure instanceof ApiClientError && failure.code === SHOP_CHANGED_CODE) setOpen(null);
       router.refresh();

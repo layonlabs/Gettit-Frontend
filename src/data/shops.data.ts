@@ -1,4 +1,4 @@
-import { Banknote, Check, ClipboardList, Clock, LayoutDashboard, Lock, Store, Tags, TriangleAlert, type LucideIcon } from 'lucide-react';
+import { Banknote, Check, Circle, ClipboardList, Clock, LayoutDashboard, Lock, Store, Tags, TriangleAlert, type LucideIcon } from 'lucide-react';
 import { RegisterStep, SetupState, ShopStatus } from '@/constants/shop.constants';
 
 export const REGISTER_STEP_TITLES = [
@@ -21,7 +21,7 @@ export const FIX_TITLE = { title: 'Fix and send again', text: "Change what's wro
 
 export const SHOP_STATUS_TEXT: Record<ShopStatus, { label: string; dot: string; note: string; title: string }> = {
   [ShopStatus.PENDING]: { label: 'Checking', dot: 'bg-scene-accent', note: "We'll call you soon", title: "We're checking your shop" },
-  [ShopStatus.APPROVED]: { label: 'Approved', dot: 'bg-success', note: 'Products open soon', title: 'Your shop is approved' },
+  [ShopStatus.APPROVED]: { label: 'Approved', dot: 'bg-success', note: 'See products and prices', title: 'Your shop is approved' },
   [ShopStatus.REJECTED]: { label: 'Needs a fix', dot: 'bg-destructive', note: 'See what to fix', title: 'Your shop needs a fix' },
 };
 
@@ -31,6 +31,7 @@ export const SETUP_STATE_TEXT: Record<SetupState, { label: string; pill: string;
   [SetupState.DONE]: { label: 'Done', pill: 'bg-success text-success-foreground', icon: Check },
   [SetupState.CHECKING]: { label: 'Checking', pill: 'bg-scene-accent text-scene-ink', icon: Clock },
   [SetupState.NEEDS_FIX]: { label: 'Needs a fix', pill: 'bg-destructive text-destructive-foreground', icon: TriangleAlert },
+  [SetupState.TO_DO]: { label: 'To do', pill: SETUP_WAITING, icon: Circle },
   [SetupState.AFTER_APPROVAL]: { label: 'After approval', pill: SETUP_WAITING, icon: Lock },
   [SetupState.COMING_SOON]: { label: 'Coming soon', pill: SETUP_WAITING, icon: Clock },
 };
@@ -46,7 +47,9 @@ export const SHOP_SETUP = [
     title: 'Products',
     text: 'Choose what you offer and set your prices.',
     icon: Tags,
-    states: { [ShopStatus.PENDING]: SetupState.COMING_SOON, [ShopStatus.REJECTED]: SetupState.COMING_SOON, [ShopStatus.APPROVED]: SetupState.COMING_SOON },
+    states: { [ShopStatus.PENDING]: SetupState.TO_DO, [ShopStatus.REJECTED]: SetupState.TO_DO, [ShopStatus.APPROVED]: SetupState.TO_DO },
+    path: '/products',
+    action: { add: 'Add your prices', see: 'See your prices' },
   },
   {
     title: 'Payments',
@@ -58,5 +61,6 @@ export const SHOP_SETUP = [
 
 export const SHOP_TABS = [
   { label: 'Overview', icon: LayoutDashboard, path: '' },
+  { label: 'Products', icon: Tags, path: '/products' },
   { label: 'Details', icon: ClipboardList, path: '/details' },
 ];

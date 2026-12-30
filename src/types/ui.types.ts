@@ -25,6 +25,7 @@ export interface FieldState {
 export interface Breadcrumb {
   label: string;
   href: string;
+  icon?: LucideIcon;
 }
 
 export interface PageSeo {

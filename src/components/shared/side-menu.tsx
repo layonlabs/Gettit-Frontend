@@ -7,10 +7,10 @@ import { Logo } from './logo';
 const FOCUS = 'rounded-md focus-visible:outline-2 focus-visible:outline-ring';
 
 interface SideMenuProps {
-  user: LoggedInUser;
+  user?: LoggedInUser;
   home: string;
   homeLabel: string;
-  items: { label: string; icon: LucideIcon; href: string; isCurrentPage: boolean }[];
+  items: { label: string; icon: LucideIcon; href: string; current?: 'page' | true }[];
 }
 
 export function SideMenu({ user, home, homeLabel, items }: SideMenuProps) {
@@ -19,13 +19,13 @@ export function SideMenu({ user, home, homeLabel, items }: SideMenuProps) {
       <Link href={home} aria-label={homeLabel} className={`grid size-16 shrink-0 place-items-center -outline-offset-4 ${FOCUS}`}>
         <Logo isIconOnly />
       </Link>
-      <nav aria-label="Main" className="pt-6">
-        {items.map(({ label, icon: Icon, href, isCurrentPage }) => (
+      <nav aria-label="Main" className="grid gap-1 pt-6">
+        {items.map(({ label, icon: Icon, href, current }) => (
           <Link
             key={href}
             href={href}
-            aria-current={isCurrentPage ? 'page' : undefined}
-            className={`flex size-15 flex-col items-center justify-center gap-1 bg-primary text-xs font-semibold text-primary-foreground ${FOCUS}`}
+            aria-current={current}
+            className={`flex size-15 flex-col items-center justify-center gap-1 text-xs font-semibold hover:bg-muted aria-[current]:bg-primary aria-[current]:text-primary-foreground ${FOCUS}`}
           >
             <Icon aria-hidden="true" className="size-5" />
             {label}

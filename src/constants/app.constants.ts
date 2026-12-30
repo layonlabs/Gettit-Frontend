@@ -16,6 +16,10 @@ export const NOT_LOGGED_IN_STATUS = 401;
 
 export const NOT_FOUND_STATUS = 404;
 
+export const CONFLICT_STATUS = 409;
+
+export const FIELD_ERROR_STATUSES: readonly number[] = [BAD_REQUEST_STATUS, CONFLICT_STATUS];
+
 export const SERVER_REQUEST_TIMEOUT_MS = 3000;
 
 export const DEFAULT_COUNTRY = 'IN';
@@ -26,3 +30,5 @@ export enum FloatingCorner {
   BOTTOM_LEFT = 'bottom-left',
   BOTTOM_RIGHT = 'bottom-right',
 }
+
+export const PAISE_PER_RUPEE = 100;

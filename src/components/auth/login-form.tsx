@@ -4,7 +4,7 @@ import { useState } from 'react';
 import toast from 'react-hot-toast';
 import { ROLE_HOME } from '@/constants/access.constants';
 import { BAD_REQUEST_STATUS, REQUEST_FAILED_ERROR } from '@/constants/app.constants';
-import { COUNTRY_CODE, OTP_FORMAT_ERROR, OTP_LENGTH, PHONE_ERROR } from '@/constants/auth.constants';
+import { COUNTRY_CODE, LOGIN_TOAST_ID, OTP_FORMAT_ERROR, OTP_LENGTH, PHONE_ERROR } from '@/constants/auth.constants';
 import { useCountdown } from '@/hooks/use-countdown';
 import { authApi } from '@/lib/api/auth.api';
 import { ApiClientError } from '@/lib/api/fetcher';
@@ -13,8 +13,6 @@ import { showWait } from '@/lib/time.utils';
 import type { OtpLoginRole } from '@/types/auth.types';
 import { OtpStep } from './otp-step';
 import { PhoneStep } from './phone-step';
-
-const LOGIN_TOAST_ID = 'login';
 
 export function LoginForm({ role }: { role: OtpLoginRole }) {
   const [phone, setPhone] = useState('');

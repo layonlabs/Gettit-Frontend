@@ -23,4 +23,4 @@
 
 ## Not built yet
 
-Undoing an approval, and admin pages for anything other than shops.
+Undoing an approval, and admin pages for orders, problems and payouts.

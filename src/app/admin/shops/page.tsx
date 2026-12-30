@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { LinkTabs } from '@/components/shared/link-tabs';
+import { ShopTableSkeleton } from '@/components/shared/page-skeletons';
 import { PrintShopScene } from '@/components/shared/print-shop-scene';
 import { UrlSearchField } from '@/components/shared/url-search-field';
 import { UserRole } from '@/constants/auth.constants';
@@ -25,6 +26,8 @@ export default async function AdminShopsPage({ searchParams }: { searchParams: P
   const { shops, hasMore, counts } = await loadShops({ status, search });
   const waiting = counts[ShopStatus.PENDING];
 
+  const tabLink = (tab: ShopStatus) => `${ADMIN_PATHS.shops}?${new URLSearchParams({ status: tab, ...(search && { search }) })}`;
+
   function showSummary() {
     if (search) return `Results for “${search}”`;
     if (waiting === 0) return "No shop is waiting. You're all caught up.";
@@ -41,21 +44,12 @@ export default async function AdminShopsPage({ searchParams }: { searchParams: P
         <UrlSearchField label="Search shops" placeholder="Search shop, owner, phone or area" maxLength={SHOP_SEARCH_MAX_LENGTH} />
       </div>
 
-      <nav aria-label="Shop status" className="mt-5 flex overflow-x-auto border-b border-input/40 sm:gap-1">
-        {ADMIN_SHOP_TABS.map((tab) => (
-          <Link
-            key={tab}
-            href={`${ADMIN_PATHS.shops}?${new URLSearchParams({ status: tab, ...(search && { search }) })}`}
-            aria-current={tab === status ? 'page' : undefined}
-            className="flex min-h-11 items-center justify-center gap-1.5 border-b-2 border-transparent px-1 text-[15px] font-medium whitespace-nowrap text-muted-foreground -outline-offset-2 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring aria-[current=page]:border-primary aria-[current=page]:font-semibold aria-[current=page]:text-foreground max-[360px]:gap-1 max-[360px]:text-sm max-sm:flex-1 sm:gap-2 sm:px-3 sm:text-base"
-          >
-            {ADMIN_STATUS_TEXT[tab].label}
-            <span className="rounded-full bg-card px-2 text-sm text-card-foreground tabular-nums max-[360px]:px-1.5 max-[360px]:text-xs">{counts[tab]}</span>
-          </Link>
-        ))}
-      </nav>
-
-      <div className="mt-5">
+      <LinkTabs
+        label="Shop status"
+        tabs={ADMIN_SHOP_TABS.map((tab) => ({ label: ADMIN_STATUS_TEXT[tab].label, href: tabLink(tab), count: counts[tab] }))}
+        current={tabLink(status)}
+        skeleton={<ShopTableSkeleton />}
+      >
         {shops.length > 0 ? (
           <ShopTable key={`${status} ${search} ${shops[0].uuid} ${counts[status]}`} firstPage={{ items: shops, hasMore }} filters={{ status, search }} />
         ) : (
@@ -67,7 +61,7 @@ export default async function AdminShopsPage({ searchParams }: { searchParams: P
             <p className="px-6 text-muted-foreground">{search ? 'Check the spelling, or look in the other tabs.' : ADMIN_STATUS_TEXT[status].empty}</p>
           </div>
         )}
-      </div>
+      </LinkTabs>
     </AdminShell>
   );
 }

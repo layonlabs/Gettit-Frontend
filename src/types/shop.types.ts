@@ -79,7 +79,9 @@ export interface ShopPlace extends Coordinates {
   state: string;
 }
 
-export interface MyShopDetails extends MyShop, ShopPlace {}
+export interface MyShopDetails extends MyShop, ShopPlace {
+  hasPrices: boolean;
+}
 
 export type ShopCardDetails = Omit<MyShop, 'uuid' | 'phone' | 'status' | 'rejectionReason' | 'memberRole'>;
 

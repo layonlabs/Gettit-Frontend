@@ -1,13 +1,10 @@
-import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { TextField } from '@/components/shared/text-field';
+import { LegalLinks } from '@/components/shared/legal-links';
 import { COUNTRY_CODE } from '@/constants/auth.constants';
-import { LEGAL_PATHS } from '@/constants/paths.constants';
 import { LOGIN_TITLES } from '@/data/auth.data';
 import { loadPhoneRules, toMobileDigits } from '@/lib/phone.utils';
 import type { OtpLoginRole } from '@/types/auth.types';
-
-const LEGAL_LINK = 'text-foreground underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-ring';
 
 interface PhoneStepProps {
   role: OtpLoginRole;
@@ -52,14 +49,7 @@ export function PhoneStep({ role, phone, error, isBusy, isBlocked, onChange, onS
       </Button>
       <p className="mt-6 text-[13px] text-balance text-muted-foreground">
         By continuing, you agree to our{' '}
-        <Link href={LEGAL_PATHS.terms} prefetch={false} className={LEGAL_LINK}>
-          Terms
-        </Link>{' '}
-        and{' '}
-        <Link href={LEGAL_PATHS.privacy} prefetch={false} className={LEGAL_LINK}>
-          Privacy Policy
-        </Link>
-        .
+        <LegalLinks terms="Terms" />.
       </p>
     </form>
   );

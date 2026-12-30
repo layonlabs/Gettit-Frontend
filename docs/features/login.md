@@ -23,6 +23,6 @@
 - Every private page must also start with `await requireRole(...)` from `lib/auth-guard.ts`, which is the real check.
 - Public pages use `getVisitor()`.
 - When the backend answers 401 on a private page, `fetcher.ts` opens that area's login page.
-- Do not add `loading.tsx` above a private page without checking its redirect still works.
+- A private page with a `loading.tsx` needs the same check in the `layout.tsx` next to it. Without it, the skeleton is sent first and the redirect only happens in the browser.
 
 The backend rules are in `Gettit-Backend/docs/features/auth.md`.

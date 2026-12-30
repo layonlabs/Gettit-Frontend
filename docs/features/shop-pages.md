@@ -15,12 +15,12 @@ What a shop owner sees after login.
 
 - `/business` only sends people on: to the form when there is no shop, straight to the shop when there is one, otherwise to the list at `/business/shops`.
 - A shop is `/business/shops/[uuid]`, with tabs from `SHOP_TABS`.
-- Now there are Overview and Details (locked while we check).
+- Now there are Overview, Products (`shop-products.md`) and Details (locked while we check).
 - Never call a shop's page "Home": Overview is the shop's dashboard, and its breadcrumb ends at the shop's name.
 - Before the shop is live it shows only the status and one short list, "Before customers can order" (`SetupList`: shop check, products, payments, and how many are done), never empty numbers.
 - A line gets a button only once its page is built.
 - Keep it short.
-- Products, Payments and Orders get a tab when they are built.
+- Payments and Orders get a tab when they are built.
 - Every shop page starts with `requireShopOwner()` and `requireMyShop(uuid)`.
 
 ## Adding a shop
@@ -42,4 +42,4 @@ What a shop owner sees after login.
 
 ## Not built yet
 
-Products, Payments and Orders tabs, photos, staff, changing details after approval, and Settings.
+Payments and Orders tabs, photos, staff, changing details after approval, and Settings.

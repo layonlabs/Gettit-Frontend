@@ -6,7 +6,7 @@ import { useCallback } from 'react';
 import { LoadMore } from '@/components/shared/load-more';
 import { StatusDot } from '@/components/ui/status-dot';
 import { ADMIN_PATHS } from '@/constants/paths.constants';
-import { ShopStatus } from '@/constants/shop.constants';
+import { LATE_HOURS, ShopStatus } from '@/constants/shop.constants';
 import { ADMIN_STATUS_TEXT } from '@/data/admin-shops.data';
 import { useInfiniteList } from '@/hooks/use-infinite-list';
 import { adminApi } from '@/lib/api/admin.api';
@@ -15,7 +15,6 @@ import type { AdminShopFilters, AdminShopRow } from '@/types/admin-shop.types';
 import type { ListPage } from '@/types/list.types';
 
 const COLUMNS = 'lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,1.5fr)_11rem_1.25rem] lg:gap-6';
-const LATE_HOURS = 24;
 
 export function ShopTable({ firstPage, filters }: { firstPage: ListPage<AdminShopRow>; filters: AdminShopFilters }) {
   const { status, search } = filters;

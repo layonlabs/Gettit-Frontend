@@ -1,6 +1,6 @@
 'use client';
 
-import { ChevronRight, Store } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { buildBreadcrumbs } from '@/lib/breadcrumbs.utils';
@@ -11,8 +11,7 @@ export function Breadcrumbs({ shopName }: { shopName?: string }) {
   return (
     <nav aria-label="Breadcrumb" className="sticky top-0 z-10 hidden h-16 items-center border-b bg-card px-8 text-card-foreground lg:flex">
       <ol className="flex min-w-0 items-center gap-2 text-[15px]">
-        {crumbs.map(({ label, href }, index) => {
-          const Icon = index === 0 ? Store : ChevronRight;
+        {crumbs.map(({ label, href, icon: Icon = ChevronRight }, index) => {
           return (
             <li key={href} className="flex min-w-0 items-center gap-2">
               <Icon aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />

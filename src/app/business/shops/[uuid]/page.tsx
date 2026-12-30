@@ -37,7 +37,7 @@ export default async function ShopPage({ params }: ShopPageProps) {
               We&apos;ll call you on <span className="whitespace-nowrap">{showMobile(shop.phone)}</span>.
             </p>
           )}
-          {status === ShopStatus.APPROVED && <p className="mt-1 text-muted-foreground">Nothing to do now. You&apos;ll add your products here next.</p>}
+          {status === ShopStatus.APPROVED && <p className="mt-1 text-muted-foreground">{shop.hasPrices ? 'Nothing to do now. Payments open here next.' : 'Add your prices next.'}</p>}
           {status === ShopStatus.REJECTED && rejectionReason && <FixNote reason={rejectionReason} className="mt-3" />}
           {canFix(shop) && (
             <Link href={`${SHOP_PATHS.register}/${shop.uuid}`} className={buttonStyle('primary', 'mt-4 w-full sm:w-auto')}>
@@ -47,7 +47,7 @@ export default async function ShopPage({ params }: ShopPageProps) {
         </div>
       </section>
 
-      <SetupList status={status} />
+      <SetupList shop={shop} />
     </div>
   );
 }

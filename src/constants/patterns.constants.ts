@@ -11,3 +11,7 @@ export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export const GOOGLE_MAPS_LINK_PATTERN = /^https:\/\/(maps\.app\.goo\.gl\/|goo\.gl\/maps|(www\.)?google\.(com|co\.in)\/maps|maps\.google\.(com|co\.in))/;
 
 export const WHITESPACE_PATTERN = /\s+/g;
+
+export const PRICE_PATTERN = /^[0-9]{1,6}(\.[0-9]{1,2})?$/;
+
+export const WHOLE_NUMBER_PATTERN = /^[0-9]{1,6}$/;

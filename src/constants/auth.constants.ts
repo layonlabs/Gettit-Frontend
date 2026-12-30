@@ -21,3 +21,5 @@ export const ADMIN_PASSWORD_ERROR = 'Please enter your password.';
 export const ADMIN_CODE_FORMAT_ERROR = 'Please enter the 6‑digit code.';
 
 export const ADMIN_LOGIN_EXPIRED_CODE = 'ADMIN_LOGIN_EXPIRED';
+
+export const LOGIN_TOAST_ID = 'login';

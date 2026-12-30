@@ -1,12 +1,9 @@
-import Link from 'next/link';
 import { CheckField } from '@/components/shared/check-field';
-import { LEGAL_PATHS } from '@/constants/paths.constants';
+import { LegalLinks } from '@/components/shared/legal-links';
 import { REGISTER_STEPS, RegisterStep } from '@/constants/shop.constants';
 import { showMobile } from '@/lib/phone.utils';
 import { showHours } from '@/lib/shop-hours.utils';
 import type { RegisterStepProps } from '@/types/shop.types';
-
-const LEGAL_LINK = 'underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-ring';
 
 interface ConfirmStepProps extends RegisterStepProps {
   onEdit: (step: number) => void;
@@ -51,14 +48,7 @@ export function ConfirmStep({ form, errors, onChange, onEdit }: ConfirmStepProps
       </dl>
       <CheckField id="hasAgreed" isChecked={form.hasAgreed} error={errors.hasAgreed} onChange={(hasAgreed) => onChange({ hasAgreed })}>
         My details are true, and I agree to the{' '}
-        <Link href={LEGAL_PATHS.terms} prefetch={false} target="_blank" className={LEGAL_LINK}>
-          Shop Terms
-        </Link>{' '}
-        and{' '}
-        <Link href={LEGAL_PATHS.privacy} prefetch={false} target="_blank" className={LEGAL_LINK}>
-          Privacy Policy
-        </Link>
-        .
+        <LegalLinks terms="Shop Terms" isNewTab />.
       </CheckField>
     </>
   );

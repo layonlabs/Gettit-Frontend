@@ -1,10 +1,12 @@
+'use client';
+
 import { AccountMenu } from '@/components/shared/account-menu';
 import { Logo } from '@/components/shared/logo';
 import { useFieldLift } from '@/hooks/use-field-lift';
 import type { LoggedInUser } from '@/types/auth.types';
 
 interface ShopFormLayoutProps {
-  user: LoggedInUser;
+  user?: LoggedInUser;
   hasShop: boolean;
   aside: React.ReactNode;
   children: React.ReactNode;

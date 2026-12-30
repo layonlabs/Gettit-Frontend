@@ -1,0 +1,81 @@
+import { PAISE_PER_RUPEE } from '@/constants/app.constants';
+import { PRICE_WARNINGS, PriceUnit } from '@/constants/product.constants';
+import { PRICE_UNIT_TEXT } from '@/data/products.data';
+import type { PriceChange, PriceErrors, PriceField, PriceFields, PriceForm, PriceRowGroup, ShopItem, ShopProduct } from '@/types/shop-product.types';
+import { PRICE_SCHEMAS } from '@/validators/shop-product.validators';
+
+const showRupees = (paise: number | null) => (paise === null ? '' : paise % PAISE_PER_RUPEE === 0 ? String(paise / PAISE_PER_RUPEE) : (paise / PAISE_PER_RUPEE).toFixed(2));
+
+export function toPriceForm(items: ShopItem[]): PriceForm {
+  return Object.fromEntries(
+    items.map(({ uuid, pricePaise, extraPricePaise, maxPages, isAvailable }) => [
+      uuid,
+      { price: showRupees(pricePaise), extra: showRupees(extraPricePaise), maxPages: maxPages === null ? '' : String(maxPages), isAvailable },
+    ]),
+  );
+}
+
+export const isEmptyPrice = ({ price, extra, maxPages }: PriceFields) => !`${price}${extra}${maxPages}`.trim();
+
+export function groupItems({ items, optionNames }: Pick<ShopProduct, 'items' | 'optionNames'>, isBook: boolean): PriceRowGroup[] {
+  const names = isBook ? [...optionNames] : optionNames.slice(0, -1);
+  const column = isBook ? undefined : optionNames.at(-1);
+  const rowName = names.pop();
+  const groups: PriceRowGroup[] = [];
+
+  for (const item of items) {
+    const title = names.map((name) => item.options[name]).join(', ');
+    const rowTitle = rowName ? item.options[rowName] : '';
+    let group = groups.find((each) => each.title === title);
+    if (!group) groups.push((group = { title, rows: [] }));
+    let row = group.rows.find((each) => each.title === rowTitle);
+    if (!row) group.rows.push((row = { title: rowTitle, cells: [] }));
+    row.cells.push({ label: column ? item.options[column] : '', item });
+  }
+  return groups;
+}
+
+export function checkPrices(form: PriceForm, saved: PriceForm, isBook: boolean) {
+  const errors: PriceErrors = {};
+  const changes: PriceChange[] = [];
+
+  for (const [itemUuid, fields] of Object.entries(form)) {
+    if (isSamePrice(fields, saved[itemUuid])) continue;
+    if (isEmptyPrice(fields)) {
+      changes.push({ itemUuid, pricePaise: null, extraPricePaise: null, maxPages: null, isAvailable: true });
+      continue;
+    }
+    const read = (field: PriceField) => {
+      const result = PRICE_SCHEMAS[field].safeParse(fields[field]);
+      if (!result.success) errors[itemUuid] = { ...errors[itemUuid], [field]: result.error.issues[0].message };
+      return result.data ?? 0;
+    };
+    const toPaise = (rupees: number) => Math.round(rupees * PAISE_PER_RUPEE);
+    changes.push({
+      itemUuid,
+      pricePaise: toPaise(read('price')),
+      extraPricePaise: isBook ? toPaise(read('extra')) : null,
+      maxPages: isBook ? read('maxPages') : null,
+      isAvailable: fields.isAvailable,
+    });
+  }
+  return { errors, changes };
+}
+
+export function isSamePrice(a: PriceFields, b: PriceFields): boolean {
+  if (isEmptyPrice(a) && isEmptyPrice(b)) return true;
+  return a.price.trim() === b.price && a.extra.trim() === b.extra && a.maxPages.trim() === b.maxPages && a.isAvailable === b.isAvailable;
+}
+
+export function findUnusualPrices({ items, optionNames, priceUnit }: ShopProduct, changes: PriceChange[]): { label: string; price: string }[] {
+  const { each } = PRICE_UNIT_TEXT[priceUnit];
+  return changes.flatMap(({ itemUuid, pricePaise, extraPricePaise }) => {
+    const options = items.find(({ uuid }) => uuid === itemUuid)!.options;
+    const label = optionNames.map((name) => options[name]).join(', ');
+    const price = `₹${showRupees(pricePaise)} ${priceUnit === PriceUnit.BOOK ? 'for the first 100 pages' : each}`;
+    return [
+      ...(pricePaise && pricePaise > PRICE_WARNINGS[priceUnit] * PAISE_PER_RUPEE ? [{ label, price }] : []),
+      ...(extraPricePaise && extraPricePaise > PRICE_WARNINGS.extra * PAISE_PER_RUPEE ? [{ label, price: `₹${showRupees(extraPricePaise)} more for every 100 pages` }] : []),
+    ];
+  });
+}

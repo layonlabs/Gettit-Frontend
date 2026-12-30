@@ -1,8 +1,13 @@
-import { SetupState, type ShopStatus } from '@/constants/shop.constants';
+import Link from 'next/link';
+import { buttonStyle } from '@/components/ui/button';
+import { SHOP_PATHS } from '@/constants/paths.constants';
+import { SetupState } from '@/constants/shop.constants';
 import { SETUP_STATE_TEXT, SHOP_SETUP } from '@/data/shops.data';
+import type { MyShopDetails } from '@/types/shop.types';
 
-export function SetupList({ status }: { status: ShopStatus }) {
-  const doneCount = SHOP_SETUP.filter(({ states }) => states[status] === SetupState.DONE).length;
+export function SetupList({ shop: { uuid, status, hasPrices } }: { shop: Pick<MyShopDetails, 'uuid' | 'status' | 'hasPrices'> }) {
+  const steps = SHOP_SETUP.map((step) => ({ ...step, state: step.states[status] === SetupState.TO_DO && hasPrices ? SetupState.DONE : step.states[status] }));
+  const doneCount = steps.filter(({ state }) => state === SetupState.DONE).length;
 
   return (
     <section>
@@ -10,7 +15,7 @@ export function SetupList({ status }: { status: ShopStatus }) {
         <h2 className="text-lg font-semibold">Before customers can order</h2>
         <div className="flex items-center gap-3">
           <span aria-hidden="true" className="flex gap-1">
-            {SHOP_SETUP.map(({ title }, index) => (
+            {steps.map(({ title }, index) => (
               <span key={title} className={`h-1.5 w-8 rounded-full ${index < doneCount ? 'bg-success' : 'bg-input/40'}`} />
             ))}
           </span>
@@ -21,8 +26,8 @@ export function SetupList({ status }: { status: ShopStatus }) {
       </div>
 
       <ol className="mt-3 grid gap-3 lg:mt-4 min-[90rem]:grid-cols-3 min-[90rem]:gap-6">
-        {SHOP_SETUP.map(({ title, text, icon: Icon, states }) => {
-          const { label, pill, icon: StateIcon } = SETUP_STATE_TEXT[states[status]];
+        {steps.map(({ title, text, icon: Icon, state, path, action }) => {
+          const { label, pill, icon: StateIcon } = SETUP_STATE_TEXT[state];
           return (
             <li key={title} className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3.5 rounded-md bg-card p-4 text-card-foreground shadow-sm lg:px-6 lg:py-5">
               <span className="grid size-11 place-items-center rounded-md bg-secondary text-secondary-foreground">
@@ -37,6 +42,11 @@ export function SetupList({ status }: { status: ShopStatus }) {
                   </p>
                 </div>
                 <p className="mt-1 text-[15px] text-muted-foreground">{text}</p>
+                {path && (
+                  <Link href={`${SHOP_PATHS.shops}/${uuid}${path}`} className={buttonStyle(hasPrices ? 'outline' : 'primary', 'mt-3 h-11! px-4!')}>
+                    {hasPrices ? action.see : action.add}
+                  </Link>
+                )}
               </div>
             </li>
           );
