@@ -12,6 +12,24 @@ const INDIA_DATE = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'sh
 
 const INDIA_CLOCK = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kolkata' });
 
+export const DAY_MS = 24 * 60 * 60 * 1000;
+
+const INDIA_OFFSET_MS = 330 * 60 * 1000;
+
+const SHORT_DATE = new Intl.DateTimeFormat('en-IN', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+
+const inIndia = (time: number) => new Date(time + INDIA_OFFSET_MS).toISOString();
+
+export const toIndiaDate = (time: number) => inIndia(time).slice(0, 10);
+
+export const toIndiaClock = (time: number) => inIndia(time).slice(11, 16);
+
+export const addDays = (date: string, days: number) => new Date(Date.parse(date) + days * DAY_MS).toISOString().slice(0, 10);
+
+export const weekdayOf = (date: string) => new Date(date).getUTCDay();
+
+export const showShortDate = (date: string) => SHORT_DATE.format(Date.parse(date));
+
 export const showDate = (time: string) => INDIA_DATE.format(new Date(time));
 
 export const showDateTime = (time: string) => `${showDate(time)}, ${INDIA_CLOCK.format(new Date(time))}`;

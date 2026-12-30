@@ -2,6 +2,8 @@ import { Skeleton } from './skeleton';
 
 const CARD = 'rounded-md bg-card shadow-sm';
 
+const OUTLINED = 'rounded-md border bg-card';
+
 const times = (amount: number) => Array.from({ length: amount }, (_, index) => index);
 
 function Loading({ className, children }: { className?: string; children: React.ReactNode }) {
@@ -149,7 +151,7 @@ export function MyShopsSkeleton() {
       <HeadingSkeleton />
       <div className="mt-5 grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-[repeat(auto-fill,minmax(17rem,1fr))]">
         {times(4).map((tile) => (
-          <div key={tile} className={`flex overflow-hidden sm:flex-col ${CARD}`}>
+          <div key={tile} className={`flex overflow-hidden sm:flex-col ${OUTLINED}`}>
             <Skeleton className="w-28 shrink-0 rounded-none! sm:h-32 sm:w-full" />
             <div className="grid flex-1 gap-2.5 px-3.5 py-4 sm:p-4">
               <Skeleton className="h-3.5 w-20" />
@@ -164,26 +166,33 @@ export function MyShopsSkeleton() {
   );
 }
 
+function NavyBoxSkeleton({ className = '' }: { className?: string }) {
+  return <Skeleton className={`h-100 sm:h-72 ${className}`} />;
+}
+
 export function ShopOverviewSkeleton() {
   return (
-    <Loading className="grid gap-6 lg:gap-8">
-      <div className={`overflow-hidden lg:flex ${CARD}`}>
-        <Skeleton className="h-36 rounded-none! sm:h-52 lg:order-last lg:h-48 lg:w-80 lg:shrink-0 xl:w-96" />
-        <div className="grid flex-1 gap-3 self-center p-5 lg:p-8">
-          <Skeleton className="h-7 w-3/5" />
-          <Skeleton className="h-4 w-4/5" />
-        </div>
+    <Loading className="grid gap-7 lg:gap-8">
+      <Skeleton className="h-9 w-80 max-w-full" />
+      <NavyBoxSkeleton />
+      <div className="grid gap-5 md:grid-cols-3">
+        {times(3).map((step) => (
+          <div key={step} className="flex gap-3 border-t-3 pt-4">
+            <Skeleton className="size-7 shrink-0 rounded-full!" />
+            <div className="grid flex-1 gap-2 py-1">
+              <Skeleton className="h-4.5 w-24" />
+              <Skeleton className="h-4 w-4/5" />
+            </div>
+          </div>
+        ))}
       </div>
-      <div>
-        <Skeleton className="h-5 w-56" />
-        <div className="mt-4 grid gap-3 min-[90rem]:grid-cols-3 min-[90rem]:gap-6">
-          {times(3).map((step) => (
-            <div key={step} className={`flex gap-3.5 p-4 lg:px-6 lg:py-5 ${CARD}`}>
-              <Skeleton className="size-11 shrink-0" />
-              <div className="grid flex-1 gap-2.5 py-1">
-                <Skeleton className="h-4.5 w-2/5" />
-                <Skeleton className="h-4 w-4/5" />
-              </div>
+      <div className="border-t pt-7">
+        <Skeleton className="h-6 w-28" />
+        <div className="mt-6 grid grid-cols-2 gap-5 xl:grid-cols-4">
+          {times(4).map((fact) => (
+            <div key={fact} className="grid gap-2">
+              <Skeleton className="h-3.5 w-16" />
+              <Skeleton className="h-4.5 w-4/5" />
             </div>
           ))}
         </div>
@@ -199,13 +208,17 @@ export function ShopDetailsSkeleton() {
         <div className="flex min-h-11 items-center">
           <Skeleton className="h-6 w-32" />
         </div>
-        <div className={`mt-4 divide-y px-5 ${CARD}`}>
-          <DetailRowsSkeleton rows={3} />
+        <div className={`mt-4 divide-y px-5 ${OUTLINED}`}>
+          <DetailRowsSkeleton rows={2} />
+        </div>
+        <Skeleton className="mt-8 h-6 w-32" />
+        <div className={`mt-4 divide-y px-5 ${OUTLINED}`}>
+          <DetailRowsSkeleton rows={2} />
         </div>
       </div>
       <div className="hidden lg:block">
         <Skeleton className="mb-4 h-6 w-56" />
-        <div className={`overflow-hidden ${CARD}`}>
+        <div className={`overflow-hidden ${OUTLINED}`}>
           <Skeleton className="h-46 rounded-none!" />
           <div className="grid gap-3 p-5">
             <Skeleton className="h-5 w-3/5" />
@@ -218,25 +231,24 @@ export function ShopDetailsSkeleton() {
   );
 }
 
-export function PriceRowsSkeleton() {
+export function ShopPricesSkeleton() {
   return (
     <Loading>
-      <Skeleton className="mb-4 h-5 w-72 max-w-full" />
-      <div className={`divide-y ${CARD}`}>
-        {times(3).map((row) => (
-          <div key={row} className="px-5 pb-5">
-            <div className="flex h-13.5 items-center justify-between">
-              <Skeleton className="h-4 w-28" />
-              <Skeleton className="h-6 w-10 rounded-full!" />
-            </div>
-            <div className="grid grid-cols-2 gap-3 sm:gap-4">
-              {times(2).map((field) => (
-                <div key={field} className="grid gap-2">
-                  <Skeleton className="h-4 w-20" />
-                  <Skeleton className="h-12" />
-                </div>
-              ))}
-            </div>
+      <Skeleton className="my-3 h-5 w-24" />
+      <div className="mb-6 flex items-center gap-4">
+        <Skeleton className="h-20 w-23 shrink-0" />
+        <div className="grid flex-1 gap-2.5">
+          <Skeleton className="h-7 w-36" />
+          <Skeleton className="h-4 w-80 max-w-full" />
+        </div>
+      </div>
+      <div className={`divide-y ${OUTLINED}`}>
+        {times(4).map((row) => (
+          <div key={row} className="grid grid-cols-2 items-center gap-3 px-4 py-4 md:grid-cols-[repeat(3,minmax(0,1fr))_6rem] md:gap-4 md:px-5 md:py-3.5">
+            <Skeleton className="h-5 w-32" />
+            <Skeleton className="h-7 w-12 justify-self-end rounded-full! md:order-last" />
+            <Skeleton className="h-12" />
+            <Skeleton className="h-12" />
           </div>
         ))}
       </div>
@@ -246,13 +258,24 @@ export function PriceRowsSkeleton() {
 
 export function ShopProductsSkeleton() {
   return (
-    <>
-      <HeadingSkeleton />
-      <TabsSkeleton />
-      <div className="mt-5">
-        <PriceRowsSkeleton />
+    <Loading className="grid gap-7 lg:gap-9">
+      <NavyBoxSkeleton className="in-data-waiting:hidden" />
+      <div>
+        <Skeleton className="h-6 w-36" />
+        <div className="mt-4 grid gap-3 sm:grid-cols-[repeat(auto-fill,minmax(15.5rem,1fr))] sm:gap-5">
+          {times(3).map((card) => (
+            <div key={card} className={`grid grid-cols-[6.5rem_minmax(0,1fr)] overflow-hidden sm:grid-cols-1 ${OUTLINED}`}>
+              <Skeleton className="h-full min-h-28 rounded-none! sm:h-41" />
+              <div className="grid content-center gap-2.5 px-4 py-4 sm:px-5 sm:py-6">
+                <Skeleton className="h-5 w-24" />
+                <Skeleton className="h-4 w-32" />
+                <Skeleton className="h-4 w-20" />
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
-    </>
+    </Loading>
   );
 }
 

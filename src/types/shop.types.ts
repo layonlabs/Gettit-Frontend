@@ -70,20 +70,49 @@ export interface RegisteredShop extends ShopHours {
   pincode: string;
 }
 
-export interface MyShop extends RegisteredShop {
+export interface ShopDetails extends Pick<RegisteredShop, 'phone' | 'addressLine1' | 'addressLine2' | 'area' | 'city' | 'pincode'> {
   rejectionReason: string | null;
-  memberRole: ShopMemberRole;
+}
+
+export interface ShopToFix extends ShopDraft {
+  rejectionReason: string | null;
 }
 
 export interface ShopPlace extends Coordinates {
   state: string;
 }
 
-export interface MyShopDetails extends MyShop, ShopPlace {
-  hasPrices: boolean;
+export type ShopTimes = Pick<ShopHours, 'opensAt' | 'closesAt'>;
+
+export interface SpecialDay {
+  date: string;
+  opensAt: string | null;
+  closesAt: string | null;
 }
 
-export type ShopCardDetails = Omit<MyShop, 'uuid' | 'phone' | 'status' | 'rejectionReason' | 'memberRole'>;
+export interface ShopOpening {
+  isAccepting: boolean;
+  isOpen: boolean;
+  opensAt: string | null;
+  closesAt: string | null;
+  isSpecial: boolean;
+  today: string;
+  workingDay: string;
+  specialDays: SpecialDay[];
+}
+
+export interface MyShop extends ShopHours {
+  uuid: string;
+  name: string;
+  status: ShopStatus;
+  memberRole: ShopMemberRole;
+  hasPrices: boolean;
+  opening: ShopOpening | null;
+}
+
+export type ShopInMenu = Pick<MyShop, 'uuid'> & Partial<Pick<MyShop, 'name' | 'status' | 'hasPrices' | 'opening'>>;
+
+export type ShopCardDetails = Omit<RegisteredShop, 'uuid' | 'phone' | 'status'>;
 
 export type ShopRegistrationErrors = Partial<Record<keyof ShopRegistration, string>>;
 
@@ -108,9 +137,4 @@ export interface MyShopsPart {
 
 export interface MyShops extends MyShopsPart {
   toFix: number;
-}
-
-export interface IndiaTime {
-  day: number;
-  minutes: number;
 }

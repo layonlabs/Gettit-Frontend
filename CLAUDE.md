@@ -5,7 +5,7 @@
 One Next.js site for customers, shops and admin. The product plan is in `../CLAUDE.md`.
 Decide each part with the user first, then create its files. Show a preview before building or changing a screen.
 
-- **Look:** the theme is "Sunny shop": navy and yellow. The main button and logo are navy in light mode and yellow in dark mode (`primary`). Errors are red (`destructive`). `scene-*` colours are only for the print shop drawing.
+- **Look:** the theme is "Sunny shop": navy and yellow. The main button and logo are navy in light mode and yellow in dark mode (`primary`). Errors are red (`destructive`). `scene-*` colours are only for the shop and product drawings, and `banner` is the navy box.
 - **Colours** live only in `src/app/theme.css`. Use names such as `bg-primary` and `text-muted-foreground`. Tailwind colours such as `bg-red-500` are switched off. Never write a hex value in a component.
 - **Light and dark mode** work like MyTripDude: always start in light, never follow the device, and change with a button inside the logged-in pages. Dark colours are under `.dark` in `theme.css` with the same names, so components need no `dark:` colours. Check every screen in both. The button is not built yet, so for now everyone sees light.
 - **Lint:** no `eslint-disable` comments. Change the code instead.
@@ -23,8 +23,8 @@ Decide each part with the user first, then create its files. Show a preview befo
 - **Other shared parts:** `CheckField`, `FieldLabel` and `ActionMenu` (the small menu that opens beside a button) in `components/shared/`. Icons come from `lucide-react`.
 - **Shop registration** is `/business/register`: four steps, each saved to a draft. See `docs/features/shop-registration.md`.
 - **Fixing a rejected shop** is the same form at `/business/register/[uuid]`, never a second form. See `docs/features/fix-shop.md`.
-- **Shop prices** are one page for every product, built from its options. Pages with a Save button use `useLeaveGuard`. See `docs/features/shop-products.md`.
-- **Shop pages** all use `ShopShell`, start with `requireShopOwner()` and `requireMyShop(uuid)`, and never show empty numbers. A tab is added only when its page is built. See `docs/features/shop-pages.md`.
+- **Shop products** are cards with a picture and a switch, and one price page for every product, built from its options. Pages with a Save button use `useLeaveGuard`. See `docs/features/shop-products.md`.
+- **Shop pages** all use `ShopShell`, start with `requireShopOwner()` and `requireMyShop(uuid)`, and never show empty numbers. A tab is added only when its page is built. The one switch for orders is "Accept orders", never "open" or "close". See `docs/features/shop-pages.md`.
 - **Skeletons:** every page that loads data has a `loading.tsx` with its own skeleton from `components/shared/page-skeletons.tsx`, in the same shape as the page. Tabs kept in the URL use `LinkTabs`, which opens the tab and shows its `skeleton` at once. Only the open tab's data is loaded. See `docs/features/loading.md`.
 - **Waiting:** anything that waits for the backend shows a spinner and words at once. `Button` does it with `isBusy` and `busyText`. Elsewhere use `Spinner` from `components/ui/`, centred when it fills an empty box.
 - **Phone keyboard:** long forms use `useFieldLift`, which moves the field being typed in above the keyboard. The login screens use `useKeyboardLift`, which raises the whole sheet.
@@ -37,9 +37,9 @@ Decide each part with the user first, then create its files. Show a preview befo
 - **Not found, error and maintenance pages** share `StatusPage`. Never show or `console.log` an error's details in the browser.
 - **Maintenance:** when the backend answers with the code `MAINTENANCE`, `fetcher.ts` and `requireRole` open `/maintenance`. That page goes back home by itself once the backend is ready.
 - **Login** screens share `components/auth/`: `/login`, `/business/login` and `/admin/login`. Password boxes always use `PasswordField`. Wrong admin details only ever say "Invalid credentials." See `docs/features/login.md`.
-- **Modals:** always `Modal` from `components/ui/modal.tsx`, for one short step that needs an answer. It is a sheet at the bottom on phones. It has a title bar with an X, an optional `picture`, then `ModalBody` and `ModalFooter` (Cancel, then the main button). Colours such as `bg-black` do nothing here: the dark behind it is `bg-overlay`. Use the `danger` button for reject and delete.
-- **Tabs and switches:** `LinkTabs` for tabs that the URL keeps, `ProductTabs` for the products, `PageTabs` for the pages of an area, `SwitchRow` for on and off. An admin switch that affects every shop asks in a `Modal` before turning off.
-- **Admin pages** use `AdminShell`: the same thin navy menu (`SideMenu`), phone bar (`PhoneBar`) and `Breadcrumbs` as the shop pages. `/admin` opens `/admin/shops`. New admin pages are added to `ADMIN_PAGES`. Details are in `docs/features/admin-shops.md` and `admin-products.md`.
+- **Modals:** always `Modal` from `components/ui/modal.tsx`, for one short step that needs an answer. It is a sheet at the bottom on phones. It has a title bar with an X, an optional `picture`, then `ModalBody` and `ModalFooter`, which has the Cancel button built in (`onCancel`), so only add the main button. Colours such as `bg-black` do nothing here: the dark behind it is `bg-overlay`. Use the `danger` button for reject and delete.
+- **Tabs and switches:** `LinkTabs` for tabs that the URL keeps, `ProductTabs` for the products in admin, `PageTabs` for the pages of an area, `Switch` for on and off, and `SwitchRow` when the whole row is the switch. An admin switch that affects every shop asks in a `Modal` before turning off.
+- **Admin pages** use `AdminShell`: the same light menu (`SideMenu`) and phone bar (`PhoneBar`) as the shop pages, with `Breadcrumbs`. `/admin` opens `/admin/shops`. New admin pages are added to `ADMIN_PAGES`. Details are in `docs/features/admin-shops.md` and `admin-products.md`.
 - **Lists** always use infinite scroll with `useInfiniteList` and `LoadMore`, never page numbers. Search, filters and sorting are done only by the backend, and the URL keeps them, so a refresh shows the same list. Search boxes use `UrlSearchField`. See `docs/features/lists.md`.
 - **Feature files:** every finished feature gets its own file in `docs/features/`.
 - **Store:** none yet, because the server loads the user and shop for each page. Add `zustand` in `stores/`, like MyTripDude, when orders are built (new-order count and sound, and the customer's order before login).

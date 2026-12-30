@@ -20,7 +20,7 @@ const locationStep = z.object({
   state: filled(REGISTER_ERRORS.state),
 });
 
-const hoursStep = z
+export const hoursSchema = z
   .object({
     opensAt: z.string(),
     closesAt: z.string(),
@@ -30,4 +30,4 @@ const hoursStep = z
 
 const confirmStep = z.object({ hasAgreed: z.literal(true, REGISTER_ERRORS.hasAgreed) });
 
-export const REGISTER_STEP_SCHEMAS = [shopStep, locationStep, hoursStep, confirmStep];
+export const REGISTER_STEP_SCHEMAS = [shopStep, locationStep, hoursSchema, confirmStep];

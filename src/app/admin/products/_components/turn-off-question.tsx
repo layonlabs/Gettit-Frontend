@@ -52,10 +52,7 @@ export function TurnOffQuestion({ uuid, choice: { option, name }, isBusy, onTurn
           ))}
         </ul>
       </ModalBody>
-      <ModalFooter>
-        <Button variant="outline" className="bg-card" disabled={isBusy} onClick={onCancel}>
-          Cancel
-        </Button>
+      <ModalFooter isBusy={isBusy} onCancel={onCancel}>
         <Button variant="danger" disabled={isChecking} isBusy={isBusy} busyText="Turning off…" onClick={onTurnOff}>
           Turn off
         </Button>

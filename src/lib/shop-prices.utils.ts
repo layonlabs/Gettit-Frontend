@@ -1,9 +1,10 @@
 import { PAISE_PER_RUPEE } from '@/constants/app.constants';
-import { NON_DIGIT_PATTERN, NOT_PRICE_PATTERN, PRICE_TYPING_PATTERN } from '@/constants/patterns.constants';
+import { NON_DIGIT_PATTERN, NOT_PRICE_PATTERN, PLAIN_WORD_START_PATTERN, PRICE_TYPING_PATTERN } from '@/constants/patterns.constants';
 import { PRICE_WARNINGS, PriceUnit } from '@/constants/product.constants';
 import { PRICE_UNIT_TEXT } from '@/data/products.data';
-import type { PriceChange, PriceErrors, PriceField, PriceFields, PriceForm, PriceRowGroup, ShopItem, ShopProduct } from '@/types/shop-product.types';
+import type { PriceChange, PriceErrors, PriceField, PriceFields, PriceForm, PriceTable, ProductCard, ShopItem, ShopProduct } from '@/types/shop-product.types';
 import { PRICE_SCHEMAS } from '@/validators/shop-product.validators';
+import { showCount } from './common.utils';
 
 const showRupees = (paise: number | null) => (paise === null ? '' : paise % PAISE_PER_RUPEE === 0 ? String(paise / PAISE_PER_RUPEE) : (paise / PAISE_PER_RUPEE).toFixed(2));
 
@@ -24,22 +25,25 @@ export function cleanPriceText(field: PriceField, typed: string, current: string
 
 export const isEmptyPrice = ({ price, extra, maxPages }: PriceFields) => !`${price}${extra}${maxPages}`.trim();
 
-export function groupItems({ items, optionNames }: Pick<ShopProduct, 'items' | 'optionNames'>, isBook: boolean): PriceRowGroup[] {
-  const names = isBook ? [...optionNames] : optionNames.slice(0, -1);
-  const column = isBook ? undefined : optionNames.at(-1);
-  const rowName = names.pop();
-  const groups: PriceRowGroup[] = [];
+const joinNames = (names: string[]) => names.map((name, index) => (index ? name.replace(PLAIN_WORD_START_PATTERN, (letter) => letter.toLowerCase()) : name)).join(' ');
 
-  for (const item of items) {
-    const title = names.map((name) => item.options[name]).join(', ');
-    const rowTitle = rowName ? item.options[rowName] : '';
-    let group = groups.find((each) => each.title === title);
-    if (!group) groups.push((group = { title, rows: [] }));
-    let row = group.rows.find((each) => each.title === rowTitle);
-    if (!row) group.rows.push((row = { title: rowTitle, cells: [] }));
-    row.cells.push({ label: column ? item.options[column] : '', item });
-  }
-  return groups;
+export function toPriceTable({ items, optionNames }: Pick<ShopProduct, 'items' | 'optionNames'>, isBook: boolean): PriceTable {
+  const names = isBook ? optionNames : optionNames.slice(0, -1);
+  const column = isBook ? undefined : optionNames.at(-1);
+  const columnOf = (item: ShopItem) => (column ? item.options[column] : '');
+  const columns = [...new Set(items.map(columnOf))];
+  const rows = Map.groupBy(items, (item) => joinNames(names.map((name) => item.options[name])));
+
+  return {
+    columns,
+    rows: [...rows].map(([title, rowItems]) => ({ title, items: columns.map((label) => rowItems.find((item) => columnOf(item) === label)) })),
+  };
+}
+
+export function describeCard({ priceUnit, fromPaise, pricedCount, onCount }: ProductCard, isOn: boolean): { price: string; note: string } {
+  if (fromPaise === null) return { price: 'No prices yet', note: 'Not offered' };
+  const counted = showCount(pricedCount, 'price');
+  return { price: `From ₹${showRupees(fromPaise)} ${PRICE_UNIT_TEXT[priceUnit].each}`, note: !isOn ? 'Off' : onCount === pricedCount ? `${counted} on` : `${onCount} of ${counted} on` };
 }
 
 export function checkPrices(form: PriceForm, saved: PriceForm, isBook: boolean) {

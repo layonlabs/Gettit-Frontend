@@ -13,8 +13,17 @@ export interface ShopItem extends ItemPrice {
   options: Record<string, string>;
 }
 
+export interface ProductCard extends ProductName {
+  priceUnit: PriceUnit;
+  isAvailable: boolean;
+  fromPaise: number | null;
+  pricedCount: number;
+  onCount: number;
+}
+
 export interface ShopProduct extends ProductName {
   priceUnit: PriceUnit;
+  isAvailable: boolean;
   optionNames: string[];
   items: ShopItem[];
 }
@@ -34,7 +43,7 @@ export type PriceField = 'price' | 'extra' | 'maxPages';
 
 export type PriceErrors = Record<string, Partial<Record<PriceField, string>>>;
 
-export interface PriceRowGroup {
-  title: string;
-  rows: { title: string; cells: { label: string; item: ShopItem }[] }[];
+export interface PriceTable {
+  columns: string[];
+  rows: { title: string; items: (ShopItem | undefined)[] }[];
 }

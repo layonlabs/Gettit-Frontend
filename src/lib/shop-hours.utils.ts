@@ -1,15 +1,14 @@
 import { WEEKDAYS } from '@/constants/shop.constants';
-import type { IndiaTime, ShopHours } from '@/types/shop.types';
+import type { ShopHours, ShopTimes } from '@/types/shop.types';
 import type { SelectOption } from '@/types/ui.types';
 
 const MIDNIGHT = '00:00';
 export const ALL_DAY = { opensAt: MIDNIGHT, closesAt: '24:00' };
 const DAY_MINUTES = 24 * 60;
-const INDIA_OFFSET_MS = 330 * 60 * 1000;
 
 export const HALF_HOURS = Array.from({ length: 48 }, (_, index) => `${String(Math.floor(index / 2)).padStart(2, '0')}:${index % 2 ? '30' : '00'}`);
 
-export function toMinutes(time: string): number {
+function toMinutes(time: string): number {
   const [hours, minutes] = time.split(':').map(Number);
   return hours * 60 + minutes;
 }
@@ -40,23 +39,10 @@ export function showHours({ opensAt, closesAt, closedDays }: ShopHours): string 
   return `Open ${showTimes({ opensAt, closesAt })}, ${closedDays.length ? `closed on ${showDays(closedDays)}` : 'every day'}.`;
 }
 
-export function isAllDay({ opensAt, closesAt }: Pick<ShopHours, 'opensAt' | 'closesAt'>): boolean {
+export function isAllDay({ opensAt, closesAt }: ShopTimes): boolean {
   return opensAt === ALL_DAY.opensAt && closesAt === ALL_DAY.closesAt;
 }
 
-export function showTimes(hours: Pick<ShopHours, 'opensAt' | 'closesAt'>): string {
+export function showTimes(hours: ShopTimes): string {
   return isAllDay(hours) ? '24 hours' : `${showTime(hours.opensAt)} to ${showTime(hours.closesAt)}`;
-}
-
-export function getIndiaTime(): IndiaTime {
-  const now = new Date(Date.now() + INDIA_OFFSET_MS);
-  return { day: now.getUTCDay(), minutes: now.getUTCHours() * 60 + now.getUTCMinutes() };
-}
-
-export function isOpenAt({ opensAt, closesAt, closedDays }: ShopHours, { day, minutes }: IndiaTime): boolean {
-  const opens = toMinutes(opensAt);
-  const closes = toMinutes(closesAt);
-  const isOpenDay = (weekday: number) => !closedDays.includes(weekday);
-  if (closes > opens) return isOpenDay(day) && minutes >= opens && minutes < closes;
-  return (isOpenDay(day) && minutes >= opens) || (isOpenDay((day + 6) % 7) && minutes < closes);
 }

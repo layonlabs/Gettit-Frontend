@@ -24,6 +24,7 @@
   --destructive-foreground: #ffffff;
 
   --overlay: #0b1020a6;
+  --banner: #1f2a4d;
 
   --border: #dcdfe8;
   --input: #8b93a7;
@@ -77,6 +78,7 @@
   --destructive-foreground: #171717;
 
   --overlay: #04070fbf;
+  --banner: #27304d;
 
   --border: #303a57;
   --input: #7d87a6;

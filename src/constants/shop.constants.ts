@@ -88,3 +88,5 @@ export const REASON_ERROR = 'Please write what the shop owner needs to fix.';
 export const USUAL_OPEN_HOURS = { min: 2, max: 15 };
 
 export const LATE_HOURS = 24;
+
+export const SPECIAL_DAYS_AHEAD = 30;

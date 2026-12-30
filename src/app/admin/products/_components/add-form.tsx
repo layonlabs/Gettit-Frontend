@@ -57,10 +57,7 @@ export function AddForm<T>({ label, hint, schema, onAdd, onCancel, ...input }: A
           {...input}
         />
       </ModalBody>
-      <ModalFooter>
-        <Button variant="outline" className="bg-card" disabled={isBusy} onClick={onCancel}>
-          Cancel
-        </Button>
+      <ModalFooter isBusy={isBusy} onCancel={onCancel}>
         <Button type="submit" isBusy={isBusy} busyText="Adding…">
           Add
         </Button>

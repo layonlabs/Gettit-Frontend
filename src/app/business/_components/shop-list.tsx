@@ -15,11 +15,6 @@ import type { ListPage } from '@/types/list.types';
 import type { ShopDraft, ShopRow } from '@/types/shop.types';
 import { ShopTile } from './shop-tile';
 
-async function loadAfter(uuid: string): Promise<ListPage<ShopRow>> {
-  const { shops, hasMore } = await shopsApi.listAfter(uuid);
-  return { items: shops, hasMore };
-}
-
 interface ShopListProps {
   firstPage: ListPage<ShopRow>;
   toFix: number;
@@ -28,7 +23,7 @@ interface ShopListProps {
 }
 
 export function ShopList({ firstPage, toFix, draft, ownerName }: ShopListProps) {
-  const { items, more } = useInfiniteList(firstPage, loadAfter);
+  const { items, more } = useInfiniteList(firstPage, shopsApi.list);
   const waiting = toFix + (draft ? 1 : 0);
   const finished = countFinishedSteps(draft);
 

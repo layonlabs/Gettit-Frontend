@@ -1,29 +1,19 @@
-'use client';
-
 import { Clock, MapPin, Store } from 'lucide-react';
 import Image from 'next/image';
-import { useIndiaTime } from '@/hooks/use-india-time';
-import { isOpenAt, showDays, showTimes } from '@/lib/shop-hours.utils';
+import { joinFilled } from '@/lib/common.utils';
+import { showDays, showTimes } from '@/lib/shop-hours.utils';
 import type { ShopCardDetails, ShopPhoto } from '@/types/shop.types';
 
 const AWNING_STRIPES = 11;
-
-function joinFilled(parts: (string | null)[]): string {
-  return parts
-    .map((part) => part?.trim())
-    .filter(Boolean)
-    .join(', ');
-}
 
 interface ShopCardProps {
   shop: ShopCardDetails;
   photos?: ShopPhoto[];
   areHoursChosen?: boolean;
+  isOpen?: boolean;
 }
 
-export function ShopCard({ shop, photos = [], areHoursChosen = true }: ShopCardProps) {
-  const now = useIndiaTime();
-  const isOpen = !!now && isOpenAt(shop, now);
+export function ShopCard({ shop, photos = [], areHoursChosen = true, isOpen }: ShopCardProps) {
   const name = shop.name.trim();
   const area = joinFilled([shop.area, shop.city]);
   const address = joinFilled([shop.addressLine1, shop.addressLine2, shop.area, shop.city, shop.pincode]);
@@ -58,7 +48,7 @@ export function ShopCard({ shop, photos = [], areHoursChosen = true }: ShopCardP
           <Clock aria-hidden="true" className="mt-0.5 size-4.5 text-muted-foreground" />
           {areHoursChosen ? (
             <p>
-              {now && <span className={isOpen ? 'font-semibold text-success' : 'font-semibold'}>{isOpen ? 'Open now' : 'Closed now'}, </span>}
+              {isOpen !== undefined && <span className={isOpen ? 'font-semibold text-success' : 'font-semibold'}>{isOpen ? 'Open now' : 'Closed now'}, </span>}
               {showTimes(shop)}
               {shop.closedDays.length > 0 && <span className="block">Closed on {showDays(shop.closedDays)}</span>}
             </p>

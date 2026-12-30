@@ -59,10 +59,7 @@ export function RejectForm({ isBusy, onReject, onCancel }: RejectFormProps) {
         />
       </div>
       </ModalBody>
-      <ModalFooter>
-        <Button variant="outline" className="bg-card" disabled={isBusy} onClick={onCancel}>
-          Cancel
-        </Button>
+      <ModalFooter isBusy={isBusy} onCancel={onCancel}>
         <Button type="submit" variant="danger" isBusy={isBusy} busyText="Rejecting…">
           Reject
         </Button>

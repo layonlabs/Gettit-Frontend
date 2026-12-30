@@ -3,6 +3,7 @@
 import { Dialog } from '@base-ui/react/dialog';
 import { X } from 'lucide-react';
 import { useKeyboardInset } from '@/hooks/use-keyboard-inset';
+import { Button } from './button';
 
 const FADE = 'transition duration-200 motion-reduce:transition-none data-ending-style:opacity-0 data-starting-style:opacity-0';
 
@@ -51,9 +52,19 @@ export function ModalBody({ children }: { children: React.ReactNode }) {
   return <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5 sm:px-6">{children}</div>;
 }
 
-export function ModalFooter({ children }: { children: React.ReactNode }) {
+interface ModalFooterProps {
+  cancelText?: string;
+  isBusy?: boolean;
+  onCancel: () => void;
+  children: React.ReactNode;
+}
+
+export function ModalFooter({ cancelText = 'Cancel', isBusy, onCancel, children }: ModalFooterProps) {
   return (
     <div className="grid shrink-0 grid-cols-2 gap-3 border-t bg-muted px-5 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:flex sm:justify-end sm:px-6 sm:pb-4 sm:[&>button]:h-11 sm:[&>button]:min-w-28">
+      <Button variant="outline" className="bg-card" disabled={isBusy} onClick={onCancel}>
+        {cancelText}
+      </Button>
       {children}
     </div>
   );

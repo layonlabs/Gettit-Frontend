@@ -69,10 +69,7 @@ export function DecisionActions({ shop: { uuid, name, area, city, submittedAt } 
             ))}
           </ul>
         </ModalBody>
-        <ModalFooter>
-          <Button variant="outline" className="bg-card" disabled={isBusy} onClick={close}>
-            Cancel
-          </Button>
+        <ModalFooter isBusy={isBusy} onCancel={close}>
           <Button isBusy={isBusy} busyText="Approving…" onClick={() => void save({ decision: ShopStatus.APPROVED })}>
             Approve
           </Button>

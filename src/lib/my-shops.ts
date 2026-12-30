@@ -1,7 +1,7 @@
 import { headers } from 'next/headers';
 import { cache } from 'react';
 import { ShopMemberRole, ShopStatus } from '@/constants/shop.constants';
-import type { MyShop, MyShopDetails, MyShops, ShopDraft } from '@/types/shop.types';
+import type { MyShop, MyShops, ShopDetails, ShopDraft, ShopToFix } from '@/types/shop.types';
 import { orNotFound } from './api/not-found';
 import { shopsServerApi } from './api/shops-server.api';
 import { requireShopOwner } from './auth-guard';
@@ -13,9 +13,21 @@ export async function loadMyShops(): Promise<MyShops & { draft: ShopDraft | null
   return { ...list, draft };
 }
 
-export const requireMyShop = cache(async (uuid: string): Promise<MyShopDetails> => {
+export const requireMyShop = cache(async (uuid: string): Promise<MyShop> => {
   await requireShopOwner();
   return (await orNotFound(shopsServerApi.one(uuid, await headers()))).shop;
 });
 
-export const canFix = ({ status, memberRole }: MyShop) => status === ShopStatus.REJECTED && memberRole === ShopMemberRole.OWNER;
+export async function loadShopDetails(uuid: string): Promise<ShopDetails> {
+  await requireShopOwner();
+  return (await orNotFound(shopsServerApi.details(uuid, await headers()))).details;
+}
+
+export async function loadShopToFix(uuid: string): Promise<ShopToFix> {
+  await requireShopOwner();
+  return (await orNotFound(shopsServerApi.toFix(uuid, await headers()))).shop;
+}
+
+export const isOwner = ({ memberRole }: Pick<MyShop, 'memberRole'>) => memberRole === ShopMemberRole.OWNER;
+
+export const canFix = (shop: MyShop) => shop.status === ShopStatus.REJECTED && isOwner(shop);

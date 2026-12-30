@@ -4,24 +4,38 @@ What a shop owner sees after login.
 
 ## Layout
 
-- Shop pages all use `ShopShell`, which follows MyTripDude.
-- On computers there are two side menus: a thin navy one for the whole account (logo, Shops, account at the bottom), and, only inside a shop, a white one with that shop's name, status and tabs.
-- The thin one is always dark, using the `dark` class, and its selected item is yellow.
-- Only that one is strong, and the selected tab beside it stays soft, so the two never compete.
-- `Breadcrumbs` are in a white bar above every page (one component, and `lib/breadcrumbs.utils.ts` builds the trail from the URL), and the content fills the width on the `canvas` colour, with white cards.
+- Shop pages all use `ShopShell`: one light menu (`SideMenu`, shared with admin) and a white page.
+- The menu has the logo, the shop (`ShopSwitcher`: letter, name, Open or Closed), the tabs, and the account at the bottom.
+- Clicking the shop opens a dropdown of your shops (`ShopOptions`). Choosing one keeps you on the same tab. It loads when first opened, and "See all shops" goes to the list.
+- There are no breadcrumbs here. Only admin pages have them.
 - On phones there is a top bar with "‹ Shops" and the shop's name, and the tabs are at the bottom.
+
+## Shop box
+
+`OpeningBox` is the navy box with the shop drawing. It is on Products, and on the Overview once the shop has prices.
+
+- **The big words are worked out from the timing:** "Open now, until 9 PM" or "Closed now, opens tomorrow at 9 AM". Nobody presses them.
+- **Accept orders** is the one switch, like the switch on a phone alarm. Never call it "open" or "close": the timing decides that. It stays off until the owner turns it on.
+- Under it is only "Today", with its timing and a Change button. The weekly timing is not in the box, because on most days it says the same thing.
+- "Change" opens `SpecialHoursModal` for today only: other hours, or closed. It has no day to choose, only a link to Details for the rest.
+- **Details has the other timings** (`ShopTiming`): "Change normal timing" for every week (`HoursModal`, with the form's `HoursFields`), and "Change another day" for a festival, up to 30 days ahead. That is the same `SpecialHoursModal` with a day to choose. Days already changed are listed there.
+- All of them save with `useSaveTiming`: the spinner, the message and the refresh.
+- Never write "special hours" on the screen. Owners see "Today" and "normal timing".
+- A `Switch` moves at once and shows its spinner inside the round part, so nothing beside it moves.
+- The page updates by itself at the next opening or closing time, and at midnight (`useRefreshAt`).
+- The box never says what is still missing before customers can order. The 3 steps on the Overview do that.
+- The rules are in the backend's `docs/features/shop-opening.md`.
 
 ## Where they are
 
 - `/business` only sends people on: to the form when there is no shop, straight to the shop when there is one, otherwise to the list at `/business/shops`.
 - A shop is `/business/shops/[uuid]`, with tabs from `SHOP_TABS`.
 - Now there are Overview, Products (`shop-products.md`) and Details (locked while we check).
-- Never call a shop's page "Home": Overview is the shop's dashboard, and its breadcrumb ends at the shop's name.
-- Before the shop is live it shows only the status and one short list, "Before customers can order" (`SetupList`: shop check, products, payments, and how many are done), never empty numbers.
-- A line gets a button only once its page is built.
+- Never call a shop's page "Home": Overview is the shop's dashboard.
+- Before the shop is live, the Overview shows one next step in a navy box (`NextStepBox`), then the 3 steps (`SetupList`) and the main facts about the shop. Never empty numbers.
 - Keep it short.
 - Payments and Orders get a tab when they are built.
-- Every shop page starts with `requireShopOwner()` and `requireMyShop(uuid)`.
+- Every shop page starts with `requireShopOwner()` and `requireMyShop(uuid)`, which has only what the menu and the shop box need. The phone and address come from `loadShopDetails`, only on the Overview and Details.
 
 ## Adding a shop
 
@@ -30,7 +44,7 @@ What a shop owner sees after login.
 
 ## Shopfront drawing
 
-- `ShopFront` shows the status: dotted outline (not finished), shutter down (checking or needs a fix), half open (approved).
+- `ShopFront` shows the status: dotted outline (not finished), shutter down (checking or needs a fix), half open (approved). With `isOpen` it shows the shutter up or down, and Open or Closed on the door.
 - The status is always written in words too.
 
 ## About the owner
@@ -42,4 +56,4 @@ What a shop owner sees after login.
 
 ## Not built yet
 
-Payments and Orders tabs, photos, staff, changing details after approval, and Settings.
+Payments and Orders tabs, photos, staff, changing other details after approval, and Settings.

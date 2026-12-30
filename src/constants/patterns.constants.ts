@@ -18,4 +18,6 @@ export const NOT_PRICE_PATTERN = /[^0-9.]/g;
 
 export const PRICE_TYPING_PATTERN = /^[0-9]{0,6}(\.[0-9]{0,2})?$/;
 
+export const PLAIN_WORD_START_PATTERN = /^[A-Z](?=[a-z])/;
+
 export const WHOLE_NUMBER_PATTERN = /^[0-9]{1,6}$/;

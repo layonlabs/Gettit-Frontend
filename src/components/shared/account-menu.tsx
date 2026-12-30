@@ -1,6 +1,6 @@
 'use client';
 
-import { CircleUserRound, House, LogOut, Store, UserRound } from 'lucide-react';
+import { ChevronsUpDown, CircleUserRound, House, LogOut, Store, UserRound } from 'lucide-react';
 import { usePathname, useRouter } from 'next/navigation';
 import { useCallback, useState } from 'react';
 import toast from 'react-hot-toast';
@@ -19,13 +19,14 @@ interface AccountMenuProps {
   user: LoggedInUser;
   hasShop?: boolean;
   align?: 'left' | 'right';
+  isWide?: boolean;
 }
 
 export function AccountMenu({ user, ...props }: Omit<AccountMenuProps, 'user'> & Partial<Pick<AccountMenuProps, 'user'>>) {
-  return user ? <UserMenu user={user} {...props} /> : <Skeleton className="m-2 size-7 rounded-full!" />;
+  return user ? <UserMenu user={user} {...props} /> : <Skeleton className={props.isWide ? 'h-12' : 'm-2 size-7 rounded-full!'} />;
 }
 
-function UserMenu({ user, hasShop = true, align = 'right' }: AccountMenuProps) {
+function UserMenu({ user, hasShop = true, align = 'right', isWide = false }: AccountMenuProps) {
   const router = useRouter();
   const pathname = usePathname();
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
@@ -67,9 +68,15 @@ function UserMenu({ user, hasShop = true, align = 'right' }: AccountMenuProps) {
         aria-expanded={!!anchor}
         onClick={(event) => setAnchor(anchor ? null : event.currentTarget)}
         aria-label={isBusy ? 'Logging out…' : 'Account menu'}
-        className="grid size-11 cursor-pointer place-items-center rounded-full hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring aria-expanded:bg-muted disabled:opacity-60"
+        className={`cursor-pointer focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-60 ${isWide ? 'flex min-h-12 w-full items-center gap-2.5 rounded-md px-2.5 text-left hover:bg-card' : 'grid size-11 place-items-center rounded-full hover:bg-muted aria-expanded:bg-muted'}`}
       >
-        <CircleUserRound aria-hidden="true" className="size-6.5" />
+        <CircleUserRound aria-hidden="true" className="size-6.5 shrink-0" />
+        {isWide && (
+          <>
+            <span className="min-w-0 flex-1 truncate text-[15px] font-semibold">{user.name || contact}</span>
+            <ChevronsUpDown aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
+          </>
+        )}
       </button>
       {anchor && (
         <ActionMenu

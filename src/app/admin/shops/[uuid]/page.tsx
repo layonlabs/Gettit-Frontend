@@ -13,6 +13,7 @@ import { requireRole } from '@/lib/auth-guard';
 import { googleMapsLink, streetViewLink } from '@/lib/location.utils';
 import { showMobile } from '@/lib/phone.utils';
 import { buildPrivateMetadata } from '@/lib/seo.utils';
+import { joinFilled } from '@/lib/common.utils';
 import { showDays, showTimes } from '@/lib/shop-hours.utils';
 import { showDateTime } from '@/lib/time.utils';
 import { AdminShell } from '../../_components/admin-shell';
@@ -130,7 +131,7 @@ export default async function AdminShopPage({ params }: AdminShopPageProps) {
             <div className="p-5 lg:p-6">
               <p className="flex gap-2.5 font-medium wrap-anywhere">
                 <MapPin aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-muted-foreground" />
-                {[shop.addressLine1, shop.addressLine2, shop.area, `${shop.city} ${shop.pincode}`, shop.state].filter(Boolean).join(', ')}
+                {joinFilled([shop.addressLine1, shop.addressLine2, shop.area, `${shop.city} ${shop.pincode}`, shop.state])}
               </p>
               <div className="mt-4 flex flex-wrap gap-3">
                 <a href={streetViewLink(shop)} target="_blank" rel="noreferrer" className={buttonStyle('outline', 'h-11! gap-2 px-4!')}>

@@ -1,15 +1,15 @@
+import { ChevronRight } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ShopFront } from '@/components/shared/shop-front';
-import { buttonStyle } from '@/components/ui/button';
 import { SHOP_PATHS } from '@/constants/paths.constants';
-import { ShopStatus } from '@/constants/shop.constants';
 import { SHOP_STATUS_TEXT } from '@/data/shops.data';
 import { requireShopOwner } from '@/lib/auth-guard';
-import { canFix, requireMyShop } from '@/lib/my-shops';
+import { isOwner, loadShopDetails, requireMyShop } from '@/lib/my-shops';
 import { showMobile } from '@/lib/phone.utils';
 import { buildPrivateMetadata } from '@/lib/seo.utils';
-import { FixNote } from '../../_components/fix-note';
+import { showDays, showTimes } from '@/lib/shop-hours.utils';
+import { NextStepBox } from '../../_components/next-step-box';
+import { OpeningBox } from '../../_components/opening-box';
 import { SetupList } from '../../_components/setup-list';
 
 interface ShopPageProps {
@@ -23,31 +23,38 @@ export async function generateMetadata({ params }: ShopPageProps): Promise<Metad
 
 export default async function ShopPage({ params }: ShopPageProps) {
   await requireShopOwner();
-  const shop = await requireMyShop((await params).uuid);
-  const { status, rejectionReason } = shop;
+  const { uuid } = await params;
+  const [shop, details] = await Promise.all([requireMyShop(uuid), loadShopDetails(uuid)]);
+  const { opening, hasPrices, closedDays } = shop;
+  const facts = [
+    { label: 'Timing', text: showTimes(shop) },
+    closedDays.length ? { label: 'Closed on', text: showDays(closedDays) } : { label: 'Open on', text: 'Every day' },
+    { label: 'Phone', text: showMobile(details.phone) },
+    { label: 'Address', text: `${details.addressLine1}, ${details.area}` },
+  ];
 
   return (
-    <div className="grid gap-6 lg:gap-8">
-      <section className="overflow-hidden rounded-md bg-card text-card-foreground shadow-sm lg:flex">
-        <ShopFront name={shop.name} status={status} className="h-36 w-full sm:h-52 lg:order-last lg:h-auto lg:min-h-48 lg:w-80 lg:shrink-0 xl:w-96" />
-        <div className="min-w-0 flex-1 self-center p-5 lg:p-8">
-          <h1 className="text-xl font-semibold tracking-tight lg:text-3xl">{SHOP_STATUS_TEXT[status].title}</h1>
-          {status === ShopStatus.PENDING && (
-            <p className="mt-1 text-muted-foreground">
-              We&apos;ll call you on <span className="whitespace-nowrap">{showMobile(shop.phone)}</span>.
-            </p>
-          )}
-          {status === ShopStatus.APPROVED && <p className="mt-1 text-muted-foreground">{shop.hasPrices ? 'Nothing to do now. Payments open here next.' : 'Add your prices next.'}</p>}
-          {status === ShopStatus.REJECTED && rejectionReason && <FixNote reason={rejectionReason} className="mt-3" />}
-          {canFix(shop) && (
-            <Link href={`${SHOP_PATHS.register}/${shop.uuid}`} className={buttonStyle('primary', 'mt-4 w-full sm:w-auto')}>
-              Fix and send again
-            </Link>
-          )}
-        </div>
-      </section>
-
+    <div className="grid gap-7 lg:gap-8">
+      <h1 className="text-2xl font-semibold tracking-tight lg:text-[32px] lg:leading-tight">{SHOP_STATUS_TEXT[shop.status].title}</h1>
+      {opening && hasPrices ? <OpeningBox shop={shop} opening={opening} canEdit={isOwner(shop)} /> : <NextStepBox shop={shop} details={details} />}
       <SetupList shop={shop} />
+      <section className="border-t pt-7">
+        <div className="flex items-center justify-between gap-4">
+          <h2 className="text-xl font-semibold tracking-tight">Your shop</h2>
+          <Link href={`${SHOP_PATHS.shops}/${uuid}/details`} className="flex min-h-11 items-center gap-1.5 rounded-md font-semibold hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring">
+            See details
+            <ChevronRight aria-hidden="true" className="size-4.5" />
+          </Link>
+        </div>
+        <dl className="mt-3 grid grid-cols-2 gap-5 xl:grid-cols-4">
+          {facts.map(({ label, text }) => (
+            <div key={label} className="min-w-0">
+              <dt className="text-[15px] text-muted-foreground">{label}</dt>
+              <dd className="font-semibold wrap-anywhere tabular-nums">{text}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
     </div>
   );
 }

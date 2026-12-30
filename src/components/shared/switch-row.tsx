@@ -1,4 +1,5 @@
 import { Spinner } from '@/components/ui/spinner';
+import { SwitchTrack } from '@/components/ui/switch';
 
 interface SwitchRowProps {
   label: string;
@@ -21,9 +22,7 @@ export function SwitchRow({ label, isOn, isBusy = false, disabled, onSwitch }: S
     >
       <span className={`min-w-0 flex-1 wrap-anywhere ${isOn ? '' : 'text-muted-foreground'}`}>{label}</span>
       {isBusy ? <Spinner className="size-4.5" /> : !isOn && <span className="text-sm font-medium text-muted-foreground">Off</span>}
-      <span aria-hidden="true" className={`flex h-6 w-10 shrink-0 items-center rounded-full p-0.75 transition-colors motion-reduce:transition-none ${isOn ? 'justify-end bg-success' : 'bg-input'}`}>
-        <span className="size-4.5 rounded-full bg-card" />
-      </span>
+      <SwitchTrack isOn={isOn} />
     </button>
   );
 }

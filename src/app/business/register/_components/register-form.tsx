@@ -4,6 +4,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import toast from 'react-hot-toast';
 import { FixNote } from '@/app/business/_components/fix-note';
+import { HoursFields } from '@/app/business/_components/hours-fields';
 import { ShopFormLayout } from '@/app/business/_components/shop-form-layout';
 import { ShopCard } from '@/components/shared/shop-card';
 import { Button } from '@/components/ui/button';
@@ -19,7 +20,6 @@ import { countFinishedSteps, EMPTY_REGISTRATION, findErrors, fromDraft } from '@
 import type { LoggedInUser } from '@/types/auth.types';
 import type { ShopDraft, ShopRegistration, ShopRegistrationErrors } from '@/types/shop.types';
 import { ConfirmStep } from './confirm-step';
-import { HoursStep } from './hours-step';
 import { LocationStep } from './location-step';
 import { ShopStep } from './shop-step';
 import { StepBar } from './step-bar';
@@ -163,7 +163,7 @@ export function RegisterForm({ owner, draft, hasOtherShops, fixReason }: Registe
         <div className="flex flex-col gap-4.5 pb-6">
           {step === 0 && <ShopStep {...stepProps} />}
           {step === LOCATION_STEP && <LocationStep {...stepProps} />}
-          {step === HOURS_STEP && <HoursStep {...stepProps} />}
+          {step === HOURS_STEP && <HoursFields hours={form} onChange={stepProps.onChange} />}
           {step === LAST_STEP && <ConfirmStep {...stepProps} onEdit={openStep} />}
         </div>
 

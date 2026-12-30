@@ -18,7 +18,7 @@ export function ShopTile({ href, name, place, status, label, dot, note }: ShopTi
   return (
     <Link
       href={href}
-      className="flex h-full overflow-hidden rounded-md bg-card text-card-foreground shadow-sm transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:flex-col"
+      className="flex h-full overflow-hidden rounded-md border bg-card text-card-foreground transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:flex-col"
     >
       <ShopFront status={status} isClose className="w-28 shrink-0 sm:h-32 sm:w-full" />
       <div className="flex min-w-0 flex-1 flex-col px-3.5 py-3 sm:p-4">
