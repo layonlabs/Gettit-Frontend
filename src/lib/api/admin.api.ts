@@ -10,6 +10,12 @@ export const adminApi = {
   },
   shopsAfter: ({ status, search }: AdminShopFilters, after: string) => api.get<AdminShopListPart>(`/admin/shops?${new URLSearchParams({ status, search, after })}`),
   decideShop: (uuid: string, decision: ShopDecision) => api.post<void>(`/admin/shops/${uuid}/decision`, decision),
+  saveProductImage: (uuid: string, image: File) => {
+    const form = new FormData();
+    form.append('image', image);
+    return api.upload<Pick<AdminProduct, 'imageUrl'>>(`/admin/products/${uuid}/image`, form);
+  },
+  removeProductImage: (uuid: string) => api.delete<Pick<AdminProduct, 'imageUrl'>>(`/admin/products/${uuid}/image`),
   shopsOffering: (uuid: string, { option, name }: NewChoice) => api.get<{ shopCount: number }>(`/admin/products/${uuid}/choices/shops?${new URLSearchParams({ option, name })}`),
   addChoice: (uuid: string, choice: NewChoice) => api.post<AdminProduct>(`/admin/products/${uuid}/choices`, choice),
   switchChoice: (uuid: string, choice: ChoiceSwitch) => api.patch<AdminProduct>(`/admin/products/${uuid}/choices`, choice),

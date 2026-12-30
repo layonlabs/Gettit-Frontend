@@ -14,6 +14,7 @@ export interface ShopItem extends ItemPrice {
 }
 
 export interface ProductCard extends ProductName {
+  imageUrl: string | null;
   priceUnit: PriceUnit;
   isAvailable: boolean;
   fromPaise: number | null;
@@ -27,6 +28,7 @@ export interface ProductCards {
 }
 
 export interface ShopProduct extends ProductName {
+  imageUrl: string | null;
   priceUnit: PriceUnit;
   isAvailable: boolean;
   optionNames: string[];

@@ -6,7 +6,7 @@ import { startTransition, useEffect, useOptimistic, useRef } from 'react';
 
 interface LinkTabsProps {
   label: string;
-  tabs: { label: string; href: string; icon?: React.ReactNode; count?: number }[];
+  tabs: { label: string; href: string; count?: number }[];
   current: string;
   end?: React.ReactNode;
   skeleton: React.ReactNode;
@@ -37,7 +37,7 @@ export function LinkTabs({ label: navLabel, tabs, current, end, skeleton, childr
   return (
     <>
       <nav ref={nav} aria-label={navLabel} className="relative mt-5 flex overflow-x-auto border-b border-input/40 sm:gap-1">
-        {tabs.map(({ label, href, icon, count }) => (
+        {tabs.map(({ label, href, count }) => (
           <Link
             key={href}
             href={href}
@@ -45,7 +45,6 @@ export function LinkTabs({ label: navLabel, tabs, current, end, skeleton, childr
             aria-current={href === open ? 'page' : undefined}
             className="flex min-h-11 items-center justify-center gap-1.5 border-b-2 border-transparent px-1 text-[15px] font-medium whitespace-nowrap text-muted-foreground -outline-offset-2 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring aria-[current=page]:border-primary aria-[current=page]:font-semibold aria-[current=page]:text-foreground max-[360px]:gap-1 max-[360px]:text-sm max-sm:flex-1 sm:gap-2 sm:px-3 sm:text-base"
           >
-            {icon}
             {label}
             {count !== undefined && (
               <span className="rounded-full bg-card px-2 text-sm text-card-foreground tabular-nums max-[360px]:px-1.5 max-[360px]:text-xs">{count}</span>

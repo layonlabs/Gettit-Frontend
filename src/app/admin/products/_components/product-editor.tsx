@@ -13,6 +13,7 @@ import type { AdminProduct, ChoiceSwitch, ProductChoice, ProductOption } from '@
 import { choiceNameSchema } from '@/validators/admin-product.validators';
 import { AddForm } from './add-form';
 import { ListCard } from './list-card';
+import { ProductImage } from './product-image';
 import { TurnOffQuestion } from './turn-off-question';
 
 const readOption = (option: string) => ({ add: `Add to ${option}`, example: OTHER_CHOICE_EXAMPLE, hint: undefined, ...OPTION_TEXT[option] });
@@ -63,6 +64,8 @@ export function ProductEditor({ firstProduct }: { firstProduct: AdminProduct }) 
 
   return (
     <>
+      <ProductImage product={product} onSaved={(imageUrl) => setProduct((shown) => ({ ...shown, imageUrl }))} />
+
       <div className="grid items-start gap-4 sm:grid-cols-[repeat(auto-fit,minmax(17rem,1fr))] lg:gap-5">
         {options.map((option) => (
           <ListCard key={option.name} title={option.name} hint={readOption(option.name).hint} addText={readOption(option.name).add} onAdd={() => openAdd(option.name)}>

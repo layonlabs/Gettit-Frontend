@@ -1,11 +1,4 @@
-import { BookOpen, Layers, type LucideIcon, Printer } from 'lucide-react';
 import { PriceUnit } from '@/constants/product.constants';
-
-export const PRODUCT_ICONS: Record<string, LucideIcon | undefined> = {
-  Printing: Printer,
-  Binding: BookOpen,
-  Lamination: Layers,
-};
 
 export const PRICE_UNIT_TEXT: Record<PriceUnit, { each: string; example: string; note: string }> = {
   [PriceUnit.PAGE]: { each: 'a page', example: 'e.g. 2', note: 'Type your price for one printed page. Paper printed on both sides is 2 pages.' },

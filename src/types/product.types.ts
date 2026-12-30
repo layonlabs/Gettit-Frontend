@@ -11,6 +11,7 @@ export interface ProductOption {
 export interface AdminProduct {
   uuid: string;
   name: string;
+  imageUrl: string | null;
   options: ProductOption[];
 }
 

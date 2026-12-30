@@ -14,12 +14,12 @@ interface ProductHeadingProps {
 
 export function ProductHeading({ shopUuid, product, canEdit }: ProductHeadingProps) {
   const { isOn, ...control } = useProductSwitch(shopUuid, product);
-  const { name, priceUnit, items } = product;
+  const { name, imageUrl, priceUnit, items } = product;
 
   return (
     <div className="mt-1 mb-6 flex flex-wrap items-center gap-x-4 gap-y-3">
-      <div className="grid h-18 w-21 shrink-0 place-items-center rounded-md bg-muted sm:h-20 sm:w-23">
-        <ProductPicture name={name} isOff={!isOn} className="h-15 sm:h-17" />
+      <div className="relative grid h-18 w-21 shrink-0 place-items-center overflow-hidden rounded-md bg-muted sm:h-20 sm:w-23">
+        <ProductPicture imageUrl={imageUrl} isOff={!isOn} className="h-15 sm:h-17" />
       </div>
       <div className="min-w-0 flex-1">
         <h1 className="text-2xl leading-tight font-semibold tracking-tight sm:text-[28px]">{name}</h1>

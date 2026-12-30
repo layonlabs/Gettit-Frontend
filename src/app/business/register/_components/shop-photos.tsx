@@ -7,7 +7,8 @@ import { ActionMenu } from '@/components/shared/action-menu';
 import { FieldError } from '@/components/shared/field-error';
 import { FieldLabel } from '@/components/shared/field-label';
 import { appConfig } from '@/config/app.config';
-import { PHOTO_ERRORS, SHOP_PHOTO_TYPES } from '@/constants/shop.constants';
+import { IMAGE_TYPES } from '@/constants/files.constants';
+import { checkImage } from '@/lib/files.utils';
 import type { ShopPhoto } from '@/types/shop.types';
 import type { MenuAction } from '@/types/ui.types';
 
@@ -17,11 +18,7 @@ const TILE =
   'relative grid aspect-square cursor-pointer place-content-center justify-items-center gap-1.5 overflow-hidden rounded-md text-sm font-medium outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring first:row-span-2 first:aspect-auto';
 
 async function readPhoto(file: File): Promise<ShopPhoto> {
-  if (!SHOP_PHOTO_TYPES.includes(file.type)) throw new Error(PHOTO_ERRORS.type);
-  const picture = await createImageBitmap(file).catch(() => {
-    throw new Error(PHOTO_ERRORS.unreadable);
-  });
-  picture.close();
+  await checkImage(file);
   return { id: crypto.randomUUID(), file, url: URL.createObjectURL(file) };
 }
 
@@ -144,7 +141,7 @@ export function ShopPhotos({ photos, onChange }: ShopPhotosProps) {
       {error && <FieldError id="photos-error">{error}</FieldError>}
 
       {menu && <ActionMenu anchor={menu.anchor} label="Photo options" actions={menu.actions} onClose={closeMenu} />}
-      <input ref={gallery} type="file" accept={SHOP_PHOTO_TYPES.join()} hidden onChange={(event) => void addFiles(event.target)} />
+      <input ref={gallery} type="file" accept={IMAGE_TYPES.join()} hidden onChange={(event) => void addFiles(event.target)} />
       <input ref={camera} type="file" accept="image/*" capture="environment" hidden onChange={(event) => void addFiles(event.target)} />
 
       <dialog

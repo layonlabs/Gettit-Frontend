@@ -1,7 +1,7 @@
 import type { AxiosRequestConfig } from 'axios';
 import { axiosClient } from '@/config/axios.config';
 import { ROLE_LOGIN } from '@/constants/access.constants';
-import { MAINTENANCE_CODE, NO_CONNECTION_ERROR, NOT_LOGGED_IN_STATUS, REQUEST_FAILED_ERROR } from '@/constants/app.constants';
+import { MAINTENANCE_CODE, NO_CONNECTION_ERROR, NOT_LOGGED_IN_STATUS, REQUEST_FAILED_ERROR, UPLOAD_TIMEOUT_MS } from '@/constants/app.constants';
 import { MAINTENANCE_PATH } from '@/constants/paths.constants';
 import { getRequiredRole } from '@/lib/route-access.utils';
 
@@ -36,5 +36,6 @@ export const api = {
   get: <T>(url: string) => fetcher<T>({ method: 'GET', url }),
   post: <T>(url: string, data?: unknown) => fetcher<T>({ method: 'POST', url, data }),
   patch: <T>(url: string, data: unknown) => fetcher<T>({ method: 'PATCH', url, data }),
+  upload: <T>(url: string, data: FormData) => fetcher<T>({ method: 'PUT', url, data, timeout: UPLOAD_TIMEOUT_MS }),
   delete: <T>(url: string) => fetcher<T>({ method: 'DELETE', url }),
 };

@@ -16,14 +16,14 @@ interface ProductCardProps {
 
 export function ProductCard({ shopUuid, product, canEdit }: ProductCardProps) {
   const { isOn, ...control } = useProductSwitch(shopUuid, product);
-  const { uuid, name, pricedCount } = product;
+  const { uuid, name, imageUrl, pricedCount } = product;
   const { price, note } = describeCard(product, isOn);
   const action = !canEdit ? 'See prices' : pricedCount ? 'Edit prices' : 'Add prices';
 
   return (
     <li className="relative grid grid-cols-[6.5rem_minmax(0,1fr)] overflow-hidden rounded-md border bg-card text-card-foreground sm:grid-cols-1">
-      <div className="grid place-items-center bg-muted sm:h-41">
-        <ProductPicture name={name} isOff={!isOn} className="h-19 sm:h-32" />
+      <div className="relative grid place-items-center bg-muted sm:h-41">
+        <ProductPicture imageUrl={imageUrl} isOff={!isOn} className="h-19 sm:h-32" />
       </div>
       <div className="flex min-w-0 flex-col">
         <div className="flex min-h-17 flex-1 items-center gap-3 px-4 pt-2 sm:min-h-21 sm:px-5 sm:py-3">

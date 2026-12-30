@@ -112,23 +112,32 @@ export function AdminShopSkeleton() {
 
 export function ProductSkeleton() {
   return (
-    <Loading className="grid items-start gap-4 sm:grid-cols-[repeat(auto-fit,minmax(17rem,1fr))] lg:gap-5">
-      {times(3).map((card) => (
-        <div key={card} className={`divide-y ${CARD}`}>
-          <div className="px-5 py-4">
-            <Skeleton className="h-5 w-28" />
-          </div>
-          {times(2).map((row) => (
-            <div key={row} className="flex h-13.5 items-center justify-between px-5">
-              <Skeleton className="h-4 w-24" />
-              <Skeleton className="h-6 w-10 rounded-full!" />
-            </div>
-          ))}
-          <div className="flex h-12.5 items-center px-5">
-            <Skeleton className="h-4 w-32" />
-          </div>
+    <Loading>
+      <div className="mb-6 flex items-center gap-5">
+        <Skeleton className="h-21 w-28 shrink-0 sm:h-24 sm:w-32" />
+        <div className="grid flex-1 gap-2.5">
+          <Skeleton className="h-6 w-32" />
+          <Skeleton className="h-4 w-72 max-w-full" />
         </div>
-      ))}
+      </div>
+      <div className="grid items-start gap-4 sm:grid-cols-[repeat(auto-fit,minmax(17rem,1fr))] lg:gap-5">
+        {times(3).map((card) => (
+          <div key={card} className={`divide-y ${CARD}`}>
+            <div className="px-5 py-4">
+              <Skeleton className="h-5 w-28" />
+            </div>
+            {times(2).map((row) => (
+              <div key={row} className="flex h-13.5 items-center justify-between px-5">
+                <Skeleton className="h-4 w-24" />
+                <Skeleton className="h-6 w-10 rounded-full!" />
+              </div>
+            ))}
+            <div className="flex h-12.5 items-center px-5">
+              <Skeleton className="h-4 w-32" />
+            </div>
+          </div>
+        ))}
+      </div>
     </Loading>
   );
 }

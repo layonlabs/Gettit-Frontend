@@ -53,8 +53,6 @@ export const LEAVE_FORM_CODES = ['DRAFT_EXISTS', 'NOT_EDITABLE', 'SHOP_NOT_FOUND
 
 export const SHOP_CHANGED_CODE = 'SHOP_CHANGED';
 
-export const SHOP_PHOTO_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
-
 export const REGISTER_ERRORS = {
   shopName: "Please enter your shop's name.",
   location: "Please add your shop's location.",
@@ -72,11 +70,6 @@ export const LOCATION_ERRORS = {
   mapsLink: 'Please paste a Google Maps link.',
   blocked: 'Location is turned off for this site. Allow it in your browser, or paste a Google Maps link.',
   notFound: "We couldn't find your exact spot. Try again, or paste a Google Maps link.",
-} as const;
-
-export const PHOTO_ERRORS = {
-  type: 'Please choose a JPG, PNG or WebP picture.',
-  unreadable: "We couldn't open that picture. Please try another one.",
 } as const;
 
 export const REASON_MAX_LENGTH = 300;

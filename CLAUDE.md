@@ -10,7 +10,7 @@ Decide each part with the user first, then create its files. Show a preview befo
 - **Light and dark mode** work like MyTripDude: always start in light, never follow the device, and change with a button inside the logged-in pages. Dark colours are under `.dark` in `theme.css` with the same names, so components need no `dark:` colours. Check every screen in both. The button is not built yet, so for now everyone sees light.
 - **Lint:** no `eslint-disable` comments. Change the code instead.
 - **Do not rely on colour alone** for success or errors. Always show words.
-- **Corners:** always `rounded-md`, which is about 6px (`--radius` in `theme.css`). Exceptions: `rounded-full` for pills and profile pictures, and larger corners for big sheets.
+- **Corners:** always `rounded-md`, which is about 6px (`--radius` in `theme.css`). Exceptions: `rounded-full` for pills and profile pictures, `rounded-xl` for the small menu (`ActionMenu`), and larger corners for big sheets.
 - **Fields and buttons:** use `TextField` (label, `*` or "(optional)", prefix, error) from `components/shared/`, and `Button` / `buttonStyle` from `components/ui/button.tsx`.
 - **No repeated code:** fields share `FieldFrame` and `fieldProps`, statuses use `StatusDot`. Small general helpers go in `lib/common.utils.ts`, never in a new file each. Before adding a file, look for a part that already does it.
 - **Placeholders** are always an example that starts with "e.g.", such as "e.g. Sri Balaji Xerox". Instructions go in `hint`, under the field. Search and choose fields say what to do instead ("Choose state").

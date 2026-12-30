@@ -63,7 +63,7 @@ export function ActionMenu({ anchor, label, header, align = 'left', actions, onC
   }
 
   return (
-    <div ref={menu} role="group" aria-label={label} className="fixed z-50 w-max max-w-62 min-w-44 rounded-md border bg-card p-1.5 text-card-foreground shadow-xl">
+    <div ref={menu} role="group" aria-label={label} className="fixed z-50 w-max max-w-62 min-w-44 rounded-xl border bg-card p-1.5 text-card-foreground shadow-xl">
       {header && <div className="mb-1.5 border-b px-3 pt-1.5 pb-3">{header}</div>}
       {asking?.confirm ? (
         <div className="w-56 p-2">
