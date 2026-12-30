@@ -1,5 +1,5 @@
-import { ShopOverviewSkeleton } from '@/components/shared/page-skeletons';
+import { ShopTabSkeleton } from '../../_components/shop-tab-skeleton';
 
 export default function ShopLoading() {
-  return <ShopOverviewSkeleton />;
+  return <ShopTabSkeleton />;
 }

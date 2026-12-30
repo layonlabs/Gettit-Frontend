@@ -7,15 +7,13 @@ import { ShopFormLayout } from '@/app/business/_components/shop-form-layout';
 import { PrintShopScene } from '@/components/shared/print-shop-scene';
 import { TextField } from '@/components/shared/text-field';
 import { Button } from '@/components/ui/button';
-import { REQUEST_FAILED_ERROR } from '@/constants/app.constants';
+import { REQUEST_FAILED_ERROR, ToastId } from '@/constants/app.constants';
 import { SHOP_PATHS } from '@/constants/paths.constants';
 import { accountApi } from '@/lib/api/account.api';
 import { ApiClientError } from '@/lib/api/fetcher';
 import type { AccountDetails, AccountDetailsErrors } from '@/types/account.types';
 import type { LoggedInUser } from '@/types/auth.types';
 import { accountDetailsSchema } from '@/validators/account.validators';
-
-const SAVE_TOAST_ID = 'about-you';
 
 export function AboutYouForm({ user }: { user: LoggedInUser }) {
   const router = useRouter();
@@ -35,7 +33,7 @@ export function AboutYouForm({ user }: { user: LoggedInUser }) {
 
   async function save() {
     if (isSaving) return;
-    toast.dismiss(SAVE_TOAST_ID);
+    toast.dismiss(ToastId.ABOUT_YOU);
     const checked = accountDetailsSchema.safeParse(details);
     if (!checked.success) {
       const messageFor = (field: keyof AccountDetails) => checked.error.issues.find(({ path }) => path[0] === field)?.message;
@@ -47,7 +45,7 @@ export function AboutYouForm({ user }: { user: LoggedInUser }) {
       await accountApi.saveDetails(checked.data);
       router.replace(SHOP_PATHS.home);
     } catch (failure) {
-      toast.error(failure instanceof ApiClientError ? failure.message : REQUEST_FAILED_ERROR, { id: SAVE_TOAST_ID });
+      toast.error(failure instanceof ApiClientError ? failure.message : REQUEST_FAILED_ERROR, { id: ToastId.ABOUT_YOU });
       setIsSaving(false);
     }
   }

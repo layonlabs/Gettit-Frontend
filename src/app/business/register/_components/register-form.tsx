@@ -7,7 +7,7 @@ import { FixNote } from '@/app/business/_components/fix-note';
 import { ShopFormLayout } from '@/app/business/_components/shop-form-layout';
 import { ShopCard } from '@/components/shared/shop-card';
 import { Button } from '@/components/ui/button';
-import { REQUEST_FAILED_ERROR } from '@/constants/app.constants';
+import { REQUEST_FAILED_ERROR, ToastId } from '@/constants/app.constants';
 import { SHOP_PATHS } from '@/constants/paths.constants';
 import { LEAVE_FORM_CODES, REGISTER_STEPS, RegisterStep } from '@/constants/shop.constants';
 import { ADDRESS_TITLE, FIX_TITLE, REGISTER_STEP_TITLES } from '@/data/shops.data';
@@ -24,7 +24,6 @@ import { LocationStep } from './location-step';
 import { ShopStep } from './shop-step';
 import { StepBar } from './step-bar';
 
-const REGISTER_TOAST_ID = 'register-shop';
 const LAST_STEP = REGISTER_STEPS.length - 1;
 const LOCATION_STEP = REGISTER_STEPS.findIndex(({ key }) => key === RegisterStep.LOCATION);
 const HOURS_STEP = REGISTER_STEPS.findIndex(({ key }) => key === RegisterStep.HOURS);
@@ -114,7 +113,7 @@ export function RegisterForm({ owner, draft, hasOtherShops, fixReason }: Registe
     if (isSaving) return;
     if (next < step) return openStep(next);
 
-    toast.dismiss(REGISTER_TOAST_ID);
+    toast.dismiss(ToastId.REGISTER);
     setIsSaving(true);
     try {
       const savedUuid = await saveSteps(next);
@@ -131,7 +130,7 @@ export function RegisterForm({ owner, draft, hasOtherShops, fixReason }: Registe
 
   function showFailure(failure: unknown) {
     const { message, code = '' } = failure instanceof ApiClientError ? failure : { message: REQUEST_FAILED_ERROR };
-    toast.error(message, { id: REGISTER_TOAST_ID });
+    toast.error(message, { id: ToastId.REGISTER });
     if (LEAVE_FORM_CODES.includes(code)) router.replace(donePath);
   }
 

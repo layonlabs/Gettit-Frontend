@@ -11,7 +11,7 @@ Like MyTripDude: a page opens at once with a skeleton in its own shape, then its
 | `components/shared/link-tabs.tsx` | Tabs kept in the URL. A click opens the tab and its skeleton at once, then the page loads that tab only |
 
 - **Only the open tab is loaded.** The first tab loads with the page, and the others when they are clicked.
-- `admin/shops/loading.tsx` and `business/shops/loading.tsx` are also shown while one shop opens, so they pick the skeleton from the address. Add each new shop tab there.
+- `admin/shops/loading.tsx` and `business/shops/loading.tsx` are also shown while one shop opens, so they pick the skeleton from the address. Shop tabs are picked in `ShopTabSkeleton`: add each new one there. `[uuid]/loading.tsx` uses it too, because Next.js shows it before the tab's own skeleton.
 - `AdminShell`, `ShopShell` and `ShopFormLayout` work without a user or a shop name while loading.
 - **Spinners** are for small waits inside a page: buttons, switches, search and "Loading more…".
 - One shop needs its own `loading.tsx` too, even when the list has one. Without it, Next.js loads the whole shop before opening it.

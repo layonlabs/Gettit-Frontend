@@ -1,4 +1,5 @@
 import { PAISE_PER_RUPEE } from '@/constants/app.constants';
+import { NON_DIGIT_PATTERN, NOT_PRICE_PATTERN, PRICE_TYPING_PATTERN } from '@/constants/patterns.constants';
 import { PRICE_WARNINGS, PriceUnit } from '@/constants/product.constants';
 import { PRICE_UNIT_TEXT } from '@/data/products.data';
 import type { PriceChange, PriceErrors, PriceField, PriceFields, PriceForm, PriceRowGroup, ShopItem, ShopProduct } from '@/types/shop-product.types';
@@ -13,6 +14,12 @@ export function toPriceForm(items: ShopItem[]): PriceForm {
       { price: showRupees(pricePaise), extra: showRupees(extraPricePaise), maxPages: maxPages === null ? '' : String(maxPages), isAvailable },
     ]),
   );
+}
+
+export function cleanPriceText(field: PriceField, typed: string, current: string): string {
+  if (field === 'maxPages') return typed.replace(NON_DIGIT_PATTERN, '');
+  const price = typed.replace(NOT_PRICE_PATTERN, '');
+  return PRICE_TYPING_PATTERN.test(price) ? price : current;
 }
 
 export const isEmptyPrice = ({ price, extra, maxPages }: PriceFields) => !`${price}${extra}${maxPages}`.trim();

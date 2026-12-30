@@ -32,3 +32,12 @@ export enum FloatingCorner {
 }
 
 export const PAISE_PER_RUPEE = 100;
+
+export enum ToastId {
+  ABOUT_YOU = 'about-you',
+  DECISION = 'decision',
+  LOGIN = 'login',
+  PRICES = 'prices',
+  PRODUCT = 'product',
+  REGISTER = 'register-shop',
+}

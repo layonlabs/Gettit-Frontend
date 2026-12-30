@@ -14,4 +14,8 @@ export const WHITESPACE_PATTERN = /\s+/g;
 
 export const PRICE_PATTERN = /^[0-9]{1,6}(\.[0-9]{1,2})?$/;
 
+export const NOT_PRICE_PATTERN = /[^0-9.]/g;
+
+export const PRICE_TYPING_PATTERN = /^[0-9]{0,6}(\.[0-9]{0,2})?$/;
+
 export const WHOLE_NUMBER_PATTERN = /^[0-9]{1,6}$/;

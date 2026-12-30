@@ -4,17 +4,16 @@ import { useState } from 'react';
 import toast from 'react-hot-toast';
 import { Button } from '@/components/ui/button';
 import { Modal, ModalBody, ModalFooter } from '@/components/ui/modal';
+import { ToastId } from '@/constants/app.constants';
 import { PriceUnit } from '@/constants/product.constants';
 import { BOOK_FIELDS } from '@/data/shop-products.data';
 import { PRICE_UNIT_TEXT } from '@/data/products.data';
 import { useLeaveGuard } from '@/hooks/use-leave-guard';
 import { shopsApi } from '@/lib/api/shops.api';
 import { failureMessage, showCount } from '@/lib/common.utils';
-import { checkPrices, findUnusualPrices, groupItems, isEmptyPrice, isSamePrice, toPriceForm } from '@/lib/shop-prices.utils';
+import { checkPrices, cleanPriceText, findUnusualPrices, groupItems, isEmptyPrice, isSamePrice, toPriceForm } from '@/lib/shop-prices.utils';
 import type { PriceChange, PriceErrors, PriceField, PriceRowGroup, ShopProduct } from '@/types/shop-product.types';
 import { PriceRow } from './price-row';
-
-const PRICES_TOAST_ID = 'prices';
 
 interface PriceEditorProps {
   shopUuid: string;
@@ -51,9 +50,9 @@ export function PriceEditor({ shopUuid, firstProduct, canEdit }: PriceEditorProp
       const next = await shopsApi.savePrices(shopUuid, uuid, changes);
       setProduct(next);
       setForm(toPriceForm(next.items));
-      toast.success(`${name} prices saved.`, { id: PRICES_TOAST_ID });
+      toast.success(`${name} prices saved.`, { id: ToastId.PRICES });
     } catch (failure) {
-      toast.error(failureMessage(failure), { id: PRICES_TOAST_ID });
+      toast.error(failureMessage(failure), { id: ToastId.PRICES });
     } finally {
       setIsSaving(false);
       setIsAsking(false);
@@ -104,7 +103,7 @@ export function PriceEditor({ shopUuid, firstProduct, canEdit }: PriceEditorProp
                         id: `${item.uuid}-${field}`,
                         value: form[item.uuid][field],
                         error: errors[item.uuid]?.[field],
-                        onChange: (value: string) => change(item.uuid, field, value, isOn || priced.length === 0),
+                        onChange: (value: string) => change(item.uuid, field, cleanPriceText(field, value, form[item.uuid][field]), isOn || priced.length === 0),
                       })),
                     )}
                   />

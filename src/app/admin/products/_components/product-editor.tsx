@@ -4,6 +4,7 @@ import { useState } from 'react';
 import toast from 'react-hot-toast';
 import { SwitchRow } from '@/components/shared/switch-row';
 import { Modal } from '@/components/ui/modal';
+import { ToastId } from '@/constants/app.constants';
 import { PRODUCT_LIMITS } from '@/constants/product.constants';
 import { OPTION_TEXT, OTHER_CHOICE_EXAMPLE } from '@/data/admin-products.data';
 import { adminApi } from '@/lib/api/admin.api';
@@ -13,8 +14,6 @@ import { choiceNameSchema } from '@/validators/admin-product.validators';
 import { AddForm } from './add-form';
 import { ListCard } from './list-card';
 import { TurnOffQuestion } from './turn-off-question';
-
-const PRODUCT_TOAST_ID = 'product';
 
 const readOption = (option: string) => ({ add: `Add to ${option}`, example: OTHER_CHOICE_EXAMPLE, hint: undefined, ...OPTION_TEXT[option] });
 
@@ -34,9 +33,9 @@ export function ProductEditor({ firstProduct }: { firstProduct: AdminProduct }) 
     setSwitching(choice);
     try {
       setProduct(await adminApi.switchChoice(uuid, choice));
-      toast.success(`${choice.name} is ${choice.isActive ? 'on' : 'off'} for all shops.`, { id: PRODUCT_TOAST_ID });
+      toast.success(`${choice.name} is ${choice.isActive ? 'on' : 'off'} for all shops.`, { id: ToastId.PRODUCT });
     } catch (failure) {
-      toast.error(failureMessage(failure), { id: PRODUCT_TOAST_ID });
+      toast.error(failureMessage(failure), { id: ToastId.PRODUCT });
     } finally {
       setSwitching(null);
       setOpen(null);
@@ -59,7 +58,7 @@ export function ProductEditor({ firstProduct }: { firstProduct: AdminProduct }) 
   function showAdded(changed: AdminProduct, added: string) {
     setProduct(changed);
     setOpen(null);
-    toast.success(`${added} added.`, { id: PRODUCT_TOAST_ID });
+    toast.success(`${added} added.`, { id: ToastId.PRODUCT });
   }
 
   return (

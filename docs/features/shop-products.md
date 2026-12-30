@@ -8,6 +8,7 @@
 - The Save bar appears after a change, with how many changes there are. Only changed items are sent.
 - **Prices that look like a typing mistake** (`PRICE_WARNINGS`, such as more than ₹50 a page) ask "Are these prices right?" and can still be saved.
 - Leaving with changes that are not saved asks first (`useLeaveGuard`), for links, closing and refreshing. The browser's Back button does not ask.
+- The boxes take only numbers: letters are never shown, and a pasted ₹1,200 becomes 1200.
 - Mistakes show under the box. Only the owner can change prices. Staff see them, locked.
 - `lib/shop-prices.utils.ts` turns the items into cards and rows from the option names, so a new product needs no new page.
 - The Overview says "Add your prices" until the shop offers one item, then "Done".
