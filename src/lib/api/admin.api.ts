@@ -1,8 +1,13 @@
 import type { AdminShopFilters, AdminShopListPart, ShopDecision } from '@/types/admin-shop.types';
-import type { AdminProduct, ChoiceSwitch, NewChoice } from '@/types/product.types';
+import type { ListPage } from '@/types/list.types';
+import type { AdminProduct, ChoiceSwitch, NewChoice, ProductName, ProductNames } from '@/types/product.types';
 import { api } from './fetcher';
 
 export const adminApi = {
+  productsAfter: async (after: string): Promise<ListPage<ProductName>> => {
+    const { products, hasMore } = await api.get<ProductNames>(`/admin/products?${new URLSearchParams({ after })}`);
+    return { items: products, hasMore };
+  },
   shopsAfter: ({ status, search }: AdminShopFilters, after: string) => api.get<AdminShopListPart>(`/admin/shops?${new URLSearchParams({ status, search, after })}`),
   decideShop: (uuid: string, decision: ShopDecision) => api.post<void>(`/admin/shops/${uuid}/decision`, decision),
   shopsOffering: (uuid: string, { option, name }: NewChoice) => api.get<{ shopCount: number }>(`/admin/products/${uuid}/choices/shops?${new URLSearchParams({ option, name })}`),

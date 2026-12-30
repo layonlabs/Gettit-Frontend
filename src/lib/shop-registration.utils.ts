@@ -4,6 +4,8 @@ import { toMobileDigits } from '@/lib/phone.utils';
 import type { ShopDetailsBody, ShopDraft, ShopHours, ShopLocationBody, ShopRegistration, ShopRegistrationErrors } from '@/types/shop.types';
 import { REGISTER_STEP_SCHEMAS } from '@/validators/shop.validators';
 
+export const USUAL_TIMES = { opensAt: '09:00', closesAt: '21:00' };
+
 export const EMPTY_REGISTRATION: ShopRegistration = {
   shopName: '',
   phone: '',
@@ -14,8 +16,7 @@ export const EMPTY_REGISTRATION: ShopRegistration = {
   area: '',
   city: '',
   state: '',
-  opensAt: '09:00',
-  closesAt: '21:00',
+  ...USUAL_TIMES,
   closedDays: [],
   hasAgreed: false,
 };

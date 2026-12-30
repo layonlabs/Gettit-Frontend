@@ -4,13 +4,19 @@ import { ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { buildBreadcrumbs } from '@/lib/breadcrumbs.utils';
+import type { ShopInMenu } from '@/types/shop.types';
 
-export function Breadcrumbs({ shopName }: { shopName?: string }) {
-  const crumbs = buildBreadcrumbs(usePathname(), shopName);
+interface BreadcrumbsProps {
+  shop?: Partial<Pick<ShopInMenu, 'uuid' | 'name'>>;
+  className?: string;
+}
+
+export function Breadcrumbs({ shop, className = 'px-8' }: BreadcrumbsProps) {
+  const crumbs = buildBreadcrumbs(usePathname(), shop);
 
   return (
-    <nav aria-label="Breadcrumb" className="sticky top-0 z-10 hidden h-16 items-center border-b bg-card px-8 text-card-foreground lg:flex">
-      <ol className="flex min-w-0 items-center gap-2 text-[15px]">
+    <nav aria-label="Breadcrumb" className="sticky top-0 z-10 hidden h-16 items-center border-b bg-card text-card-foreground lg:flex">
+      <ol className={`flex min-w-0 items-center gap-2 text-[15px] ${className}`}>
         {crumbs.map(({ label, href, icon: Icon = ChevronRight }, index) => {
           return (
             <li key={href} className="flex min-w-0 items-center gap-2">

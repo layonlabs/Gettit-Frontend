@@ -234,7 +234,7 @@ export function ShopDetailsSkeleton() {
 export function ShopPricesSkeleton() {
   return (
     <Loading>
-      <Skeleton className="my-3 h-5 w-24" />
+      <Skeleton className="my-3 h-5 w-24 lg:hidden" />
       <div className="mb-6 flex items-center gap-4">
         <Skeleton className="h-20 w-23 shrink-0" />
         <div className="grid flex-1 gap-2.5">

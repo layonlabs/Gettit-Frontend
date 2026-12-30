@@ -15,14 +15,14 @@ export const metadata: Metadata = buildPrivateMetadata('Products');
 
 export default async function AdminProductsPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const user = await requireRole(UserRole.ADMIN);
-  const { products, product } = await loadOpenProduct((await searchParams).product, loadProductNames, loadProduct);
+  const { products, hasMore, product } = await loadOpenProduct((await searchParams).product, loadProductNames, loadProduct);
 
   return (
     <AdminShell user={user}>
       <h1 className="text-2xl font-semibold tracking-tight">Products</h1>
       <p className="text-muted-foreground">Choose what shops can sell. Each shop sets its own prices.</p>
       {product ? (
-        <ProductTabs path={ADMIN_PATHS.products} products={products} openUuid={product.uuid} skeleton={<ProductSkeleton />}>
+        <ProductTabs path={ADMIN_PATHS.products} firstPage={{ items: products, hasMore }} open={product} skeleton={<ProductSkeleton />}>
           <ProductEditor key={product.uuid} firstProduct={product} />
         </ProductTabs>
       ) : (

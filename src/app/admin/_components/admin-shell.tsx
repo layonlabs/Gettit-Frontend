@@ -23,7 +23,7 @@ export function AdminShell({ user, shop, children }: AdminShellProps) {
         <PageTabs label="Admin" place="side" tabs={ADMIN_PAGES} />
       </SideMenu>
       <div className="min-w-0">
-        <Breadcrumbs shopName={shop?.name} />
+        <Breadcrumbs shop={shop} />
         <main className={`p-4 lg:p-8 ${shop ? '' : 'max-lg:pb-24'}`}>{children}</main>
       </div>
       {!shop && <PageTabs label="Admin" place="bottom" tabs={ADMIN_PAGES} />}

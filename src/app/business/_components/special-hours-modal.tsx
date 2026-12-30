@@ -1,15 +1,15 @@
 import Link from 'next/link';
 import { useState } from 'react';
-import { CheckField } from '@/components/shared/check-field';
 import { SelectField } from '@/components/shared/select-field';
 import { Button } from '@/components/ui/button';
 import { Modal, ModalBody, ModalFooter } from '@/components/ui/modal';
 import { SHOP_PATHS } from '@/constants/paths.constants';
 import { useSaveTiming } from '@/hooks/use-save-timing';
 import { shopsApi } from '@/lib/api/shops.api';
+import { countOpenHours, isAllDay } from '@/lib/shop-hours.utils';
 import { getDayTimes, listOtherDays } from '@/lib/shop-opening.utils';
 import { showShortDate } from '@/lib/time.utils';
-import type { ShopHours, ShopOpening } from '@/types/shop.types';
+import type { ShopHours, ShopOpening, ShopTimes } from '@/types/shop.types';
 import { TimeFields } from './time-fields';
 
 interface SpecialHoursModalProps {
@@ -59,27 +59,34 @@ export function SpecialHoursModal({ isOpen, onClose, onSaved, ...props }: Specia
 
 interface SpecialHoursFormProps extends Omit<SpecialHoursModalProps, 'isOpen' | 'onSaved'> {
   saving: string | null;
-  onSave: (times: Pick<ShopHours, 'opensAt' | 'closesAt'> | null) => void;
+  onSave: (times: ShopTimes | null) => void;
   onRemove: () => void;
 }
 
 function SpecialHoursForm({ shopUuid, hours, opening, day, saving, onChooseDay, onClose, onSave, onRemove }: SpecialHoursFormProps) {
   const saved = getDayTimes(day, hours, opening.specialDays);
+  const normal = getDayTimes(day, hours, []);
   const [isClosed, setIsClosed] = useState(saved.isClosed);
   const [times, setTimes] = useState(saved.times);
   const isBusy = !!saving;
+
+  function submit() {
+    if (!isClosed && !isAllDay(times) && !countOpenHours(times.opensAt, times.closesAt)) return;
+    const isSameTimes = times.opensAt === normal.times.opensAt && times.closesAt === normal.times.closesAt;
+    const isNormal = isClosed === normal.isClosed && (isClosed || isSameTimes);
+    if (!isNormal) return onSave(isClosed ? null : times);
+    if (saved.isSpecial) onRemove();
+    else onClose();
+  }
 
   return (
     <>
       <ModalBody>
         <div className="grid gap-4">
           {onChooseDay && <SelectField id="day" label="Day" value={day} disabled={isBusy} options={listOtherDays(opening)} onChange={onChooseDay} />}
-          <CheckField id="isClosed" isChecked={isClosed} onChange={setIsClosed}>
-            Closed all day
-          </CheckField>
-          {!isClosed && <TimeFields times={times} onChange={setTimes} />}
+          <TimeFields times={times} normalTimes={normal.times} isClosed={isClosed} onChange={setTimes} onCloseDay={setIsClosed} />
           {saved.isSpecial && (
-            <Button variant="link" className="-ml-2 justify-self-start" isBusy={saving === 'normal'} busyText="Saving…" disabled={isBusy} onClick={onRemove}>
+            <Button variant="link" isBusy={saving === 'normal'} busyText="Saving…" disabled={isBusy} onClick={onRemove} className="-mx-2 -mt-3 justify-self-start">
               Go back to normal timing
             </Button>
           )}
@@ -97,7 +104,7 @@ function SpecialHoursForm({ shopUuid, hours, opening, day, saving, onChooseDay, 
         </div>
       </ModalBody>
       <ModalFooter isBusy={isBusy} onCancel={onClose}>
-        <Button isBusy={saving === 'day'} busyText="Saving…" disabled={isBusy} onClick={() => onSave(isClosed ? null : times)}>
+        <Button isBusy={isBusy} busyText="Saving…" onClick={submit}>
           Save
         </Button>
       </ModalFooter>

@@ -68,7 +68,6 @@ export const SHOP_SETUP: { title: string; states: Record<ShopStatus, { state: Se
   },
 ];
 
-
 export const SHOP_LIST_TAB = { label: 'Your shops', icon: Store, href: SHOP_PATHS.shops };
 
 export const SHOP_TABS = [

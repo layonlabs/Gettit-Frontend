@@ -17,4 +17,4 @@ Every list uses infinite scroll. There are no page numbers and no Next button.
 
 Search, filters and sorting are always done by the backend. The URL keeps them, so a refresh, the back button and a shared link show the same list. How the backend sends the parts is in the backend's `docs/features/lists.md`.
 
-Used by: `/admin/shops` and `/business/shops`.
+Used by: `/admin/shops`, `/business/shops`, the shop switcher, a shop's products, and the product tabs in admin. The tabs load more while they are scrolled sideways, and a product opened from a link shows as the first tab until its part is loaded.

@@ -1,3 +1,4 @@
+import { Breadcrumbs } from '@/components/shared/breadcrumbs';
 import { PhoneBar } from '@/components/shared/phone-bar';
 import { SideMenu } from '@/components/shared/side-menu';
 import { UserRole } from '@/constants/auth.constants';
@@ -20,7 +21,10 @@ export function ShopShell({ user, shop, children }: ShopShellProps) {
       <SideMenu user={user} home={SHOP_PATHS.shops} homeLabel="Gettit for shops" top={shop && <ShopSwitcher shop={shop} />}>
         <ShopTabs uuid={shop?.uuid} place="side" />
       </SideMenu>
-      <main data-waiting={shop?.opening === null || undefined} className={`mx-auto w-full max-w-7xl min-w-0 p-4 lg:px-10 lg:py-9 xl:px-13 ${shop ? 'max-lg:pb-24' : ''}`}>{children}</main>
+      <div className="min-w-0">
+        <Breadcrumbs shop={shop} className="mx-auto w-full max-w-7xl px-10 xl:px-13" />
+        <main data-waiting={shop?.opening === null || undefined} className={`mx-auto w-full max-w-7xl min-w-0 p-4 lg:px-10 lg:py-8 xl:px-13 ${shop ? 'max-lg:pb-24' : ''}`}>{children}</main>
+      </div>
       {shop && <ShopTabs uuid={shop.uuid} place="bottom" />}
     </div>
   );

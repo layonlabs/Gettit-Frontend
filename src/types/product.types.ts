@@ -16,6 +16,11 @@ export interface AdminProduct {
 
 export type ProductName = Pick<AdminProduct, 'uuid' | 'name'>;
 
+export interface ProductNames {
+  products: ProductName[];
+  hasMore: boolean;
+}
+
 export interface NewChoice {
   option: string;
   name: string;

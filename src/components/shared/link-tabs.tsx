@@ -2,19 +2,27 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { startTransition, useOptimistic } from 'react';
+import { startTransition, useEffect, useOptimistic, useRef } from 'react';
 
 interface LinkTabsProps {
   label: string;
   tabs: { label: string; href: string; icon?: React.ReactNode; count?: number }[];
   current: string;
+  end?: React.ReactNode;
   skeleton: React.ReactNode;
   children: React.ReactNode;
 }
 
-export function LinkTabs({ label: navLabel, tabs, current, skeleton, children }: LinkTabsProps) {
+export function LinkTabs({ label: navLabel, tabs, current, end, skeleton, children }: LinkTabsProps) {
   const router = useRouter();
   const [open, setOpen] = useOptimistic(current);
+
+  const nav = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const tab = nav.current?.querySelector<HTMLElement>('[aria-current=page]');
+    if (nav.current && tab) nav.current.scrollLeft = tab.offsetLeft - (nav.current.clientWidth - tab.offsetWidth) / 2;
+  }, []);
 
   function openTab(event: React.MouseEvent, href: string) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -28,7 +36,7 @@ export function LinkTabs({ label: navLabel, tabs, current, skeleton, children }:
 
   return (
     <>
-      <nav aria-label={navLabel} className="mt-5 flex overflow-x-auto border-b border-input/40 sm:gap-1">
+      <nav ref={nav} aria-label={navLabel} className="relative mt-5 flex overflow-x-auto border-b border-input/40 sm:gap-1">
         {tabs.map(({ label, href, icon, count }) => (
           <Link
             key={href}
@@ -44,6 +52,7 @@ export function LinkTabs({ label: navLabel, tabs, current, skeleton, children }:
             )}
           </Link>
         ))}
+        {end}
       </nav>
       <div className="mt-5">{open === current ? children : skeleton}</div>
     </>

@@ -29,7 +29,7 @@ export default async function ShopProductPage({ params }: ShopProductPageProps) 
     <>
       <Link
         href={`${SHOP_PATHS.shops}/${uuid}/products`}
-        className="-ml-1.5 inline-flex min-h-11 items-center gap-1 rounded-md pr-2 font-semibold hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring"
+        className="-ml-1.5 inline-flex lg:hidden min-h-11 items-center gap-1 rounded-md pr-2 font-semibold hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring"
       >
         <ChevronLeft aria-hidden="true" className="size-5" />
         Products

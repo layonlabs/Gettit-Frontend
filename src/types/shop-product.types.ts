@@ -21,6 +21,11 @@ export interface ProductCard extends ProductName {
   onCount: number;
 }
 
+export interface ProductCards {
+  products: ProductCard[];
+  hasMore: boolean;
+}
+
 export interface ShopProduct extends ProductName {
   priceUnit: PriceUnit;
   isAvailable: boolean;

@@ -6,13 +6,14 @@ interface LoadMoreProps {
   hasFailed: boolean;
   sentinel: (element: Element | null) => void;
   onRetry: () => void;
+  className?: string;
 }
 
-export function LoadMore({ hasMore, hasFailed, sentinel, onRetry }: LoadMoreProps) {
+export function LoadMore({ hasMore, hasFailed, sentinel, onRetry, className = 'min-h-16 flex-wrap pt-3' }: LoadMoreProps) {
   if (!hasMore) return null;
 
   return (
-    <div ref={sentinel} role="status" className="flex min-h-16 flex-wrap items-center justify-center gap-x-2 pt-3 text-muted-foreground">
+    <div ref={sentinel} role="status" className={`flex items-center justify-center gap-x-2 text-muted-foreground ${className}`}>
       {hasFailed ? (
         <>
           We couldn&apos;t load more.

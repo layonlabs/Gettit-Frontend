@@ -7,7 +7,7 @@ What a shop owner sees after login.
 - Shop pages all use `ShopShell`: one light menu (`SideMenu`, shared with admin) and a white page.
 - The menu has the logo, the shop (`ShopSwitcher`: letter, name, Open or Closed), the tabs, and the account at the bottom.
 - Clicking the shop opens a dropdown of your shops (`ShopOptions`). Choosing one keeps you on the same tab. It loads when first opened, and "See all shops" goes to the list.
-- There are no breadcrumbs here. Only admin pages have them.
+- On computers there are breadcrumbs (`Breadcrumbs`, shared with admin): Your shops › the shop › the tab, and Prices for one product. Phones have the top bar instead.
 - On phones there is a top bar with "‹ Shops" and the shop's name, and the tabs are at the bottom.
 
 ## Shop box
@@ -17,7 +17,7 @@ What a shop owner sees after login.
 - **The big words are worked out from the timing:** "Open now, until 9 PM" or "Closed now, opens tomorrow at 9 AM". Nobody presses them.
 - **Accept orders** is the one switch, like the switch on a phone alarm. Never call it "open" or "close": the timing decides that. It stays off until the owner turns it on.
 - Under it is only "Today", with its timing and a Change button. The weekly timing is not in the box, because on most days it says the same thing.
-- "Change" opens `SpecialHoursModal` for today only: other hours, or closed. It has no day to choose, only a link to Details for the rest.
+- "Change" opens `SpecialHoursModal` for today only: the two times, and under them "Open 24 hours" and "Closed all day" (`TimeFields`). Ticking one unticks the other and locks the times, which stay visible. Saving the normal timing again removes the change. It has no day to choose, only a link to Details for the rest.
 - **Details has the other timings** (`ShopTiming`): "Change normal timing" for every week (`HoursModal`, with the form's `HoursFields`), and "Change another day" for a festival, up to 30 days ahead. That is the same `SpecialHoursModal` with a day to choose. Days already changed are listed there.
 - All of them save with `useSaveTiming`: the spinner, the message and the refresh.
 - Never write "special hours" on the screen. Owners see "Today" and "normal timing".
