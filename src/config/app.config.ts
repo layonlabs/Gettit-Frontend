@@ -9,5 +9,9 @@ export const appConfig = {
       maxMb: 10, 
       maxCount: 5 
     },
+    profilePhoto: {
+      savedSide: 512,
+      placeSide: 256,
+    },
   },
 };

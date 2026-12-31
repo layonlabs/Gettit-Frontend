@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import toast from 'react-hot-toast';
+import { LeaveModal } from '@/components/shared/leave-modal';
 import { Button } from '@/components/ui/button';
 import { Modal, ModalBody, ModalFooter } from '@/components/ui/modal';
 import { ToastId } from '@/constants/app.constants';
@@ -160,14 +161,7 @@ export function PriceEditor({ shopUuid, firstProduct, canEdit }: PriceEditorProp
         </ModalFooter>
       </Modal>
 
-      <Modal isOpen={guard.isAsking} onClose={guard.stay} title="Leave without saving?" subtitle={name}>
-        <ModalBody>
-          <p>The prices you just typed will be lost.</p>
-        </ModalBody>
-        <ModalFooter cancelText="Leave" onCancel={guard.leave}>
-          <Button onClick={guard.stay}>Stay here</Button>
-        </ModalFooter>
-      </Modal>
+      <LeaveModal guard={guard} subtitle={name} text="The prices you just typed will be lost." />
     </form>
   );
 }

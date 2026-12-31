@@ -26,6 +26,9 @@
   --overlay: #0b1020a6;
   --banner: #1f2a4d;
 
+  --avatar: #f0a202;
+  --avatar-foreground: #1f2a4d;
+
   --border: #dcdfe8;
   --input: #8b93a7;
   --ring: #1f2a4d;
@@ -79,6 +82,9 @@
 
   --overlay: #04070fbf;
   --banner: #27304d;
+
+  --avatar: #f0a202;
+  --avatar-foreground: #1f2a4d;
 
   --border: #303a57;
   --input: #7d87a6;

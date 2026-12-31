@@ -179,6 +179,31 @@ export function MyShopsSkeleton() {
   );
 }
 
+export function SettingsSkeleton() {
+  return (
+    <Loading>
+      <Skeleton className="mb-5 h-8 w-44" />
+      <div className={`max-w-3xl ${OUTLINED}`}>
+        <div className="flex items-center gap-4 p-4 sm:gap-5 sm:p-6">
+          <Skeleton className="size-20 shrink-0 rounded-full! sm:size-24" />
+          <div className="grid gap-2">
+            <Skeleton className="h-6 w-36" />
+            <Skeleton className="h-4 w-24" />
+          </div>
+        </div>
+        <div className="grid gap-5 border-t p-4 sm:grid-cols-2 sm:gap-x-6 sm:p-6">
+          {times(3).map((field) => (
+            <div key={field} className="grid gap-2">
+              <Skeleton className="h-4 w-24" />
+              <Skeleton className="h-12" />
+            </div>
+          ))}
+        </div>
+      </div>
+    </Loading>
+  );
+}
+
 function NavyBoxSkeleton({ className = '' }: { className?: string }) {
   return <Skeleton className={`h-100 sm:h-72 ${className}`} />;
 }

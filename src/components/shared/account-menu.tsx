@@ -1,6 +1,6 @@
 'use client';
 
-import { ChevronsUpDown, CircleUserRound, House, LogOut, Store, UserRound } from 'lucide-react';
+import { ChevronsUpDown, CircleUserRound, House, LogOut, Settings, Store, UserRound } from 'lucide-react';
 import { usePathname, useRouter } from 'next/navigation';
 import { useCallback, useState } from 'react';
 import toast from 'react-hot-toast';
@@ -13,12 +13,12 @@ import { showMobile } from '@/lib/phone.utils';
 import type { LoggedInUser } from '@/types/auth.types';
 import type { MenuAction } from '@/types/ui.types';
 import { ActionMenu } from './action-menu';
+import { Avatar } from './avatar';
 import { Skeleton } from './skeleton';
 
 interface AccountMenuProps {
   user: LoggedInUser;
   hasShop?: boolean;
-  align?: 'left' | 'right';
   isWide?: boolean;
 }
 
@@ -26,7 +26,7 @@ export function AccountMenu({ user, ...props }: Omit<AccountMenuProps, 'user'> &
   return user ? <UserMenu user={user} {...props} /> : <Skeleton className={props.isWide ? 'h-12' : 'm-2 size-7 rounded-full!'} />;
 }
 
-function UserMenu({ user, hasShop = true, align = 'right', isWide = false }: AccountMenuProps) {
+function UserMenu({ user, hasShop = true, isWide = false }: AccountMenuProps) {
   const router = useRouter();
   const pathname = usePathname();
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
@@ -39,7 +39,12 @@ function UserMenu({ user, hasShop = true, align = 'right', isWide = false }: Acc
       { label: 'Home', icon: House, path: CUSTOMER_PATHS.home },
       { label: 'Your account', icon: UserRound, path: CUSTOMER_PATHS.account },
     ],
-    [UserRole.SHOP]: hasShop ? [{ label: 'Your shops', icon: Store, path: SHOP_PATHS.shops }] : [],
+    [UserRole.SHOP]: hasShop
+      ? [
+          { label: 'Your shops', icon: Store, path: SHOP_PATHS.shops },
+          { label: 'Settings', icon: Settings, path: SHOP_PATHS.settings },
+        ]
+      : [],
     [UserRole.ADMIN]: [],
   }[user.role];
   const actions: MenuAction[] = [
@@ -68,9 +73,9 @@ function UserMenu({ user, hasShop = true, align = 'right', isWide = false }: Acc
         aria-expanded={!!anchor}
         onClick={(event) => setAnchor(anchor ? null : event.currentTarget)}
         aria-label={isBusy ? 'Logging out…' : 'Account menu'}
-        className={`cursor-pointer focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-60 ${isWide ? 'flex min-h-12 w-full items-center gap-2.5 rounded-md px-2.5 text-left hover:bg-card' : 'grid size-11 place-items-center rounded-full hover:bg-muted aria-expanded:bg-muted'}`}
+        className={`cursor-pointer focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-60 ${isWide ? 'flex min-h-12 w-full items-center gap-2.5 rounded-md px-2.5 text-left hover:bg-card aria-expanded:bg-card' : 'grid size-11 place-items-center rounded-full hover:bg-muted aria-expanded:bg-muted'}`}
       >
-        <CircleUserRound aria-hidden="true" className="size-6.5 shrink-0" />
+        {user.name ? <Avatar name={user.name} photoUrl={user.photoUrl} /> : <CircleUserRound aria-hidden="true" className="size-6.5 shrink-0" />}
         {isWide && (
           <>
             <span className="min-w-0 flex-1 truncate text-[15px] font-semibold">{user.name || contact}</span>
@@ -83,7 +88,7 @@ function UserMenu({ user, hasShop = true, align = 'right', isWide = false }: Acc
           anchor={anchor}
           label="Account menu"
           onClose={closeMenu}
-          align={align}
+          align={isWide ? 'beside' : 'right'}
           header={
             <>
               <p className="font-semibold wrap-anywhere tabular-nums">{user.name || contact}</p>

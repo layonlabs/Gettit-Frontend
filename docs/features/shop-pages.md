@@ -5,10 +5,11 @@ What a shop owner sees after login.
 ## Layout
 
 - Shop pages all use `ShopShell`: one light menu (`SideMenu`, shared with admin) and a white page.
-- The menu has the logo, the shop (`ShopSwitcher`: letter, name, Open or Closed), the tabs, and the account at the bottom.
+- The menu has the logo, the shop (`ShopSwitcher`: letter, name, Open or Closed), the tabs, and the account at the bottom. Its menu opens to the right of it, going up.
 - Clicking the shop opens a dropdown of your shops (`ShopOptions`). Choosing one keeps you on the same tab. It loads when first opened, and "See all shops" goes to the list.
 - The breadcrumbs and the page use the full width and start beside the menu, the same as admin.
 - On computers there are breadcrumbs (`Breadcrumbs`, shared with admin) on every page: Your shops › the shop › the tab, and Prices for one product. Phones have the top bar instead.
+- Outside a shop the menu has two tabs, `ACCOUNT_TABS`: Your shops and Settings. Inside a shop it has the shop's tabs, and Settings opens from the account menu. See `settings.md`.
 - On phones there is a top bar with "‹ Shops" and the shop's name, and the tabs are at the bottom.
 
 ## Shop box
@@ -66,8 +67,8 @@ The page shows the shop the way customers see it, with a pencil where something 
 - The name and email belong to the person, so they are never in the shop form.
 - `/business/about-you` asks once after the first shop login.
 - Shop pages start with `await requireShopOwner()`, which sends people there until both are saved.
-- Changing them later goes in Settings, not built yet.
+- Changing them later is in Settings (`settings.md`).
 
 ## Not built yet
 
-Payments and Orders tabs, staff, and Settings.
+Payments and Orders tabs, and staff.

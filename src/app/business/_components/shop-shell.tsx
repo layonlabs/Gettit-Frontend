@@ -23,9 +23,9 @@ export function ShopShell({ user, shop, children }: ShopShellProps) {
       </SideMenu>
       <div className="min-w-0">
         <Breadcrumbs shop={shop} />
-        <main data-waiting={shop?.opening === null || undefined} className={`min-w-0 p-4 lg:p-8 ${shop ? 'max-lg:pb-24' : ''}`}>{children}</main>
+        <main data-waiting={shop?.opening === null || undefined} className="min-w-0 p-4 max-lg:pb-24 lg:p-8">{children}</main>
       </div>
-      {shop && <ShopTabs uuid={shop.uuid} place="bottom" />}
+      <ShopTabs uuid={shop?.uuid} place="bottom" />
     </div>
   );
 }

@@ -10,7 +10,7 @@ interface ActionMenuProps {
   anchor: HTMLElement;
   label: string;
   header?: React.ReactNode;
-  align?: 'left' | 'right';
+  align?: 'left' | 'right' | 'beside';
   actions: MenuAction[];
   onClose: () => void;
 }
@@ -27,9 +27,10 @@ export function ActionMenu({ anchor, label, header, align = 'left', actions, onC
     if (!box) return;
     const spot = anchor.getBoundingClientRect();
     const below = spot.bottom + GAP;
-    const top = below + box.offsetHeight > window.innerHeight - EDGE ? spot.top - GAP - box.offsetHeight : below;
+    const above = spot.top - GAP - box.offsetHeight;
+    const top = align === 'beside' ? spot.bottom - box.offsetHeight : below + box.offsetHeight > window.innerHeight - EDGE ? above : below;
     box.style.top = `${Math.max(EDGE, top)}px`;
-    const left = align === 'right' ? spot.right - box.offsetWidth : spot.left;
+    const left = { left: spot.left, right: spot.right - box.offsetWidth, beside: spot.right + GAP }[align];
     box.style.left = `${Math.max(EDGE, Math.min(left, window.innerWidth - box.offsetWidth - EDGE))}px`;
     box.querySelector('button')?.focus({ preventScroll: true });
   }, [anchor, align, asking]);

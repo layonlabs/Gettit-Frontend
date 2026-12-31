@@ -37,6 +37,7 @@ export interface LoggedInUser {
   name: string | null;
   phone: string | null;
   email: string | null;
+  photoUrl: string | null;
   role: UserRole;
 }
 

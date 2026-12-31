@@ -1,4 +1,4 @@
-import { LayoutDashboard, Store, Tags } from 'lucide-react';
+import { LayoutDashboard, Settings, Store, Tags } from 'lucide-react';
 import { SHOP_PATHS } from '@/constants/paths.constants';
 import { RegisterStep, SetupState, ShopStatus } from '@/constants/shop.constants';
 
@@ -69,6 +69,8 @@ export const SHOP_SETUP: { title: string; states: Record<ShopStatus, { state: Se
 ];
 
 export const SHOP_LIST_TAB = { label: 'Your shops', icon: Store, href: SHOP_PATHS.shops };
+
+export const ACCOUNT_TABS = [SHOP_LIST_TAB, { label: 'Settings', icon: Settings, href: SHOP_PATHS.settings }];
 
 export const SHOP_TABS = [
   { label: 'Overview', icon: LayoutDashboard, path: '' },

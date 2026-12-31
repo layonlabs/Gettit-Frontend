@@ -1,6 +1,6 @@
 import { ADMIN_PATHS, SHOP_PATHS } from '@/constants/paths.constants';
 import { ADMIN_PAGES } from '@/data/admin.data';
-import { SHOP_LIST_TAB, SHOP_TABS } from '@/data/shops.data';
+import { ACCOUNT_TABS, SHOP_LIST_TAB, SHOP_TABS } from '@/data/shops.data';
 import type { ShopInMenu } from '@/types/shop.types';
 import type { Breadcrumb } from '@/types/ui.types';
 
@@ -10,7 +10,7 @@ function buildAdminBreadcrumbs(pathname: string, shopName?: string): Breadcrumb[
 }
 
 function buildShopBreadcrumbs(pathname: string, shop?: Partial<Pick<ShopInMenu, 'uuid' | 'name'>>): Breadcrumb[] {
-  if (!shop?.name) return [SHOP_LIST_TAB];
+  if (!shop?.name) return [ACCOUNT_TABS.find(({ href }) => href === pathname) ?? SHOP_LIST_TAB];
   const home = `${SHOP_PATHS.shops}/${shop.uuid}`;
   const tab = SHOP_TABS.find(({ path }) => path && pathname.startsWith(home + path));
   const tabHref = home + (tab?.path ?? '');

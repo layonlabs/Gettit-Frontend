@@ -1,6 +1,6 @@
 'use client';
 
-import { Camera, ImagePlus, Pencil, Plus, Star, Trash2 } from 'lucide-react';
+import { Pencil, Plus, Star, Trash2 } from 'lucide-react';
 import Image from 'next/image';
 import { useCallback, useRef, useState } from 'react';
 import { ActionMenu } from '@/components/shared/action-menu';
@@ -12,7 +12,7 @@ import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import { appConfig } from '@/config/app.config';
 import { ToastId } from '@/constants/app.constants';
-import { IMAGE_TYPES } from '@/constants/files.constants';
+import { usePhotoPicker } from '@/hooks/use-photo-picker';
 import { useSave } from '@/hooks/use-save';
 import { shopsApi } from '@/lib/api/shops.api';
 import { checkImage } from '@/lib/files.utils';
@@ -37,9 +37,8 @@ interface ShopPhotosProps {
 
 export function ShopPhotos({ shop, photos, canEdit }: ShopPhotosProps) {
   const shopUuid = shop.uuid;
-  const gallery = useRef<HTMLInputElement>(null);
-  const camera = useRef<HTMLInputElement>(null);
   const changing = useRef<string | null>(null);
+  const picker = usePhotoPicker({ facing: 'environment', onPick: (files) => void savePicked(files) });
   const { saving, isRefreshing, save } = useSave(ToastId.PHOTOS);
   const [menu, setMenu] = useState<{ anchor: HTMLElement; uuid?: string; actions: MenuAction[] } | null>(null);
   const [openAt, setOpenAt] = useState<number | null>(null);
@@ -50,24 +49,11 @@ export function ShopPhotos({ shop, photos, canEdit }: ShopPhotosProps) {
   const canAdd = canEdit && room > 0;
   const tileCount = photos.length + (canAdd ? 1 : 0);
 
-  function openPicker(input: HTMLInputElement | null, uuid: string | null) {
-    if (!input) return;
-    changing.current = uuid;
-    if (input === gallery.current) input.multiple = !uuid;
-    input.click();
-  }
-
-  function pickActions(uuid: string | null, hasCamera: boolean): MenuAction[] {
-    const pick = { label: hasCamera ? 'Choose from gallery' : 'Change photo', icon: ImagePlus, onSelect: () => openPicker(gallery.current, uuid) };
-    const take = { label: uuid ? 'Take a new photo' : 'Take a photo', icon: Camera, onSelect: () => openPicker(camera.current, uuid) };
-    return hasCamera ? [take, pick] : [pick];
-  }
-
   function openMenu(anchor: HTMLElement, photo?: ShopPhoto) {
-    const hasCamera = window.matchMedia('(pointer: coarse)').matches;
+    changing.current = photo?.uuid ?? null;
     setError('');
     if (menu?.anchor === anchor) return closeMenu();
-    if (!photo) return hasCamera ? setMenu({ anchor, actions: pickActions(null, true) }) : openPicker(gallery.current, null);
+    if (!photo) return picker.hasTouch() ? setMenu({ anchor, actions: picker.getPickActions(false, true) }) : picker.openGallery(true);
 
     const { uuid } = photo;
     const makeMain = {
@@ -92,14 +78,12 @@ export function ShopPhotos({ shop, photos, canEdit }: ShopPhotosProps) {
           () => 'Photo removed.',
         ),
     };
-    setMenu({ anchor, uuid, actions: [...(uuid === photos[0].uuid ? [] : [makeMain]), ...pickActions(uuid, hasCamera), remove] });
+    setMenu({ anchor, uuid, actions: [...(uuid === photos[0].uuid ? [] : [makeMain]), ...picker.getPickActions(true), remove] });
   }
 
-  async function savePicked(input: HTMLInputElement) {
+  async function savePicked(picked: File[]) {
     const uuid = changing.current;
-    const picked = [...(input.files ?? [])];
     const files = picked.slice(0, uuid ? 1 : room);
-    input.value = '';
     setError(picked.length > files.length ? `You can add up to ${maxCount} photos.` : '');
 
     for (const file of files) {
@@ -191,16 +175,7 @@ export function ShopPhotos({ shop, photos, canEdit }: ShopPhotosProps) {
 
       {error && <FieldError id="photos-error">{error}</FieldError>}
       {menu && <ActionMenu anchor={menu.anchor} label="Photo options" actions={menu.actions} onClose={closeMenu} />}
-      <input ref={gallery} type="file" aria-label="Choose photos" accept={IMAGE_TYPES.join()} hidden onChange={(event) => void savePicked(event.target)} />
-      <input
-        ref={camera}
-        type="file"
-        aria-label="Take a photo"
-        accept="image/*"
-        capture="environment"
-        hidden
-        onChange={(event) => void savePicked(event.target)}
-      />
+      {picker.inputs}
       <PhotoViewer label="Shop photo" urls={photos.map(({ url }) => url)} openAt={openAt} onChange={setOpenAt} />
     </section>
   );

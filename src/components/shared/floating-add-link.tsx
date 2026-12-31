@@ -11,8 +11,8 @@ const DRAG_START_PX = 6;
 const PLACES: Record<FloatingCorner, string> = {
   [FloatingCorner.TOP_LEFT]: 'top-20 left-4',
   [FloatingCorner.TOP_RIGHT]: 'top-20 right-4',
-  [FloatingCorner.BOTTOM_LEFT]: 'bottom-5 left-4',
-  [FloatingCorner.BOTTOM_RIGHT]: 'bottom-5 right-4',
+  [FloatingCorner.BOTTOM_LEFT]: 'bottom-[calc(4.75rem+env(safe-area-inset-bottom))] left-4',
+  [FloatingCorner.BOTTOM_RIGHT]: 'bottom-[calc(4.75rem+env(safe-area-inset-bottom))] right-4',
 };
 
 function findCorner(x: number, y: number): FloatingCorner {

@@ -27,6 +27,8 @@
 
   --color-overlay: var(--overlay);
   --color-banner: var(--banner);
+  --color-avatar: var(--avatar);
+  --color-avatar-foreground: var(--avatar-foreground);
   --color-scene-sky: var(--scene-sky);
   --color-scene-far: var(--scene-far);
   --color-scene-far-window: var(--scene-far-window);

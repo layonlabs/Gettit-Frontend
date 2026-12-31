@@ -42,6 +42,7 @@ export enum ToastId {
   PRICES = 'prices',
   PRODUCT = 'product',
   REGISTER = 'register-shop',
+  SETTINGS = 'settings',
   SHOP_DETAILS = 'shop-details',
 }
 

@@ -20,7 +20,7 @@ export function SideMenu({ user, home, homeLabel, top, children }: SideMenuProps
       {top}
       <div className="min-h-0 flex-1 overflow-y-auto pt-4 pb-4">{children}</div>
       <div className="border-t pt-3">
-        <AccountMenu user={user} align="left" isWide />
+        <AccountMenu user={user} isWide />
       </div>
     </aside>
   );
