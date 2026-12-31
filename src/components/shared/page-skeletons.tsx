@@ -223,7 +223,7 @@ export function ShopDetailsSkeleton() {
       <div className="mt-6 grid gap-x-14 gap-y-8 border-t pt-7 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
         <div>
           <Skeleton className="h-7 w-24" />
-          <Skeleton className="mt-4 h-48 sm:h-56" />
+          <Skeleton className="mt-4 h-56 sm:h-80" />
           <Skeleton className="mt-4 h-5 w-4/5" />
           <Skeleton className="mt-3 h-5 w-2/5" />
         </div>

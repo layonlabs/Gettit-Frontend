@@ -32,7 +32,8 @@ What a shop owner sees after login.
 The page shows the shop the way customers see it, with a pencil where something can be changed. No boxes inside boxes.
 
 - **Top:** the photos across the page (`shop-photos.md`). With no photos, the shop drawing with the shop's own name.
-- **Find us:** map, address and phone. Changing these and the name is not built yet.
+- **Find us** (`FindUs`): map, address and phone.
+- **Changing the name, address or phone** is in `change-shop-details.md`.
 - **Open hours** (`OpenHours`): Monday to Sunday, with today in bold. Today is the shop's working day, so after midnight it can still be yesterday.
 - **The pencil** opens a popup with all 7 days in one list (`HoursEditor`): a tick for each open day, its opening and closing time, and one Save. No day has to be opened first. "Open 24 hours" is the first choice in the opening times. After a time is changed, "Copy to all" gives every open day the same hours, with Undo. Tapping outside does not close it (`staysOnOutsideTap`), so nothing is lost by accident.
 - **Holidays** (`Holidays`): "Add holiday" is `SpecialHoursModal` with a day to choose, up to 30 days ahead, and starts with "Closed all day".
@@ -69,4 +70,4 @@ The page shows the shop the way customers see it, with a pencil where something 
 
 ## Not built yet
 
-Payments and Orders tabs, staff, changing other details after approval, and Settings.
+Payments and Orders tabs, staff, and Settings.

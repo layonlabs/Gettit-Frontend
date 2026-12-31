@@ -16,6 +16,7 @@ import { IMAGE_TYPES } from '@/constants/files.constants';
 import { useSave } from '@/hooks/use-save';
 import { shopsApi } from '@/lib/api/shops.api';
 import { checkImage } from '@/lib/files.utils';
+import { isOpenNow } from '@/lib/shop-opening.utils';
 import type { MyShop, ShopPhoto } from '@/types/shop.types';
 import type { MenuAction } from '@/types/ui.types';
 
@@ -29,7 +30,7 @@ function getTileSpan(index: number, count: number): string {
 }
 
 interface ShopPhotosProps {
-  shop: Pick<MyShop, 'uuid' | 'name' | 'status' | 'opening'>;
+  shop: Pick<MyShop, 'uuid' | 'name' | 'status' | 'opening' | 'hasPrices'>;
   photos: ShopPhoto[];
   canEdit: boolean;
 }
@@ -72,14 +73,24 @@ export function ShopPhotos({ shop, photos, canEdit }: ShopPhotosProps) {
     const makeMain = {
       label: 'Make main photo',
       icon: Star,
-      onSelect: () => void save(uuid, () => shopsApi.makeMainPhoto(shopUuid, uuid), () => 'Main photo changed.'),
+      onSelect: () =>
+        void save(
+          uuid,
+          () => shopsApi.makeMainPhoto(shopUuid, uuid),
+          () => 'Main photo changed.',
+        ),
     };
     const remove = {
       label: 'Remove photo',
       icon: Trash2,
       isDanger: true,
       confirm: { question: 'Remove this photo?', yes: 'Remove', no: 'Keep it' },
-      onSelect: () => void save(uuid, () => shopsApi.removePhoto(shopUuid, uuid), () => 'Photo removed.'),
+      onSelect: () =>
+        void save(
+          uuid,
+          () => shopsApi.removePhoto(shopUuid, uuid),
+          () => 'Photo removed.',
+        ),
     };
     setMenu({ anchor, uuid, actions: [...(uuid === photos[0].uuid ? [] : [makeMain]), ...pickActions(uuid, hasCamera), remove] });
   }
@@ -99,8 +110,16 @@ export function ShopPhotos({ shop, photos, canEdit }: ShopPhotosProps) {
         continue;
       }
       const isSaved = uuid
-        ? await save(uuid, () => shopsApi.changePhoto(shopUuid, uuid, file), () => 'Photo changed.')
-        : await save(NEW, () => shopsApi.addPhoto(shopUuid, file), () => 'Photo added.');
+        ? await save(
+            uuid,
+            () => shopsApi.changePhoto(shopUuid, uuid, file),
+            () => 'Photo changed.',
+          )
+        : await save(
+            NEW,
+            () => shopsApi.addPhoto(shopUuid, file),
+            () => 'Photo added.',
+          );
       if (!isSaved) break;
     }
   }
@@ -109,7 +128,7 @@ export function ShopPhotos({ shop, photos, canEdit }: ShopPhotosProps) {
     <section id="photos" aria-label="Photos" className="scroll-mt-24">
       {photos.length === 0 ? (
         <div className="relative overflow-hidden rounded-md bg-scene-sky">
-          <ShopFront name={shop.name} status={shop.status} isOpen={shop.opening?.isOpen} className="h-52 w-full sm:h-84 2xl:h-105" />
+          <ShopFront name={shop.name} status={shop.status} isOpen={isOpenNow(shop)} className="h-52 w-full sm:h-84 2xl:h-105" />
           {canEdit && (
             <Button
               isBusy={saving === NEW}
@@ -123,7 +142,9 @@ export function ShopPhotos({ shop, photos, canEdit }: ShopPhotosProps) {
           )}
         </div>
       ) : (
-        <div className={`grid grid-rows-[repeat(2,6.5rem)] gap-1.5 overflow-hidden rounded-md sm:grid-rows-[repeat(2,10.25rem)] 2xl:grid-rows-[repeat(2,12.875rem)] sm:gap-2 ${COLUMNS[tileCount - 1]}`}>
+        <div
+          className={`grid grid-rows-[repeat(2,6.5rem)] gap-1.5 overflow-hidden rounded-md sm:grid-rows-[repeat(2,10.25rem)] 2xl:grid-rows-[repeat(2,12.875rem)] sm:gap-2 ${COLUMNS[tileCount - 1]}`}
+        >
           {photos.map((photo, index) => (
             <div key={photo.uuid} className={`relative overflow-hidden bg-muted ${getTileSpan(index, tileCount)}`}>
               <button
@@ -134,7 +155,9 @@ export function ShopPhotos({ shop, photos, canEdit }: ShopPhotosProps) {
               >
                 <Image src={photo.url} alt="" fill unoptimized className="-z-1 object-cover" />
               </button>
-              {index === 0 && <span className="pointer-events-none absolute top-2 left-2 rounded-full bg-scene-ink px-2.5 py-0.5 text-[13px] text-scene-paper">Main</span>}
+              {index === 0 && (
+                <span className="pointer-events-none absolute top-2 left-2 rounded-full bg-scene-ink px-2.5 py-0.5 text-[13px] text-scene-paper">Main</span>
+              )}
               {canEdit && (
                 <PencilButton
                   isOnPhoto
@@ -169,7 +192,15 @@ export function ShopPhotos({ shop, photos, canEdit }: ShopPhotosProps) {
       {error && <FieldError id="photos-error">{error}</FieldError>}
       {menu && <ActionMenu anchor={menu.anchor} label="Photo options" actions={menu.actions} onClose={closeMenu} />}
       <input ref={gallery} type="file" aria-label="Choose photos" accept={IMAGE_TYPES.join()} hidden onChange={(event) => void savePicked(event.target)} />
-      <input ref={camera} type="file" aria-label="Take a photo" accept="image/*" capture="environment" hidden onChange={(event) => void savePicked(event.target)} />
+      <input
+        ref={camera}
+        type="file"
+        aria-label="Take a photo"
+        accept="image/*"
+        capture="environment"
+        hidden
+        onChange={(event) => void savePicked(event.target)}
+      />
       <PhotoViewer label="Shop photo" urls={photos.map(({ url }) => url)} openAt={openAt} onChange={setOpenAt} />
     </section>
   );

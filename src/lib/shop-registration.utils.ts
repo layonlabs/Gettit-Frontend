@@ -2,7 +2,7 @@ import { COUNTRY_CODE } from '@/constants/auth.constants';
 import { REGISTER_ERRORS, ShopDraftStep } from '@/constants/shop.constants';
 import { toMobileDigits } from '@/lib/phone.utils';
 import { getUsualHours, listWeek, spreadHours, toWeek, USUAL_TIMES } from '@/lib/shop-hours.utils';
-import type { ShopDetailsBody, ShopDraft, ShopLocationBody, ShopRegistration, ShopRegistrationErrors, WeekBody } from '@/types/shop.types';
+import type { SavedAddress, ShopDetailsBody, ShopDraft, ShopLocationBody, ShopRegistration, ShopRegistrationErrors, WeekBody } from '@/types/shop.types';
 import { REGISTER_STEP_SCHEMAS } from '@/validators/shop.validators';
 
 export const EMPTY_REGISTRATION: ShopRegistration = {
@@ -35,11 +35,9 @@ export function countFinishedSteps(draft: ShopDraft | null): number {
   return draft.week.length ? 3 : 2;
 }
 
-export function fromDraft(draft: ShopDraft): Partial<ShopRegistration> {
-  const { name, phone, latitude, longitude, week } = draft;
+export function fromAddress(draft: SavedAddress) {
+  const { latitude, longitude } = draft;
   return {
-    shopName: name,
-    phone: toMobileDigits(phone),
     location: latitude === null || longitude === null ? null : { latitude, longitude },
     addressLine1: draft.addressLine1 ?? '',
     addressLine2: draft.addressLine2 ?? '',
@@ -47,6 +45,15 @@ export function fromDraft(draft: ShopDraft): Partial<ShopRegistration> {
     area: draft.area ?? '',
     city: draft.city ?? '',
     state: draft.state ?? '',
+  };
+}
+
+export function fromDraft(draft: ShopDraft): Partial<ShopRegistration> {
+  const { name, phone, week } = draft;
+  return {
+    shopName: name,
+    phone: toMobileDigits(phone),
+    ...fromAddress(draft),
     ...(week.length > 0 && getUsualHours(listWeek(week), USUAL_TIMES)),
   };
 }

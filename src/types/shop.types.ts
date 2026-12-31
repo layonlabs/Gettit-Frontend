@@ -60,10 +60,7 @@ export interface WeekDayTimes extends DayTimes {
   weekday: number;
 }
 
-export interface ShopDraft extends WeekBody {
-  uuid: string;
-  name: string;
-  phone: string;
+export interface SavedAddress {
   addressLine1: string | null;
   addressLine2: string | null;
   area: string | null;
@@ -72,6 +69,12 @@ export interface ShopDraft extends WeekBody {
   pincode: string | null;
   latitude: number | null;
   longitude: number | null;
+}
+
+export interface ShopDraft extends SavedAddress, WeekBody {
+  uuid: string;
+  name: string;
+  phone: string;
 }
 
 export interface RegisteredShop extends WeekBody {
@@ -86,8 +89,25 @@ export interface RegisteredShop extends WeekBody {
   pincode: string;
 }
 
-export interface ShopDetails extends Pick<RegisteredShop, 'phone' | 'addressLine1' | 'addressLine2' | 'area' | 'city' | 'pincode'>, Coordinates {
+export interface ShopAddress extends Pick<RegisteredShop, 'addressLine1' | 'addressLine2' | 'area' | 'city' | 'pincode'>, ShopPlace {}
+
+export interface ShopDetails extends ShopAddress {
+  phone: string;
   rejectionReason: string | null;
+}
+
+export interface ShopChange {
+  uuid: string;
+  status: ShopStatus.PENDING | ShopStatus.REJECTED;
+  rejectionReason: string | null;
+  newName: string | null;
+  newAddress: ShopAddress | null;
+  createdAt: string;
+}
+
+export interface ChangeSide {
+  value: string;
+  spot?: Coordinates;
 }
 
 export interface ShopToFix extends ShopDraft {

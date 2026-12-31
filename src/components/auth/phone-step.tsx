@@ -4,25 +4,21 @@ import { LegalLinks } from '@/components/shared/legal-links';
 import { COUNTRY_CODE } from '@/constants/auth.constants';
 import { LOGIN_TITLES } from '@/data/auth.data';
 import { loadPhoneRules, toMobileDigits } from '@/lib/phone.utils';
-import type { OtpLoginRole } from '@/types/auth.types';
+import type { OtpLoginRole, PhoneOtp } from '@/types/auth.types';
 
 interface PhoneStepProps {
   role: OtpLoginRole;
-  phone: string;
-  error: string;
-  isBusy: boolean;
-  isBlocked: boolean;
-  onChange: (phone: string) => void;
-  onSubmit: () => void;
+  phoneOtp: PhoneOtp;
 }
 
-export function PhoneStep({ role, phone, error, isBusy, isBlocked, onChange, onSubmit }: PhoneStepProps) {
+export function PhoneStep({ role, phoneOtp }: PhoneStepProps) {
+  const { phone, error, isBusy, isBlocked, changePhone, submitPhone } = phoneOtp;
   return (
     <form
       noValidate
       onSubmit={(event) => {
         event.preventDefault();
-        onSubmit();
+        submitPhone();
       }}
     >
       <h1 className="text-[26px] leading-tight font-semibold tracking-tight">{LOGIN_TITLES[role]}</h1>
@@ -40,7 +36,7 @@ export function PhoneStep({ role, phone, error, isBusy, isBlocked, onChange, onS
           value={phone}
           error={error}
           onFocus={loadPhoneRules}
-          onChange={(event) => onChange(toMobileDigits(event.target.value))}
+          onChange={(event) => changePhone(toMobileDigits(event.target.value))}
         />
       </div>
 

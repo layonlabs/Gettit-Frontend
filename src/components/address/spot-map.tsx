@@ -6,7 +6,11 @@ import { mapsConfig } from '@/config/maps.config';
 import { useMapFailure } from '@/hooks/use-map-failure';
 import type { Coordinates } from '@/types/shop.types';
 
-function SpotMapView({ latitude, longitude }: Coordinates) {
+interface SpotMapViewProps extends Coordinates {
+  hasZoom?: boolean;
+}
+
+function SpotMapView({ latitude, longitude, hasZoom = true }: SpotMapViewProps) {
   const hasFailed = useMapFailure();
   if (hasFailed) {
     return <p className="grid h-full place-items-center px-6 text-center text-muted-foreground">The map didn&apos;t load.</p>;
@@ -14,17 +18,31 @@ function SpotMapView({ latitude, longitude }: Coordinates) {
 
   return (
     <>
-      <Map defaultCenter={{ lat: latitude, lng: longitude }} defaultZoom={mapsConfig.zoom} disableDefaultUI zoomControl clickableIcons={false} gestureHandling="none" />
-      <MapPin aria-hidden="true" className="pointer-events-none absolute top-1/2 left-1/2 size-11 -translate-x-1/2 -translate-y-full fill-scene-accent text-scene-ink" />
+      <Map
+        defaultCenter={{ lat: latitude, lng: longitude }}
+        defaultZoom={mapsConfig.zoom}
+        disableDefaultUI
+        zoomControl={hasZoom}
+        clickableIcons={false}
+        gestureHandling="none"
+      />
+      <MapPin
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 left-1/2 size-11 -translate-x-1/2 -translate-y-full fill-scene-accent text-scene-ink"
+      />
     </>
   );
 }
 
-export function SpotMap({ latitude, longitude, className = '' }: Coordinates & { className?: string }) {
+interface SpotMapProps extends SpotMapViewProps {
+  className?: string;
+}
+
+export function SpotMap({ className = '', ...view }: SpotMapProps) {
   return (
     <div className={`relative bg-muted ${className}`}>
       <APIProvider apiKey={mapsConfig.browserKey} language={mapsConfig.language} region={mapsConfig.region}>
-        <SpotMapView latitude={latitude} longitude={longitude} />
+        <SpotMapView {...view} />
       </APIProvider>
     </div>
   );

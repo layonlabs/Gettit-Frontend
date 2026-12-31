@@ -42,6 +42,7 @@ export enum ToastId {
   PRICES = 'prices',
   PRODUCT = 'product',
   REGISTER = 'register-shop',
+  SHOP_DETAILS = 'shop-details',
 }
 
 export const UPLOAD_TIMEOUT_MS = 60_000;

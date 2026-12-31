@@ -7,7 +7,7 @@ import { usePincode } from '@/hooks/use-pincode';
 import type { RegisterStepProps } from '@/types/shop.types';
 import { LocationPicker } from './location-picker';
 
-export function LocationStep({ form, errors, onChange }: RegisterStepProps) {
+export function AddressFields({ form, errors, onChange }: RegisterStepProps) {
   const { areas, markTyped } = usePincode(form.pincode, onChange);
 
   function changePincode(value: string) {

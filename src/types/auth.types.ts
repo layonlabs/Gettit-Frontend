@@ -16,6 +16,22 @@ export interface OtpSent {
   expiresInSeconds: number;
 }
 
+export interface PhoneOtp {
+  phone: string;
+  otp: string;
+  error: string;
+  isBusy: boolean;
+  isBlocked: boolean;
+  isOtpStep: boolean;
+  resendIn: number;
+  changePhone: (phone: string) => void;
+  submitPhone: () => void;
+  changeOtp: (otp: string) => void;
+  submitOtp: () => void;
+  resend: () => void;
+  changeNumber: () => void;
+}
+
 export interface LoggedInUser {
   uuid: string;
   name: string | null;

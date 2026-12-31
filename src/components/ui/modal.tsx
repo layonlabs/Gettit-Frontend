@@ -24,7 +24,10 @@ export function Modal({ isOpen, onClose, title, subtitle, picture, staysOnOutsid
     <Dialog.Root open={isOpen} disablePointerDismissal={staysOnOutsideTap} onOpenChange={(open) => !open && onClose()}>
       <Dialog.Portal>
         <Dialog.Backdrop className={`fixed inset-0 z-40 bg-overlay backdrop-blur-xs ${FADE}`} />
-        <Dialog.Viewport className="fixed inset-0 z-40 flex items-end justify-center pt-6 sm:items-center sm:p-6" style={{ paddingBottom: keyboardInset || undefined }}>
+        <Dialog.Viewport
+          className="fixed inset-0 z-40 flex items-end justify-center pt-6 sm:items-center sm:p-6"
+          style={{ paddingBottom: keyboardInset || undefined }}
+        >
           <Dialog.Popup
             className={`flex max-h-full w-full flex-col overflow-hidden rounded-t-2xl border-t bg-card text-card-foreground shadow-2xl outline-none sm:max-w-lg sm:rounded-md sm:border ${FADE} max-sm:data-ending-style:translate-y-full max-sm:data-starting-style:translate-y-full sm:data-ending-style:scale-97 sm:data-starting-style:scale-97`}
           >
@@ -55,15 +58,23 @@ export function ModalBody({ children }: { children: React.ReactNode }) {
 
 interface ModalFooterProps {
   cancelText?: string;
+  cancelBusyText?: string;
   isBusy?: boolean;
   onCancel: () => void;
   children: React.ReactNode;
 }
 
-export function ModalFooter({ cancelText = 'Cancel', isBusy, onCancel, children }: ModalFooterProps) {
+export function ModalFooter({ cancelText = 'Cancel', cancelBusyText, isBusy, onCancel, children }: ModalFooterProps) {
   return (
     <div className="grid shrink-0 grid-cols-2 gap-3 border-t bg-muted px-5 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:flex sm:justify-end sm:px-6 sm:pb-4 sm:[&>button]:h-11 sm:[&>button]:min-w-28">
-      <Button variant="outline" className="bg-card" disabled={isBusy} onClick={onCancel}>
+      <Button
+        variant="outline"
+        className="bg-card max-sm:px-3!"
+        isBusy={isBusy && !!cancelBusyText}
+        busyText={cancelBusyText}
+        disabled={isBusy}
+        onClick={onCancel}
+      >
         {cancelText}
       </Button>
       {children}

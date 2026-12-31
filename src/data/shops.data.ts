@@ -75,3 +75,5 @@ export const SHOP_TABS = [
   { label: 'Products', icon: Tags, path: '/products' },
   { label: 'My shop', icon: Store, path: '/details' },
 ];
+
+export const CHANGE_STEPS = ['You send it', 'We check it', 'It changes'];

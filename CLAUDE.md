@@ -23,6 +23,7 @@ Decide each part with the user first, then create its files. Show a preview befo
 - **Other shared parts:** `CheckField`, `FieldLabel` and `ActionMenu` (the small menu that opens beside a button) in `components/shared/`. Icons come from `lucide-react`.
 - **Shop registration** is `/business/register`: four steps, each saved to a draft. See `docs/features/shop-registration.md`.
 - **Fixing a rejected shop** is the same form at `/business/register/[uuid]`, never a second form. See `docs/features/fix-shop.md`.
+- **Changing an approved shop's name or address** needs our approval, and the page keeps showing the old one. The note is one quiet line about the change, never the shop, and tapping it compares old and new. Anything that needs a phone and OTP uses `usePhoneOtp` and `OtpFields`. See `docs/features/change-shop-details.md`.
 - **Shop products** are cards with a picture and a switch, and one price page for every product, built from its options. Pages with a Save button use `useLeaveGuard`. See `docs/features/shop-products.md`.
 - **Pictures:** clicking one only opens it large (`PhotoViewer`), and changes are behind `PencilButton`. See `docs/features/shop-photos.md`.
 - **Shop pages** all use `ShopShell`, start with `requireShopOwner()` and `requireMyShop(uuid)`, and never show empty numbers. A tab is added only when its page is built. The one switch for orders is "Accept orders", never "open" or "close". See `docs/features/shop-pages.md`.

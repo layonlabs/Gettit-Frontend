@@ -3,6 +3,7 @@
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import toast from 'react-hot-toast';
+import { AddressFields } from '@/app/business/_components/address-fields';
 import { FixNote } from '@/app/business/_components/fix-note';
 import { HoursFields } from '@/app/business/_components/hours-fields';
 import { ShopFormLayout } from '@/app/business/_components/shop-form-layout';
@@ -10,7 +11,7 @@ import { ShopCard } from '@/components/shared/shop-card';
 import { Button } from '@/components/ui/button';
 import { REQUEST_FAILED_ERROR, ToastId } from '@/constants/app.constants';
 import { SHOP_PATHS } from '@/constants/paths.constants';
-import { LEAVE_FORM_CODES, REGISTER_STEPS, RegisterStep } from '@/constants/shop.constants';
+import { HOURS_STEP, LEAVE_FORM_CODES, LOCATION_STEP, REGISTER_STEPS, SHOP_STEP } from '@/constants/shop.constants';
 import { ADDRESS_TITLE, FIX_TITLE, REGISTER_STEP_TITLES } from '@/data/shops.data';
 import { useShopDraft } from '@/hooks/use-shop-draft';
 import { ApiClientError } from '@/lib/api/fetcher';
@@ -20,13 +21,10 @@ import { countFinishedSteps, EMPTY_REGISTRATION, findErrors, fromDraft } from '@
 import type { LoggedInUser } from '@/types/auth.types';
 import type { ShopDraft, ShopRegistration, ShopRegistrationErrors } from '@/types/shop.types';
 import { ConfirmStep } from './confirm-step';
-import { LocationStep } from './location-step';
 import { ShopStep } from './shop-step';
 import { StepBar } from './step-bar';
 
 const LAST_STEP = REGISTER_STEPS.length - 1;
-const LOCATION_STEP = REGISTER_STEPS.findIndex(({ key }) => key === RegisterStep.LOCATION);
-const HOURS_STEP = REGISTER_STEPS.findIndex(({ key }) => key === RegisterStep.HOURS);
 
 interface RegisterFormProps {
   owner: LoggedInUser;
@@ -161,8 +159,8 @@ export function RegisterForm({ owner, draft, hasOtherShops, fixReason }: Registe
         {fixReason && <FixNote reason={fixReason} className="mb-6" />}
 
         <div className="flex flex-col gap-4.5 pb-6">
-          {step === 0 && <ShopStep {...stepProps} />}
-          {step === LOCATION_STEP && <LocationStep {...stepProps} />}
+          {step === SHOP_STEP && <ShopStep {...stepProps} />}
+          {step === LOCATION_STEP && <AddressFields {...stepProps} />}
           {step === HOURS_STEP && <HoursFields hours={form} onChange={stepProps.onChange} />}
           {step === LAST_STEP && <ConfirmStep {...stepProps} onEdit={openStep} />}
         </div>

@@ -51,6 +51,14 @@ export const REGISTER_STEPS = [
   { key: RegisterStep.CONFIRM, label: 'Confirm' },
 ];
 
+const findStep = (step: RegisterStep) => REGISTER_STEPS.findIndex(({ key }) => key === step);
+
+export const SHOP_STEP = findStep(RegisterStep.SHOP);
+
+export const LOCATION_STEP = findStep(RegisterStep.LOCATION);
+
+export const HOURS_STEP = findStep(RegisterStep.HOURS);
+
 export const LEAVE_FORM_CODES = ['DRAFT_EXISTS', 'NOT_EDITABLE', 'SHOP_NOT_FOUND', 'OWNER_DETAILS_NEEDED'];
 
 export const SHOP_CHANGED_CODE = 'SHOP_CHANGED';
@@ -67,6 +75,8 @@ export const REGISTER_ERRORS = {
   closedDays: 'Please keep at least one day open.',
   hasAgreed: 'Please tick this box to continue.',
 } as const;
+
+export const SAME_NAME_ERROR = "That's already your shop's name.";
 
 export const LOCATION_ERRORS = {
   mapsLink: 'Please paste a Google Maps link.',

@@ -10,12 +10,17 @@ const showClock = (time: string) => showTime(toIndiaClock(Date.parse(time)));
 export function listOtherDays({ today, workingDay }: ShopOpening): SelectOption[] {
   const days = Array.from({ length: SPECIAL_DAYS_AHEAD + 1 }, (_, index) => addDays(today, index));
   const names: Record<string, string> = { [today]: 'Today', [addDays(today, 1)]: 'Tomorrow' };
-  return days.filter((day) => day !== workingDay).map((day) => ({ value: day, label: names[day] ? `${names[day]} (${showShortDate(day)})` : showShortDate(day) }));
+  return days
+    .filter((day) => day !== workingDay)
+    .map((day) => ({ value: day, label: names[day] ? `${names[day]} (${showShortDate(day)})` : showShortDate(day) }));
 }
 
 export function getDayTimes(date: string, week: WeekDay[], specialDays: SpecialDay[]): DayTimes & { isSpecial: boolean } {
   const usual = getUsualTimes(week);
-  const normal = toDayTimes(week.find(({ weekday }) => weekday === weekdayOf(date))!, usual);
+  const normal = toDayTimes(
+    week.find(({ weekday }) => weekday === weekdayOf(date))!,
+    usual,
+  );
   const special = specialDays.find((day) => day.date === date);
   return special ? { isSpecial: true, ...toDayTimes(special, normal.times) } : { isSpecial: false, ...normal };
 }
@@ -41,7 +46,12 @@ export function describeOpening({ isOpen, isAccepting, opensAt, closesAt, isSpec
   return { title: 'Open now', text: `Until ${showClosing(closesAt)}${isSpecial ? ', only for today' : ''}` };
 }
 
-export function getShopLabel({ status, opening, hasPrices }: Partial<Pick<MyShop, 'opening' | 'hasPrices'>> & { status: ShopStatus }): { label: string; dot: string } {
-  if (!opening || !hasPrices) return SHOP_STATUS_TEXT[status];
-  return opening.isOpen ? { label: 'Open', dot: 'bg-success' } : { label: 'Closed', dot: 'bg-destructive' };
+type OpeningParts = Partial<Pick<MyShop, 'opening' | 'hasPrices'>>;
+
+export const isOpenNow = ({ opening, hasPrices }: OpeningParts): boolean | undefined => (hasPrices ? opening?.isOpen : undefined);
+
+export function getShopLabel({ status, ...shop }: OpeningParts & { status: ShopStatus }): { label: string; dot: string } {
+  const isOpen = isOpenNow(shop);
+  if (isOpen === undefined) return SHOP_STATUS_TEXT[status];
+  return isOpen ? { label: 'Open', dot: 'bg-success' } : { label: 'Closed', dot: 'bg-destructive' };
 }
