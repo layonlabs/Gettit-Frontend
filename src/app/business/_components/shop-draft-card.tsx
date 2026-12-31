@@ -32,7 +32,7 @@ export function ShopDraftCard({ draft }: { draft: ShopDraft }) {
 
       <div className="hidden flex-col items-center justify-center bg-scene-sky p-10 lg:flex">
         <p className="mb-5 text-xl font-semibold tracking-tight text-foreground">How customers will see you</p>
-        <ShopCard shop={{ ...form, name: draft.name }} areHoursChosen={draft.opensAt !== null} />
+        <ShopCard shop={{ ...form, name: draft.name }} areHoursChosen={draft.week.length > 0} />
       </div>
     </section>
   );

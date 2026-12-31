@@ -1,7 +1,7 @@
 import { headers } from 'next/headers';
 import { cache } from 'react';
 import { ShopMemberRole, ShopStatus } from '@/constants/shop.constants';
-import type { MyShop, MyShops, ShopDetails, ShopDraft, ShopToFix } from '@/types/shop.types';
+import type { MyShop, MyShops, ShopDetails, ShopDraft, ShopPhoto, ShopToFix } from '@/types/shop.types';
 import { orNotFound } from './api/not-found';
 import { shopsServerApi } from './api/shops-server.api';
 import { requireShopOwner } from './auth-guard';
@@ -21,6 +21,11 @@ export const requireMyShop = cache(async (uuid: string): Promise<MyShop> => {
 export async function loadShopDetails(uuid: string): Promise<ShopDetails> {
   await requireShopOwner();
   return (await orNotFound(shopsServerApi.details(uuid, await headers()))).details;
+}
+
+export async function loadShopPhotos(uuid: string): Promise<ShopPhoto[]> {
+  await requireShopOwner();
+  return (await orNotFound(shopsServerApi.photos(uuid, await headers()))).photos;
 }
 
 export async function loadShopToFix(uuid: string): Promise<ShopToFix> {

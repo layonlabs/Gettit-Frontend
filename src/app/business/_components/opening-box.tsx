@@ -5,7 +5,8 @@ import { ShopFront } from '@/components/shared/shop-front';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import { useRefreshAt } from '@/hooks/use-refresh-at';
-import { useSaveTiming } from '@/hooks/use-save-timing';
+import { ToastId } from '@/constants/app.constants';
+import { useSave } from '@/hooks/use-save';
 import { shopsApi } from '@/lib/api/shops.api';
 import { showTimes } from '@/lib/shop-hours.utils';
 import { describeOpening, getDayTimes } from '@/lib/shop-opening.utils';
@@ -14,7 +15,7 @@ import { NavyBox } from './navy-box';
 import { SpecialHoursModal } from './special-hours-modal';
 
 interface OpeningBoxProps {
-  shop: Pick<MyShop, 'uuid' | 'name' | 'status' | 'opensAt' | 'closesAt' | 'closedDays'>;
+  shop: Pick<MyShop, 'uuid' | 'name' | 'status' | 'week'>;
   opening: ShopOpening;
   canEdit: boolean;
 }
@@ -22,12 +23,12 @@ interface OpeningBoxProps {
 export function OpeningBox({ shop, opening: loaded, canEdit }: OpeningBoxProps) {
   const [saved, setSaved] = useState({ loaded, opening: loaded });
   const [isChanging, setIsChanging] = useState(false);
-  const { saving, save } = useSaveTiming();
+  const { saving, save } = useSave(ToastId.OPENING);
 
   const opening = saved.loaded === loaded ? saved.opening : loaded;
   const { isAccepting, isOpen, today, workingDay, specialDays } = opening;
   const isSwitchOn = saving === 'orders' ? !isAccepting : isAccepting;
-  const todayTimes = getDayTimes(workingDay, shop, specialDays);
+  const todayTimes = getDayTimes(workingDay, shop.week, specialDays);
   const { title, text } = describeOpening(opening);
   useRefreshAt(opening.closesAt ?? opening.opensAt);
   useRefreshAt(`${today}T24:00:00+05:30`);
@@ -66,7 +67,7 @@ export function OpeningBox({ shop, opening: loaded, canEdit }: OpeningBoxProps) 
         </div>
       </div>
 
-      <SpecialHoursModal isOpen={isChanging} shopUuid={shop.uuid} hours={shop} opening={opening} day={workingDay} onClose={() => setIsChanging(false)} onSaved={showSaved} />
+      <SpecialHoursModal isOpen={isChanging} shopUuid={shop.uuid} week={shop.week} opening={opening} day={workingDay} onClose={() => setIsChanging(false)} onSaved={showSaved} />
     </NavyBox>
   );
 }

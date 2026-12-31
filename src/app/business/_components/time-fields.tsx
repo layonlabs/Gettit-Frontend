@@ -1,14 +1,10 @@
-import { TriangleAlert } from 'lucide-react';
 import { useState } from 'react';
 import { CheckField } from '@/components/shared/check-field';
 import { SelectField } from '@/components/shared/select-field';
-import { REGISTER_ERRORS, USUAL_OPEN_HOURS } from '@/constants/shop.constants';
-import { showCount } from '@/lib/common.utils';
-import { ALL_DAY, closingTimes, countOpenHours, HALF_HOURS, isAllDay, showTime } from '@/lib/shop-hours.utils';
-import { USUAL_TIMES } from '@/lib/shop-registration.utils';
+import { REGISTER_ERRORS } from '@/constants/shop.constants';
+import { ALL_DAY, closingTimes, countOpenHours, isAllDay, OPENING_TIMES, USUAL_TIMES } from '@/lib/shop-hours.utils';
 import type { ShopTimes } from '@/types/shop.types';
-
-const OPENING_TIMES = HALF_HOURS.map((time) => ({ value: time, label: showTime(time) }));
+import { TimesNote } from './times-note';
 
 interface TimeFieldsProps {
   times: ShopTimes;
@@ -24,12 +20,11 @@ export function TimeFields({ times, normalTimes = USUAL_TIMES, isClosed = false,
   const isLocked = isOpenAllDay || isClosed;
   const { opensAt, closesAt } = isAllDay(times) ? keptTimes : times;
   const hours = countOpenHours(opensAt, closesAt);
-  const isUnusual = hours > 0 && (hours < USUAL_OPEN_HOURS.min || hours > USUAL_OPEN_HOURS.max);
 
   function toggleAllDay(isChecked: boolean) {
     if (isChecked) setKeptTimes({ opensAt, closesAt });
-    onChange(isChecked ? ALL_DAY : keptTimes);
     onCloseDay?.(false);
+    onChange(isChecked ? ALL_DAY : keptTimes);
   }
 
   function toggleClosed(isChecked: boolean) {
@@ -61,12 +56,7 @@ export function TimeFields({ times, normalTimes = USUAL_TIMES, isClosed = false,
           </CheckField>
         )}
       </div>
-      {isUnusual && !isLocked && (
-        <p role="status" className="mt-2 flex items-start gap-2.5 rounded-md bg-muted px-4 py-3.5">
-          <TriangleAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
-          That&apos;s {showCount(hours, 'hour')} a day. Please check AM and PM.
-        </p>
-      )}
+      {!isLocked && <TimesNote times={times} />}
     </div>
   );
 }

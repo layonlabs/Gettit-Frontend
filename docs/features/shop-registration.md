@@ -14,6 +14,6 @@
 - The form opens at the first unfinished step.
 - The Location step first asks only for the spot.
 - Once it is chosen, the heading changes and the address boxes appear, already filled in.
-- Photos are not in the form: `shop-photos.tsx` is kept for the waiting page and is used once file storage is connected.
+- Photos are not in the form. The owner adds them in the My shop tab. See `shop-photos.md`.
 
 A rejected shop uses the same form, see `fix-shop.md`. The backend rules are in `Gettit-Backend/docs/features/shops.md`.

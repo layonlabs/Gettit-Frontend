@@ -36,6 +36,10 @@ export const api = {
   get: <T>(url: string) => fetcher<T>({ method: 'GET', url }),
   post: <T>(url: string, data?: unknown) => fetcher<T>({ method: 'POST', url, data }),
   patch: <T>(url: string, data: unknown) => fetcher<T>({ method: 'PATCH', url, data }),
-  upload: <T>(url: string, data: FormData) => fetcher<T>({ method: 'PUT', url, data, timeout: UPLOAD_TIMEOUT_MS }),
+  upload: <T>(method: 'POST' | 'PUT', url: string, image: File) => {
+    const data = new FormData();
+    data.append('image', image);
+    return fetcher<T>({ method, url, data, timeout: UPLOAD_TIMEOUT_MS });
+  },
   delete: <T>(url: string) => fetcher<T>({ method: 'DELETE', url }),
 };

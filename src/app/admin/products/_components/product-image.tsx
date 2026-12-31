@@ -3,10 +3,11 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import toast from 'react-hot-toast';
 import { ActionMenu } from '@/components/shared/action-menu';
 import { FieldError } from '@/components/shared/field-error';
+import { PencilButton } from '@/components/shared/pencil-button';
+import { PhotoViewer } from '@/components/shared/photo-viewer';
 import { ProductPicture } from '@/components/shared/product-picture';
 import { Button } from '@/components/ui/button';
 import { Modal, ModalBody, ModalFooter } from '@/components/ui/modal';
-import { Spinner } from '@/components/ui/spinner';
 import { appConfig } from '@/config/app.config';
 import { ToastId } from '@/constants/app.constants';
 import { IMAGE_TYPES } from '@/constants/files.constants';
@@ -27,6 +28,7 @@ export function ProductImage({ product: { uuid, name, imageUrl }, onSaved }: Pro
   const [chosen, setChosen] = useState<{ file: File; url: string } | null>(null);
   const [isOpen, setIsOpen] = useState(false);
   const [pencil, setPencil] = useState<HTMLElement | null>(null);
+  const [openAt, setOpenAt] = useState<number | null>(null);
   const [isRemoving, setIsRemoving] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState('');
@@ -89,7 +91,6 @@ export function ProductImage({ product: { uuid, name, imageUrl }, onSaved }: Pro
       onSelect: () => void remove(),
     },
   ];
-  const Icon = imageUrl ? Pencil : Plus;
 
   return (
     <section aria-label={name} className="mb-6">
@@ -98,17 +99,23 @@ export function ProductImage({ product: { uuid, name, imageUrl }, onSaved }: Pro
           <div className="relative grid size-full place-items-center overflow-hidden rounded-md bg-card shadow-sm">
             <ProductPicture imageUrl={imageUrl} className="h-16 sm:h-19" />
           </div>
-          <button
-            type="button"
-            aria-label={imageUrl ? `Change or remove the ${name} picture` : `Add a picture for ${name}`}
-            aria-expanded={imageUrl ? !!pencil : undefined}
-            aria-busy={isRemoving}
-            disabled={isRemoving}
+          {imageUrl && (
+            <button
+              type="button"
+              aria-label={`See the ${name} picture`}
+              onClick={() => setOpenAt(0)}
+              className="absolute inset-0 cursor-zoom-in rounded-md outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring"
+            />
+          )}
+          <PencilButton
+            isOnPhoto
+            label={imageUrl ? `Change or remove the ${name} picture` : `Add a picture for ${name}`}
+            icon={imageUrl ? Pencil : Plus}
+            isOpen={imageUrl ? !!pencil : undefined}
+            isBusy={isRemoving}
+            className="-right-2 -bottom-2 border-canvas"
             onClick={({ currentTarget }) => (imageUrl ? setPencil(pencil ? null : currentTarget) : pick())}
-            className="absolute -right-2 -bottom-2 grid size-9 cursor-pointer place-items-center rounded-full border-3 border-canvas bg-primary text-primary-foreground outline-offset-2 before:absolute before:right-0 before:bottom-0 before:h-23 before:w-30 focus-visible:outline-2 focus-visible:outline-ring sm:before:h-26 sm:before:w-34"
-          >
-            {isRemoving ? <Spinner className="size-4" /> : <Icon aria-hidden="true" className="size-4" />}
-          </button>
+          />
         </div>
         <div className="min-w-0">
           <h2 className="text-xl leading-tight font-semibold sm:text-2xl">{name}</h2>
@@ -120,6 +127,8 @@ export function ProductImage({ product: { uuid, name, imageUrl }, onSaved }: Pro
       {error && <FieldError id="picture-error">{error}</FieldError>}
       {pencil && <ActionMenu anchor={pencil} label="Picture options" actions={actions} onClose={closeMenu} />}
       <input ref={picker} type="file" aria-label="Choose a picture" accept={IMAGE_TYPES.join()} hidden onChange={(event) => void choose(event.target)} />
+
+      {imageUrl && <PhotoViewer label={`${name} picture`} urls={[imageUrl]} openAt={openAt} onChange={setOpenAt} />}
 
       <Modal isOpen={isOpen} onClose={close} title="Use this picture?" subtitle="This is how shops will see it.">
         {chosen && (

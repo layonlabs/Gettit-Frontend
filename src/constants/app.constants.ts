@@ -38,6 +38,7 @@ export enum ToastId {
   DECISION = 'decision',
   LOGIN = 'login',
   OPENING = 'opening',
+  PHOTOS = 'photos',
   PRICES = 'prices',
   PRODUCT = 'product',
   REGISTER = 'register-shop',

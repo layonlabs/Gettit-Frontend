@@ -1,7 +1,7 @@
 import type { ShopDraftStep } from '@/constants/shop.constants';
 import type { ListPage } from '@/types/list.types';
 import type { PriceChange, ProductCard, ProductCards, ShopProduct } from '@/types/shop-product.types';
-import type { Coordinates, MyShopsPart, ShopDetailsBody, ShopHours, ShopLocationBody, ShopOpening, ShopRow, ShopTimes } from '@/types/shop.types';
+import type { Coordinates, MyShopsPart, ShopDetailsBody, ShopLocationBody, ShopOpening, ShopRow, ShopTimes, WeekBody } from '@/types/shop.types';
 import { api } from './fetcher';
 
 export const shopsApi = {
@@ -10,10 +10,14 @@ export const shopsApi = {
     return { items: shops, hasMore };
   },
   start: (details: ShopDetailsBody) => api.post<{ shop: { uuid: string } }>('/shops', details),
-  saveStep: (uuid: string, step: ShopDraftStep, body: ShopDetailsBody | ShopLocationBody | ShopHours) => api.patch<void>(`/shops/${uuid}/${step}`, body),
+  saveStep: (uuid: string, step: ShopDraftStep, body: ShopDetailsBody | ShopLocationBody | WeekBody) => api.patch<void>(`/shops/${uuid}/${step}`, body),
   switchOrders: (uuid: string, isAccepting: boolean) => api.patch<{ opening: ShopOpening }>(`/shops/${uuid}/orders`, { isAccepting }),
   saveSpecialHours: (uuid: string, date: string, times: ShopTimes | null) => api.patch<{ opening: ShopOpening }>(`/shops/${uuid}/special-hours`, { date, times }),
   removeSpecialHours: (uuid: string, date: string) => api.delete<{ opening: ShopOpening }>(`/shops/${uuid}/special-hours/${date}`),
+  addPhoto: (uuid: string, image: File) => api.upload<void>('POST', `/shops/${uuid}/photos`, image),
+  changePhoto: (uuid: string, photo: string, image: File) => api.upload<void>('PUT', `/shops/${uuid}/photos/${photo}`, image),
+  makeMainPhoto: (uuid: string, photo: string) => api.patch<void>(`/shops/${uuid}/photos/${photo}/main`, {}),
+  removePhoto: (uuid: string, photo: string) => api.delete<void>(`/shops/${uuid}/photos/${photo}`),
   productsAfter: async (uuid: string, after: string): Promise<ListPage<ProductCard>> => {
     const { products, hasMore } = await api.get<ProductCards>(`/shops/${uuid}/products?${new URLSearchParams({ after })}`);
     return { items: products, hasMore };

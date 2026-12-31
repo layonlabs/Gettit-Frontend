@@ -42,6 +42,8 @@ export enum ShopDraftStep {
 
 export const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
+export const MONDAY_FIRST = [1, 2, 3, 4, 5, 6, 0];
+
 export const REGISTER_STEPS = [
   { key: RegisterStep.SHOP, label: 'Shop' },
   { key: RegisterStep.LOCATION, label: 'Location' },

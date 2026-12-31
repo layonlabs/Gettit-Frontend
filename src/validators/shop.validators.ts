@@ -3,6 +3,7 @@ import { PHONE_ERROR } from '@/constants/auth.constants';
 import { PINCODE_PATTERN } from '@/constants/patterns.constants';
 import { REGISTER_ERRORS, WEEKDAYS } from '@/constants/shop.constants';
 import { isIndianMobile } from '@/lib/phone.utils';
+import type { ShopTimes } from '@/types/shop.types';
 
 const filled = (message: string) => z.string().trim().min(1, message);
 
@@ -20,13 +21,17 @@ const locationStep = z.object({
   state: filled(REGISTER_ERRORS.state),
 });
 
+const hasTwoTimes = ({ opensAt, closesAt }: ShopTimes) => opensAt !== closesAt;
+
 export const hoursSchema = z
   .object({
     opensAt: z.string(),
     closesAt: z.string(),
     closedDays: z.array(z.number()).max(WEEKDAYS.length - 1, REGISTER_ERRORS.closedDays),
   })
-  .refine(({ opensAt, closesAt }) => opensAt !== closesAt, { path: ['closesAt'], error: REGISTER_ERRORS.closesAt });
+  .refine(hasTwoTimes, { path: ['closesAt'], error: REGISTER_ERRORS.closesAt });
+
+export const weekSchema = z.array(z.object({ isClosed: z.boolean(), times: z.object({ opensAt: z.string(), closesAt: z.string() }) }).refine(({ isClosed, times }) => isClosed || hasTwoTimes(times))).refine((days) => days.some(({ isClosed }) => !isClosed));
 
 const confirmStep = z.object({ hasAgreed: z.literal(true, REGISTER_ERRORS.hasAgreed) });
 

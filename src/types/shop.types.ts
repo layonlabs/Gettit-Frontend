@@ -41,13 +41,29 @@ export interface ShopHours {
   closedDays: number[];
 }
 
-export interface ShopDraft {
+export interface WeekDay {
+  weekday: number;
+  opensAt: string | null;
+  closesAt: string | null;
+}
+
+export interface WeekBody {
+  week: WeekDay[];
+}
+
+export interface DayTimes {
+  isClosed: boolean;
+  times: ShopTimes;
+}
+
+export interface WeekDayTimes extends DayTimes {
+  weekday: number;
+}
+
+export interface ShopDraft extends WeekBody {
   uuid: string;
   name: string;
   phone: string;
-  opensAt: string | null;
-  closesAt: string | null;
-  closedDays: number[];
   addressLine1: string | null;
   addressLine2: string | null;
   area: string | null;
@@ -58,7 +74,7 @@ export interface ShopDraft {
   longitude: number | null;
 }
 
-export interface RegisteredShop extends ShopHours {
+export interface RegisteredShop extends WeekBody {
   uuid: string;
   name: string;
   phone: string;
@@ -70,7 +86,7 @@ export interface RegisteredShop extends ShopHours {
   pincode: string;
 }
 
-export interface ShopDetails extends Pick<RegisteredShop, 'phone' | 'addressLine1' | 'addressLine2' | 'area' | 'city' | 'pincode'> {
+export interface ShopDetails extends Pick<RegisteredShop, 'phone' | 'addressLine1' | 'addressLine2' | 'area' | 'city' | 'pincode'>, Coordinates {
   rejectionReason: string | null;
 }
 
@@ -101,7 +117,7 @@ export interface ShopOpening {
   specialDays: SpecialDay[];
 }
 
-export interface MyShop extends ShopHours {
+export interface MyShop extends WeekBody {
   uuid: string;
   name: string;
   status: ShopStatus;
@@ -112,13 +128,12 @@ export interface MyShop extends ShopHours {
 
 export type ShopInMenu = Pick<MyShop, 'uuid'> & Partial<Pick<MyShop, 'name' | 'status' | 'hasPrices' | 'opening'>>;
 
-export type ShopCardDetails = Omit<RegisteredShop, 'uuid' | 'phone' | 'status'>;
+export type ShopCardDetails = Omit<RegisteredShop, 'uuid' | 'phone' | 'status' | 'week'> & ShopHours;
 
 export type ShopRegistrationErrors = Partial<Record<keyof ShopRegistration, string>>;
 
 export interface ShopPhoto {
-  id: string;
-  file: File;
+  uuid: string;
   url: string;
 }
 

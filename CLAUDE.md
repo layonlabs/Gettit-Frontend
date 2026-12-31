@@ -24,6 +24,7 @@ Decide each part with the user first, then create its files. Show a preview befo
 - **Shop registration** is `/business/register`: four steps, each saved to a draft. See `docs/features/shop-registration.md`.
 - **Fixing a rejected shop** is the same form at `/business/register/[uuid]`, never a second form. See `docs/features/fix-shop.md`.
 - **Shop products** are cards with a picture and a switch, and one price page for every product, built from its options. Pages with a Save button use `useLeaveGuard`. See `docs/features/shop-products.md`.
+- **Pictures:** clicking one only opens it large (`PhotoViewer`), and changes are behind `PencilButton`. See `docs/features/shop-photos.md`.
 - **Shop pages** all use `ShopShell`, start with `requireShopOwner()` and `requireMyShop(uuid)`, and never show empty numbers. A tab is added only when its page is built. The one switch for orders is "Accept orders", never "open" or "close". See `docs/features/shop-pages.md`.
 - **Skeletons:** every page that loads data has a `loading.tsx` with its own skeleton from `components/shared/page-skeletons.tsx`, in the same shape as the page. Tabs kept in the URL use `LinkTabs`, which opens the tab and shows its `skeleton` at once. Only the open tab's data is loaded. See `docs/features/loading.md`.
 - **Waiting:** anything that waits for the backend shows a spinner and words at once. `Button` does it with `isBusy` and `busyText`. Elsewhere use `Spinner` from `components/ui/`, centred when it fills an empty box.

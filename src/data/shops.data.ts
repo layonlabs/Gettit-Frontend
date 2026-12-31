@@ -1,4 +1,4 @@
-import { ClipboardList, LayoutDashboard, Store, Tags } from 'lucide-react';
+import { LayoutDashboard, Store, Tags } from 'lucide-react';
 import { SHOP_PATHS } from '@/constants/paths.constants';
 import { RegisterStep, SetupState, ShopStatus } from '@/constants/shop.constants';
 
@@ -73,5 +73,5 @@ export const SHOP_LIST_TAB = { label: 'Your shops', icon: Store, href: SHOP_PATH
 export const SHOP_TABS = [
   { label: 'Overview', icon: LayoutDashboard, path: '' },
   { label: 'Products', icon: Tags, path: '/products' },
-  { label: 'Details', icon: ClipboardList, path: '/details' },
+  { label: 'My shop', icon: Store, path: '/details' },
 ];

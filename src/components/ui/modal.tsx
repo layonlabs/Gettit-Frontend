@@ -13,14 +13,15 @@ interface ModalProps {
   title: string;
   subtitle?: string;
   picture?: React.ReactNode;
+  staysOnOutsideTap?: boolean;
   children: React.ReactNode;
 }
 
-export function Modal({ isOpen, onClose, title, subtitle, picture, children }: ModalProps) {
+export function Modal({ isOpen, onClose, title, subtitle, picture, staysOnOutsideTap, children }: ModalProps) {
   const keyboardInset = useKeyboardInset();
 
   return (
-    <Dialog.Root open={isOpen} onOpenChange={(open) => !open && onClose()}>
+    <Dialog.Root open={isOpen} disablePointerDismissal={staysOnOutsideTap} onOpenChange={(open) => !open && onClose()}>
       <Dialog.Portal>
         <Dialog.Backdrop className={`fixed inset-0 z-40 bg-overlay backdrop-blur-xs ${FADE}`} />
         <Dialog.Viewport className="fixed inset-0 z-40 flex items-end justify-center pt-6 sm:items-center sm:p-6" style={{ paddingBottom: keyboardInset || undefined }}>

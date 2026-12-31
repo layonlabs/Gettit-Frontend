@@ -94,6 +94,10 @@ export function AdminShopSkeleton() {
               <DetailRowsSkeleton rows={2} />
             </div>
           </div>
+          <div className={`p-5 lg:p-6 ${CARD}`}>
+            <Skeleton className="h-5 w-20" />
+            <Skeleton className="mt-3 h-28" />
+          </div>
           <div className={`overflow-hidden ${CARD}`}>
             <Skeleton className="h-56 rounded-none! lg:h-96" />
             <div className="p-5 lg:p-6">
@@ -212,28 +216,25 @@ export function ShopOverviewSkeleton() {
 
 export function ShopDetailsSkeleton() {
   return (
-    <Loading className="lg:grid lg:grid-cols-[minmax(0,1fr)_23.75rem] lg:gap-8">
-      <div>
-        <div className="flex min-h-11 items-center">
-          <Skeleton className="h-6 w-32" />
+    <Loading>
+      <Skeleton className="h-52 sm:h-84 2xl:h-105" />
+      <Skeleton className="mt-6 h-9 w-3/5 sm:w-72" />
+      <Skeleton className="mt-2 h-5 w-44" />
+      <div className="mt-6 grid gap-x-14 gap-y-8 border-t pt-7 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+        <div>
+          <Skeleton className="h-7 w-24" />
+          <Skeleton className="mt-4 h-48 sm:h-56" />
+          <Skeleton className="mt-4 h-5 w-4/5" />
+          <Skeleton className="mt-3 h-5 w-2/5" />
         </div>
-        <div className={`mt-4 divide-y px-5 ${OUTLINED}`}>
-          <DetailRowsSkeleton rows={2} />
-        </div>
-        <Skeleton className="mt-8 h-6 w-32" />
-        <div className={`mt-4 divide-y px-5 ${OUTLINED}`}>
-          <DetailRowsSkeleton rows={2} />
-        </div>
-      </div>
-      <div className="hidden lg:block">
-        <Skeleton className="mb-4 h-6 w-56" />
-        <div className={`overflow-hidden ${OUTLINED}`}>
-          <Skeleton className="h-46 rounded-none!" />
-          <div className="grid gap-3 p-5">
-            <Skeleton className="h-5 w-3/5" />
-            <Skeleton className="h-4 w-2/5" />
-            <Skeleton className="h-4 w-4/5" />
-          </div>
+        <div>
+          <Skeleton className="h-7 w-32" />
+          {Array.from({ length: 7 }, (_, day) => (
+            <div key={day} className="mt-4 flex justify-between">
+              <Skeleton className="h-5 w-24" />
+              <Skeleton className="h-5 w-28" />
+            </div>
+          ))}
         </div>
       </div>
     </Loading>

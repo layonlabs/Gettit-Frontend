@@ -1,8 +1,8 @@
 import { SPECIAL_DAYS_AHEAD, ShopStatus, WEEKDAYS } from '@/constants/shop.constants';
 import { SHOP_STATUS_TEXT } from '@/data/shops.data';
-import type { MyShop, ShopHours, ShopOpening, ShopTimes, SpecialDay } from '@/types/shop.types';
+import type { DayTimes, MyShop, ShopOpening, SpecialDay, WeekDay } from '@/types/shop.types';
 import type { SelectOption } from '@/types/ui.types';
-import { showTime, showTimes } from './shop-hours.utils';
+import { getUsualTimes, showTime, toDayTimes } from './shop-hours.utils';
 import { addDays, DAY_MS, showShortDate, toIndiaClock, toIndiaDate, weekdayOf } from './time.utils';
 
 const showClock = (time: string) => showTime(toIndiaClock(Date.parse(time)));
@@ -13,16 +13,11 @@ export function listOtherDays({ today, workingDay }: ShopOpening): SelectOption[
   return days.filter((day) => day !== workingDay).map((day) => ({ value: day, label: names[day] ? `${names[day]} (${showShortDate(day)})` : showShortDate(day) }));
 }
 
-export function getDayTimes(date: string, { opensAt, closesAt, closedDays }: ShopHours, specialDays: SpecialDay[]): { isSpecial: boolean; isClosed: boolean; times: ShopTimes } {
-  const normal = { opensAt, closesAt };
+export function getDayTimes(date: string, week: WeekDay[], specialDays: SpecialDay[]): DayTimes & { isSpecial: boolean } {
+  const usual = getUsualTimes(week);
+  const normal = toDayTimes(week.find(({ weekday }) => weekday === weekdayOf(date))!, usual);
   const special = specialDays.find((day) => day.date === date);
-  if (!special) return { isSpecial: false, isClosed: closedDays.includes(weekdayOf(date)), times: normal };
-  const isClosed = !special.opensAt || !special.closesAt;
-  return { isSpecial: true, isClosed, times: { opensAt: special.opensAt ?? opensAt, closesAt: special.closesAt ?? closesAt } };
-}
-
-export function showSpecialDay({ date, opensAt, closesAt }: SpecialDay): string {
-  return `${showShortDate(date)}: ${opensAt && closesAt ? showTimes({ opensAt, closesAt }) : 'closed'}`;
+  return special ? { isSpecial: true, ...toDayTimes(special, normal.times) } : { isSpecial: false, ...normal };
 }
 
 function showClosing(time: string): string {

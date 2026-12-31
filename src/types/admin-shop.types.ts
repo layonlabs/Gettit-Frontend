@@ -1,5 +1,5 @@
 import type { ShopEventKind, ShopStatus } from '@/constants/shop.constants';
-import type { RegisteredShop, ShopPlace, ShopRow } from './shop.types';
+import type { RegisteredShop, ShopPhoto, ShopPlace, ShopRow } from './shop.types';
 
 export interface AdminShopRow extends ShopRow {
   ownerName: string;
@@ -45,6 +45,7 @@ export interface AdminShopReview {
   shop: AdminShop;
   similarShops: ShopRow[];
   decisions: PastDecision[];
+  photos: ShopPhoto[];
 }
 
 export type ShopChoice = { decision: ShopStatus.APPROVED } | { decision: ShopStatus.REJECTED; reason: string };

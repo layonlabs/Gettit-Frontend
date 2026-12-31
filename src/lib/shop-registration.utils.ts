@@ -1,10 +1,9 @@
 import { COUNTRY_CODE } from '@/constants/auth.constants';
 import { REGISTER_ERRORS, ShopDraftStep } from '@/constants/shop.constants';
 import { toMobileDigits } from '@/lib/phone.utils';
-import type { ShopDetailsBody, ShopDraft, ShopHours, ShopLocationBody, ShopRegistration, ShopRegistrationErrors } from '@/types/shop.types';
+import { getUsualHours, listWeek, spreadHours, toWeek, USUAL_TIMES } from '@/lib/shop-hours.utils';
+import type { ShopDetailsBody, ShopDraft, ShopLocationBody, ShopRegistration, ShopRegistrationErrors, WeekBody } from '@/types/shop.types';
 import { REGISTER_STEP_SCHEMAS } from '@/validators/shop.validators';
-
-export const USUAL_TIMES = { opensAt: '09:00', closesAt: '21:00' };
 
 export const EMPTY_REGISTRATION: ShopRegistration = {
   shopName: '',
@@ -33,11 +32,11 @@ export async function findErrors(step: number, form: ShopRegistration): Promise<
 export function countFinishedSteps(draft: ShopDraft | null): number {
   if (!draft) return 0;
   if (draft.latitude === null) return 1;
-  return draft.opensAt === null ? 2 : 3;
+  return draft.week.length ? 3 : 2;
 }
 
 export function fromDraft(draft: ShopDraft): Partial<ShopRegistration> {
-  const { name, phone, latitude, longitude, opensAt, closesAt, closedDays } = draft;
+  const { name, phone, latitude, longitude, week } = draft;
   return {
     shopName: name,
     phone: toMobileDigits(phone),
@@ -48,7 +47,7 @@ export function fromDraft(draft: ShopDraft): Partial<ShopRegistration> {
     area: draft.area ?? '',
     city: draft.city ?? '',
     state: draft.state ?? '',
-    ...(opensAt && closesAt && { opensAt, closesAt, closedDays }),
+    ...(week.length > 0 && getUsualHours(listWeek(week), USUAL_TIMES)),
   };
 }
 
@@ -61,8 +60,8 @@ export function toLocation({ location, addressLine1, addressLine2, area, city, s
   return { latitude, longitude, addressLine1, addressLine2: addressLine2.trim() || undefined, area, city, state, pincode };
 }
 
-export function toHours({ opensAt, closesAt, closedDays }: ShopRegistration): ShopHours {
-  return { opensAt, closesAt, closedDays };
+export function toHours({ opensAt, closesAt, closedDays }: ShopRegistration): WeekBody {
+  return { week: toWeek(spreadHours({ opensAt, closesAt, closedDays })) };
 }
 
 export const DRAFT_STEPS = [

@@ -9,7 +9,7 @@ import type { Coordinates } from '@/types/shop.types';
 function SpotMapView({ latitude, longitude }: Coordinates) {
   const hasFailed = useMapFailure();
   if (hasFailed) {
-    return <p className="grid h-full place-items-center px-6 text-center text-muted-foreground">The map didn&apos;t load. Use the buttons below to see the spot.</p>;
+    return <p className="grid h-full place-items-center px-6 text-center text-muted-foreground">The map didn&apos;t load.</p>;
   }
 
   return (

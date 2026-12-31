@@ -4,18 +4,20 @@ import { SelectField } from '@/components/shared/select-field';
 import { Button } from '@/components/ui/button';
 import { Modal, ModalBody, ModalFooter } from '@/components/ui/modal';
 import { SHOP_PATHS } from '@/constants/paths.constants';
-import { useSaveTiming } from '@/hooks/use-save-timing';
+import { WEEKDAYS } from '@/constants/shop.constants';
+import { ToastId } from '@/constants/app.constants';
+import { useSave } from '@/hooks/use-save';
 import { shopsApi } from '@/lib/api/shops.api';
 import { countOpenHours, isAllDay } from '@/lib/shop-hours.utils';
 import { getDayTimes, listOtherDays } from '@/lib/shop-opening.utils';
-import { showShortDate } from '@/lib/time.utils';
-import type { ShopHours, ShopOpening, ShopTimes } from '@/types/shop.types';
+import { showShortDate, weekdayOf } from '@/lib/time.utils';
+import type { ShopOpening, ShopTimes, WeekDay } from '@/types/shop.types';
 import { TimeFields } from './time-fields';
 
 interface SpecialHoursModalProps {
   isOpen: boolean;
   shopUuid: string;
-  hours: ShopHours;
+  week: WeekDay[];
   opening: ShopOpening;
   day: string;
   onChooseDay?: (day: string) => void;
@@ -25,7 +27,7 @@ interface SpecialHoursModalProps {
 
 export function SpecialHoursModal({ isOpen, onClose, onSaved, ...props }: SpecialHoursModalProps) {
   const { shopUuid, day, onChooseDay } = props;
-  const { saving, save } = useSaveTiming();
+  const { saving, save } = useSave(ToastId.OPENING);
 
   const close = () => {
     if (!saving) onClose();
@@ -42,8 +44,8 @@ export function SpecialHoursModal({ isOpen, onClose, onSaved, ...props }: Specia
     <Modal
       isOpen={isOpen}
       onClose={close}
-      title={onChooseDay ? 'Change another day' : "Change today's timing"}
-      subtitle={onChooseDay ? 'Such as a festival. Your other days stay the same.' : showShortDate(day)}
+      title={onChooseDay ? 'Add a holiday' : "Change today's timing"}
+      subtitle={onChooseDay ? 'Only this day changes. Your other days stay the same.' : showShortDate(day)}
     >
       <SpecialHoursForm
         key={day}
@@ -51,7 +53,7 @@ export function SpecialHoursModal({ isOpen, onClose, onSaved, ...props }: Specia
         saving={saving}
         onClose={close}
         onSave={(times) => saveDay('day', () => shopsApi.saveSpecialHours(shopUuid, day, times), `Timing saved for ${onChooseDay ? showShortDate(day) : 'today'}.`)}
-        onRemove={() => saveDay('normal', () => shopsApi.removeSpecialHours(shopUuid, day), 'Back to your normal timing.')}
+        onRemove={() => saveDay('normal', () => shopsApi.removeSpecialHours(shopUuid, day), 'Back to your usual hours.')}
       />
     </Modal>
   );
@@ -63,10 +65,10 @@ interface SpecialHoursFormProps extends Omit<SpecialHoursModalProps, 'isOpen' | 
   onRemove: () => void;
 }
 
-function SpecialHoursForm({ shopUuid, hours, opening, day, saving, onChooseDay, onClose, onSave, onRemove }: SpecialHoursFormProps) {
-  const saved = getDayTimes(day, hours, opening.specialDays);
-  const normal = getDayTimes(day, hours, []);
-  const [isClosed, setIsClosed] = useState(saved.isClosed);
+function SpecialHoursForm({ shopUuid, week, opening, day, saving, onChooseDay, onClose, onSave, onRemove }: SpecialHoursFormProps) {
+  const saved = getDayTimes(day, week, opening.specialDays);
+  const normal = getDayTimes(day, week, []);
+  const [isClosed, setIsClosed] = useState(saved.isClosed || (!!onChooseDay && !saved.isSpecial));
   const [times, setTimes] = useState(saved.times);
   const isBusy = !!saving;
 
@@ -85,19 +87,20 @@ function SpecialHoursForm({ shopUuid, hours, opening, day, saving, onChooseDay, 
         <div className="grid gap-4">
           {onChooseDay && <SelectField id="day" label="Day" value={day} disabled={isBusy} options={listOtherDays(opening)} onChange={onChooseDay} />}
           <TimeFields times={times} normalTimes={normal.times} isClosed={isClosed} onChange={setTimes} onCloseDay={setIsClosed} />
+          {onChooseDay && normal.isClosed && isClosed && <p className="-mt-2 text-[15px] text-muted-foreground">You are already closed every {WEEKDAYS[weekdayOf(day)]}.</p>}
           {saved.isSpecial && (
             <Button variant="link" isBusy={saving === 'normal'} busyText="Saving…" disabled={isBusy} onClick={onRemove} className="-mx-2 -mt-3 justify-self-start">
-              Go back to normal timing
+              Go back to my usual hours
             </Button>
           )}
           {!onChooseDay && (
             <p className="border-t pt-4 text-[15px] text-muted-foreground">
-              Another day, or every week?{' '}
+              A holiday, or every week?{' '}
               <Link
                 href={`${SHOP_PATHS.shops}/${shopUuid}/details`}
                 className="rounded-md font-semibold whitespace-nowrap text-foreground underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring"
               >
-                Go to Details
+                Go to My shop
               </Link>
             </p>
           )}

@@ -14,10 +14,11 @@ import { googleMapsLink, streetViewLink } from '@/lib/location.utils';
 import { showMobile } from '@/lib/phone.utils';
 import { buildPrivateMetadata } from '@/lib/seo.utils';
 import { joinFilled } from '@/lib/common.utils';
-import { showDays, showTimes } from '@/lib/shop-hours.utils';
+import { showClosedDays, showWeekTimes } from '@/lib/shop-hours.utils';
 import { showDateTime } from '@/lib/time.utils';
 import { AdminShell } from '../../_components/admin-shell';
 import { DecisionActions } from './_components/decision-actions';
+import { ReviewPhotos } from './_components/review-photos';
 import { ShopHistory } from './_components/shop-history';
 
 interface AdminShopPageProps {
@@ -34,8 +35,9 @@ export async function generateMetadata({ params }: AdminShopPageProps): Promise<
 
 export default async function AdminShopPage({ params }: AdminShopPageProps) {
   const user = await requireRole(UserRole.ADMIN);
-  const { shop, similarShops, decisions } = await loadShopReview((await params).uuid);
-  const { owner, status, closedDays } = shop;
+  const { shop, similarShops, decisions, photos } = await loadShopReview((await params).uuid);
+  const { owner, status, week } = shop;
+  const closedDays = showClosedDays(week);
   const { label, dot } = ADMIN_STATUS_TEXT[status];
   const isWaiting = status === ShopStatus.PENDING;
   const hasHistory = decisions.length > 0;
@@ -50,7 +52,7 @@ export default async function AdminShopPage({ params }: AdminShopPageProps) {
       title: 'Shop',
       details: [
         { label: 'Phone', icon: Phone, value: phoneLink(shop.phone) },
-        { label: 'Hours', icon: Clock, value: `${showTimes(shop)}, ${closedDays.length ? `closed on ${showDays(closedDays)}` : 'open every day'}` },
+        { label: 'Hours', icon: Clock, value: `${showWeekTimes(week)}; ${closedDays ? `closed on ${closedDays}` : 'open every day'}` },
       ],
     },
     {
@@ -124,6 +126,11 @@ export default async function AdminShopPage({ params }: AdminShopPageProps) {
                 </dl>
               </div>
             ))}
+          </section>
+
+          <section className={`p-5 lg:p-6 ${CARD}`}>
+            <h2 className="text-lg font-semibold">Photos</h2>
+            <ReviewPhotos shopUuid={shop.uuid} photos={photos} />
           </section>
 
           <section aria-label="Location" className={`flex flex-col overflow-hidden ${CARD}`}>
