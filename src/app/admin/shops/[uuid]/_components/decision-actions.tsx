@@ -9,7 +9,7 @@ import { Modal, ModalBody, ModalFooter } from '@/components/ui/modal';
 import { ToastId } from '@/constants/app.constants';
 import { ADMIN_PATHS } from '@/constants/paths.constants';
 import { SHOP_CHANGED_CODE, ShopStatus } from '@/constants/shop.constants';
-import { APPROVAL_NOTES } from '@/data/admin-shops.data';
+import { APPROVAL_NOTES, QUICK_REASONS } from '@/data/admin-shops.data';
 import { adminApi } from '@/lib/api/admin.api';
 import { ApiClientError } from '@/lib/api/fetcher';
 import { failureMessage } from '@/lib/common.utils';
@@ -77,7 +77,7 @@ export function DecisionActions({ shop: { uuid, name, area, city, submittedAt } 
       </Modal>
 
       <Modal isOpen={open === ShopStatus.REJECTED} onClose={close} title="Reject this shop?" subtitle={name}>
-        <RejectForm isBusy={isBusy} onReject={(reason) => void save({ decision: ShopStatus.REJECTED, reason })} onCancel={close} />
+        <RejectForm reasons={QUICK_REASONS} isBusy={isBusy} onReject={(reason) => void save({ decision: ShopStatus.REJECTED, reason })} onCancel={close} />
       </Modal>
     </>
   );

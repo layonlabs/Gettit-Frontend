@@ -10,13 +10,14 @@ import { ShopStatus } from '@/constants/shop.constants';
 import { ADMIN_STATUS_TEXT } from '@/data/admin-shops.data';
 import { loadShopReview } from '@/lib/admin-shops';
 import { requireRole } from '@/lib/auth-guard';
-import { googleMapsLink, streetViewLink } from '@/lib/location.utils';
+import { compareAddresses, googleMapsLink, streetViewLink } from '@/lib/location.utils';
 import { showMobile } from '@/lib/phone.utils';
 import { buildPrivateMetadata } from '@/lib/seo.utils';
 import { joinFilled } from '@/lib/common.utils';
 import { showClosedDays, showWeekTimes } from '@/lib/shop-hours.utils';
 import { showDateTime } from '@/lib/time.utils';
 import { AdminShell } from '../../_components/admin-shell';
+import { ChangeReview } from './_components/change-review';
 import { DecisionActions } from './_components/decision-actions';
 import { ReviewPhotos } from './_components/review-photos';
 import { ShopHistory } from './_components/shop-history';
@@ -35,12 +36,14 @@ export async function generateMetadata({ params }: AdminShopPageProps): Promise<
 
 export default async function AdminShopPage({ params }: AdminShopPageProps) {
   const user = await requireRole(UserRole.ADMIN);
-  const { shop, similarShops, decisions, photos } = await loadShopReview((await params).uuid);
+  const { shop, similarShops, decisions, photos, changes, sameNameShops } = await loadShopReview((await params).uuid);
   const { owner, status, week } = shop;
   const closedDays = showClosedDays(week);
   const { label, dot } = ADMIN_STATUS_TEXT[status];
   const isWaiting = status === ShopStatus.PENDING;
-  const hasHistory = decisions.length > 0;
+  const waitingChanges = changes.filter((change) => change.status === ShopStatus.PENDING).reverse();
+  const isMoving = waitingChanges.some(({ newAddress }) => newAddress && compareAddresses(shop, newAddress).next.spot);
+  const hasHistoryFirst = decisions.length > 0 && waitingChanges.length === 0;
 
   const phoneLink = (phone: string) => (
     <a href={`tel:${phone}`} className={CONTACT_LINK}>
@@ -81,7 +84,9 @@ export default async function AdminShopPage({ params }: AdminShopPageProps) {
           <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-muted-foreground">
             <StatusDot className={dot} />
             <span className="font-medium text-foreground">{label}</span>
-            <span>{isWaiting ? `for approval since ${showDateTime(shop.submittedAt)}` : `on ${showDateTime(decisions[0]?.createdAt ?? shop.submittedAt)}`}</span>
+            <span>
+              {isWaiting ? `for approval since ${showDateTime(shop.submittedAt)}` : `on ${showDateTime(decisions[0]?.createdAt ?? shop.submittedAt)}`}
+            </span>
           </p>
         </div>
         {isWaiting && <DecisionActions shop={shop} />}
@@ -89,6 +94,8 @@ export default async function AdminShopPage({ params }: AdminShopPageProps) {
 
       <div className={`mt-5 grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-6 ${isWaiting ? 'max-lg:pb-24' : ''}`}>
         <div className="grid grid-cols-1 content-start gap-4 lg:gap-6">
+          <ChangeReview shop={shop} waiting={waitingChanges} photos={photos} sameNameShops={sameNameShops} />
+
           {similarShops.length > 0 && (
             <section className={`flex gap-3 p-5 lg:px-6 ${CARD}`}>
               <TriangleAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-destructive" />
@@ -133,29 +140,31 @@ export default async function AdminShopPage({ params }: AdminShopPageProps) {
             <ReviewPhotos shopUuid={shop.uuid} photos={photos} />
           </section>
 
-          <section aria-label="Location" className={`flex flex-col overflow-hidden ${CARD}`}>
-            <SpotMap latitude={shop.latitude} longitude={shop.longitude} className="h-56 lg:h-96" />
-            <div className="p-5 lg:p-6">
-              <p className="flex gap-2.5 font-medium wrap-anywhere">
-                <MapPin aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-muted-foreground" />
-                {joinFilled([shop.addressLine1, shop.addressLine2, shop.area, `${shop.city} ${shop.pincode}`, shop.state])}
-              </p>
-              <div className="mt-4 flex flex-wrap gap-3">
-                <a href={streetViewLink(shop)} target="_blank" rel="noreferrer" className={buttonStyle('outline', 'h-11! gap-2 px-4!')}>
-                  Street View
-                  <ExternalLink aria-hidden="true" className="size-4" />
-                </a>
-                <a href={googleMapsLink(shop)} target="_blank" rel="noreferrer" className={buttonStyle('outline', 'h-11! gap-2 px-4!')}>
-                  Google Maps
-                  <ExternalLink aria-hidden="true" className="size-4" />
-                </a>
+          {!isMoving && (
+            <section aria-label="Location" className={`flex flex-col overflow-hidden ${CARD}`}>
+              <SpotMap latitude={shop.latitude} longitude={shop.longitude} className="h-56 lg:h-96" />
+              <div className="p-5 lg:p-6">
+                <p className="flex gap-2.5 font-medium wrap-anywhere">
+                  <MapPin aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-muted-foreground" />
+                  {joinFilled([shop.addressLine1, shop.addressLine2, shop.area, `${shop.city} ${shop.pincode}`, shop.state])}
+                </p>
+                <div className="mt-4 flex flex-wrap gap-3">
+                  <a href={streetViewLink(shop)} target="_blank" rel="noreferrer" className={buttonStyle('outline', 'h-11! gap-2 px-4!')}>
+                    Street View
+                    <ExternalLink aria-hidden="true" className="size-4" />
+                  </a>
+                  <a href={googleMapsLink(shop)} target="_blank" rel="noreferrer" className={buttonStyle('outline', 'h-11! gap-2 px-4!')}>
+                    Google Maps
+                    <ExternalLink aria-hidden="true" className="size-4" />
+                  </a>
+                </div>
               </div>
-            </div>
-          </section>
+            </section>
+          )}
         </div>
 
-        <section className={`self-start p-5 lg:p-6 ${hasHistory ? 'max-lg:order-first' : ''} ${CARD}`}>
-          <ShopHistory shop={shop} decisions={decisions} />
+        <section className={`self-start p-5 lg:p-6 ${hasHistoryFirst ? 'max-lg:order-first' : ''} ${CARD}`}>
+          <ShopHistory shop={shop} decisions={decisions} changes={changes} />
         </section>
       </div>
     </AdminShell>

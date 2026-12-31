@@ -5,20 +5,12 @@ import { useState } from 'react';
 import { SpotMap } from '@/components/address/spot-map';
 import { PencilButton } from '@/components/shared/pencil-button';
 import { ShopStatus } from '@/constants/shop.constants';
-import { joinFilled } from '@/lib/common.utils';
+import { compareAddresses, showAddress } from '@/lib/location.utils';
 import { showMobile } from '@/lib/phone.utils';
-import type { ChangeSide, ShopAddress, ShopChange, ShopDetails } from '@/types/shop.types';
+import type { ShopChange, ShopDetails } from '@/types/shop.types';
 import { AddressModal } from './address-modal';
 import { ChangeNote } from './change-note';
 import { PhoneModal } from './phone-modal';
-
-const showAddress = ({ addressLine1, addressLine2, area, city, pincode }: ShopAddress) => joinFilled([addressLine1, addressLine2, area, `${city} ${pincode}`]);
-
-function compareAddresses(now: ShopAddress, next: ShopAddress) {
-  const hasMoved = now.latitude !== next.latitude || now.longitude !== next.longitude;
-  const toSide = (address: ShopAddress): ChangeSide => ({ value: showAddress(address), spot: hasMoved ? address : undefined });
-  return { now: toSide(now), next: toSide(next) };
-}
 
 interface FindUsProps {
   shopUuid: string;

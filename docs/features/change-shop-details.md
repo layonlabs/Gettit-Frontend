@@ -20,7 +20,7 @@ The popup compares "Customers see now" with "After we approve", and has Cancel c
 
 The door in the drawing says "Open" only when customers can order (`isOpenNow`), the same rule as the label under the name.
 
-A "not approved" note goes away after 30 days, or when a new one is sent. The owner has no history list, because the old ones are only useful to admin.
+A "not approved" note goes away after 30 days, or when a new one is sent. The owner has no history list. Admin has it, see `admin-shops.md`.
 
 ## Shared parts
 

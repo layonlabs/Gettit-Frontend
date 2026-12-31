@@ -11,7 +11,13 @@ import { useSave } from '@/hooks/use-save';
 import { adminApi } from '@/lib/api/admin.api';
 import type { ShopPhoto } from '@/types/shop.types';
 
-export function ReviewPhotos({ shopUuid, photos }: { shopUuid: string; photos: ShopPhoto[] }) {
+interface ReviewPhotosProps {
+  shopUuid: string;
+  photos: ShopPhoto[];
+  canRemove?: boolean;
+}
+
+export function ReviewPhotos({ shopUuid, photos, canRemove = true }: ReviewPhotosProps) {
   const { saving, isRefreshing, save } = useSave(ToastId.PHOTOS);
   const [menu, setMenu] = useState<{ anchor: HTMLElement; uuid: string } | null>(null);
   const [openAt, setOpenAt] = useState<number | null>(null);
@@ -40,6 +46,7 @@ export function ReviewPhotos({ shopUuid, photos }: { shopUuid: string; photos: S
             >
               <Image src={url} alt="" fill unoptimized className="-z-1 object-cover" />
             </button>
+            {canRemove && (
             <PencilButton
               isOnPhoto
               label={`Remove photo ${index + 1}`}
@@ -50,6 +57,7 @@ export function ReviewPhotos({ shopUuid, photos }: { shopUuid: string; photos: S
               className="right-1.5 bottom-1.5 border-card"
               onClick={({ currentTarget }) => setMenu(menu?.uuid === uuid ? null : { anchor: currentTarget, uuid })}
             />
+            )}
           </li>
         ))}
       </ul>

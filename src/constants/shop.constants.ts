@@ -61,6 +61,8 @@ export const HOURS_STEP = findStep(RegisterStep.HOURS);
 
 export const LEAVE_FORM_CODES = ['DRAFT_EXISTS', 'NOT_EDITABLE', 'SHOP_NOT_FOUND', 'OWNER_DETAILS_NEEDED'];
 
+export const CHANGES_TAB = 'changes';
+
 export const SHOP_CHANGED_CODE = 'SHOP_CHANGED';
 
 export const REGISTER_ERRORS = {

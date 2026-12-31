@@ -89,7 +89,9 @@ export interface RegisteredShop extends WeekBody {
   pincode: string;
 }
 
-export interface ShopAddress extends Pick<RegisteredShop, 'addressLine1' | 'addressLine2' | 'area' | 'city' | 'pincode'>, ShopPlace {}
+export type AddressWords = Pick<RegisteredShop, 'addressLine1' | 'addressLine2' | 'area' | 'city' | 'pincode'>;
+
+export interface ShopAddress extends AddressWords, ShopPlace {}
 
 export interface ShopDetails extends ShopAddress {
   phone: string;

@@ -3,16 +3,18 @@ import { TextAreaField } from '@/components/shared/text-area-field';
 import { Button } from '@/components/ui/button';
 import { ModalBody, ModalFooter } from '@/components/ui/modal';
 import { REASON_MAX_LENGTH } from '@/constants/shop.constants';
-import { QUICK_REASONS } from '@/data/admin-shops.data';
+import type { QuickReason } from '@/types/admin-shop.types';
 import { reasonSchema } from '@/validators/admin-shop.validators';
 
 interface RejectFormProps {
+  reasons: QuickReason[];
+  note?: string;
   isBusy: boolean;
   onReject: (reason: string) => void;
   onCancel: () => void;
 }
 
-export function RejectForm({ isBusy, onReject, onCancel }: RejectFormProps) {
+export function RejectForm({ reasons, note = 'The shop owner will see this message.', isBusy, onReject, onCancel }: RejectFormProps) {
   const [reason, setReason] = useState('');
   const [error, setError] = useState('');
 
@@ -33,7 +35,7 @@ export function RejectForm({ isBusy, onReject, onCancel }: RejectFormProps) {
       <ModalBody>
       <p id="quick-reasons" className="mb-2 font-medium">Pick a common reason, or write your own</p>
       <div role="group" aria-labelledby="quick-reasons" className="flex flex-wrap gap-2">
-        {QUICK_REASONS.map((quick) => (
+        {reasons.map((quick) => (
           <button
             key={quick.label}
             type="button"
@@ -52,7 +54,7 @@ export function RejectForm({ isBusy, onReject, onCancel }: RejectFormProps) {
           required
           maxLength={REASON_MAX_LENGTH}
           placeholder="e.g. Please add your shop number to the address."
-          hint="The shop owner will see this message."
+          hint={note}
           value={reason}
           error={error}
           onChange={(event) => change(event.target.value)}

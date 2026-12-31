@@ -6,13 +6,14 @@ import { useCallback } from 'react';
 import { LoadMore } from '@/components/shared/load-more';
 import { StatusDot } from '@/components/ui/status-dot';
 import { ADMIN_PATHS } from '@/constants/paths.constants';
-import { LATE_HOURS, ShopStatus } from '@/constants/shop.constants';
+import { ShopStatus } from '@/constants/shop.constants';
 import { ADMIN_STATUS_TEXT } from '@/data/admin-shops.data';
 import { useInfiniteList } from '@/hooks/use-infinite-list';
 import { adminApi } from '@/lib/api/admin.api';
-import { hoursSince, showDate, showTimeSince } from '@/lib/time.utils';
+import { showDate } from '@/lib/time.utils';
 import type { AdminShopFilters, AdminShopRow } from '@/types/admin-shop.types';
 import type { ListPage } from '@/types/list.types';
+import { WaitingTime } from './waiting-time';
 
 const COLUMNS = 'lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,1.5fr)_11rem_1.25rem] lg:gap-6';
 
@@ -39,7 +40,6 @@ export function ShopTable({ firstPage, filters }: { firstPage: ListPage<AdminSho
         </div>
         <ul className="divide-y">
           {items.map(({ uuid, name, area, city, ownerName, since }) => {
-            const isLate = isWaiting && hoursSince(since) >= LATE_HOURS;
             return (
               <li key={uuid}>
                 <Link
@@ -54,11 +54,17 @@ export function ShopTable({ firstPage, filters }: { firstPage: ListPage<AdminSho
                   </span>
                   <span className="col-start-1 mt-1 truncate text-sm lg:col-auto lg:mt-0 lg:text-base">{ownerName}</span>
                   <span className="col-start-1 mt-1 flex items-center gap-2 text-sm tabular-nums lg:col-auto lg:mt-0 lg:text-base">
-                    <StatusDot className={isLate ? 'bg-destructive' : dot} />
-                    <span suppressHydrationWarning className={isLate ? 'font-semibold' : ''}>
-                      <span className="lg:sr-only">{timeLabel} </span>
-                      {isWaiting ? showTimeSince(since).replace('Just now', 'under a minute') : showDate(since)}
-                    </span>
+                    {isWaiting ? (
+                      <WaitingTime since={since} />
+                    ) : (
+                      <>
+                        <StatusDot className={dot} />
+                        <span>
+                          <span className="lg:sr-only">{timeLabel} </span>
+                          {showDate(since)}
+                        </span>
+                      </>
+                    )}
                   </span>
                   <ChevronRight aria-hidden="true" className="col-start-2 row-span-3 row-start-1 size-5 text-muted-foreground lg:col-auto lg:row-auto" />
                 </Link>

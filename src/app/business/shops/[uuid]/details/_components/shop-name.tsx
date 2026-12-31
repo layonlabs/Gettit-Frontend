@@ -106,6 +106,7 @@ function NameForm({ name, firstName, isSaving, onCancel, onSend }: NameFormProps
               setError('');
             }}
           />
+          <p className="text-[15px] text-muted-foreground">New board outside? Add a photo of it too, so we can approve faster.</p>
           <ChangeSteps />
         </div>
       </ModalBody>

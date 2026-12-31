@@ -11,6 +11,11 @@ export async function loadShops(filters: AdminShopFilters) {
   return adminServerApi.shops(filters, await headers());
 }
 
+export async function loadShopChanges(search: string) {
+  await requireRole(UserRole.ADMIN);
+  return adminServerApi.shopChanges(search, await headers());
+}
+
 export const loadShopReview = cache(async (uuid: string) => {
   await requireRole(UserRole.ADMIN);
   return orNotFound(adminServerApi.shop(uuid, await headers()));

@@ -1,6 +1,6 @@
 import { Clock, TriangleAlert } from 'lucide-react';
 import { useState } from 'react';
-import { SpotMap } from '@/components/address/spot-map';
+import { ChangeCompare } from '@/components/shared/change-compare';
 import { Button } from '@/components/ui/button';
 import { Modal, ModalBody, ModalFooter } from '@/components/ui/modal';
 import { ToastId } from '@/constants/app.constants';
@@ -67,10 +67,7 @@ export function ChangeNote({ shopUuid, change, field, now, next, canEdit, onTryA
       </Button>
       <Modal isOpen={isOpen} onClose={close} title={`New ${field}`} subtitle={`Sent on ${showDate(change.createdAt)}`}>
         <ModalBody>
-          <dl className="grid grid-cols-2 gap-4">
-            <Side title="Customers see now" side={now} />
-            <Side title="After we approve" side={next} isNew />
-          </dl>
+          <ChangeCompare now={now} next={next} nextTitle="After we approve" />
           <p className="mt-5 text-[15px] text-muted-foreground">We&apos;re checking it. Your shop stays approved, and nothing else changes.</p>
         </ModalBody>
         {canEdit && (
@@ -82,17 +79,5 @@ export function ChangeNote({ shopUuid, change, field, now, next, canEdit, onTryA
         )}
       </Modal>
     </>
-  );
-}
-
-function Side({ title, side: { value, spot }, isNew = false }: { title: string; side: ChangeSide; isNew?: boolean }) {
-  return (
-    <div className="min-w-0">
-      <dt className="text-sm text-muted-foreground">{title}</dt>
-      <dd className={`mt-1.5 wrap-anywhere ${isNew ? 'font-semibold' : ''}`}>
-        {spot && <SpotMap latitude={spot.latitude} longitude={spot.longitude} hasZoom={false} className="mb-2 h-32 overflow-hidden rounded-md sm:h-40" />}
-        {value}
-      </dd>
-    </div>
   );
 }
